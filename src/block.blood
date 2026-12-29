@@ -99,10 +99,8 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
             }
             let start = used + literals
             if run <= 64 && run <= d && d <= start {
-                if literals != 0 {
-                    let head = std.simd.u8x16.load(src, pos)
-                    std.simd.u8x16.store(head, mut dst, used)
-                }
+                let head = std.simd.u8x16.load(src, pos)
+                std.simd.u8x16.store(head, mut dst, used)
                 // The dictionary may include literals written just above.
                 // Only the first run bytes of this snapshot are committed.
                 let copy = std.simd.u8x32.load(dst, start - d)
@@ -122,8 +120,13 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
             literals = length(src, mut pos, 15, dst.len - used) ?? return .None
         }
         if literals > src.len - pos || literals > dst.len - used { return .None }
-        for i in 0..literals {
-            dst[used + i] = src[pos + i]
+        if literals <= 32 && src.len - pos >= 32 && dst.len - used >= 32 {
+            let lit = std.simd.u8x32.load(src, pos)
+            std.simd.u8x32.store(lit, mut dst, used)
+        } else {
+            for i in 0..literals {
+                dst[used + i] = src[pos + i]
+            }
         }
         pos += literals
         used += literals
