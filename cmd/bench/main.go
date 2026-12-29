@@ -97,23 +97,23 @@ func (s sample) throughput() float64 {
 }
 
 type environment struct {
-	StartedUTC            time.Time            `json:"started_utc"`
-	TargetBatchNS         int64                `json:"target_batch_ns"`
-	SamplesPerCase        int                  `json:"samples_per_case"`
-	Seed                  uint64               `json:"seed"`
-	CPU                   int                  `json:"cpu"`
-	CPUModel              string               `json:"cpu_model"`
-	ThreadSiblings        string               `json:"thread_siblings"`
-	FrequencyGovernor     string               `json:"frequency_governor"`
-	Kernel                string               `json:"kernel"`
-	Architecture          string               `json:"architecture"`
-	GoDriver              string               `json:"go_driver"`
-	BenchmarkRevision     string               `json:"benchmark_revision,omitempty"`
-	DriverVCS             map[string]string    `json:"driver_vcs,omitempty"`
-	PeakRSSMethod         string               `json:"peak_rss_method"`
-	SilesiaURL            string               `json:"silesia_url"`
-	SilesiaSHA256         string               `json:"silesia_sha256"`
-	Binaries              map[string]binary    `json:"binaries"`
+	StartedUTC        time.Time         `json:"started_utc"`
+	TargetBatchNS     int64             `json:"target_batch_ns"`
+	SamplesPerCase    int               `json:"samples_per_case"`
+	Seed              uint64            `json:"seed"`
+	CPU               int               `json:"cpu"`
+	CPUModel          string            `json:"cpu_model"`
+	ThreadSiblings    string            `json:"thread_siblings"`
+	FrequencyGovernor string            `json:"frequency_governor"`
+	Kernel            string            `json:"kernel"`
+	Architecture      string            `json:"architecture"`
+	GoDriver          string            `json:"go_driver"`
+	BenchmarkRevision string            `json:"benchmark_revision,omitempty"`
+	DriverVCS         map[string]string `json:"driver_vcs,omitempty"`
+	PeakRSSMethod     string            `json:"peak_rss_method"`
+	SilesiaURL        string            `json:"silesia_url"`
+	SilesiaSHA256     string            `json:"silesia_sha256"`
+	Binaries          map[string]binary `json:"binaries"`
 }
 
 type runResult struct {

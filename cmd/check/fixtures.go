@@ -65,7 +65,7 @@ func goldenFixtures() []fixture {
 		data = append(data, bytes.Repeat([]byte{'x'}, 14)...)
 		data = append(data, ramp(62)[30:]...)
 		data = append(data, ramp(61)[30:]...)
-		data = append(data, ramp(68-tail)[53:]...)
+		data = append(data, ramp(68 - tail)[53:]...)
 		data = append(data, suffix...)
 		cases = append(cases, fixture{
 			name:  fmt.Sprintf("golden/paired-limits/%d", tail),

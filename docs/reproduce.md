@@ -75,6 +75,8 @@ clang -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC -o .work/prof/libprof.so 
 export PROF_DIR="$PWD/.work/prof"
 go run ./cmd/profile
 blood profile block.decode_into --prove
+blood profile block.expand --prove   # optimized revisions only
+blood profile block.length --prove
 blood profile driver.main --release --fn decode_into --asm
 ```
 
@@ -84,4 +86,16 @@ the release checkout, execute the following command.
 
 ```sh
 go run ./cmd/compare results/baseline results/optimized
+```
+
+## Check the ASan driver
+
+For the 263-case run with an instrumented Blood driver, use a separate
+working directory to retain the release runners for measurements.
+
+```sh
+mkdir -p .work/guard/bin
+blood build --asan driver.main -o .work/guard/bin/blood
+cp bin/rattle bin/godec bin/cdec bin/check .work/guard/bin/
+(cd .work/guard && bin/check)
 ```

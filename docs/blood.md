@@ -35,7 +35,7 @@ has no host capability requirements, imports no compression package and
 allocates neither a dictionary nor an intermediate output. The separate
 driver owns file I/O and allocation. [Decoder](../src/block.blood) · [Driver](../src/driver.blood) · [Ownership](https://github.com/anomalyco/blood/blob/5e39bf1df33b6f948a10ad29dc8060682bf0233d/docs/guide/ownership.md) · [Byte and slice APIs](https://github.com/anomalyco/blood/blob/5e39bf1df33b6f948a10ad29dc8060682bf0233d/docs/guide/bytes.md)
 
-On `.Some(n)`, consume exactly the first `n` bytes. On `.None`, discard
+On `.Some(n)`, consume exactly the first `n` bytes. The unused suffix can change. On `.None`, discard
 any partial output and reuse the buffer for another call. Each call starts
 with an empty logical dictionary regardless of the bytes already in the
 destination. A bounded Blood slice can reject a valid block whose expansion
@@ -101,7 +101,7 @@ even between two encodings that produce the same bytes. [Decoder](../src/block.b
 On the Debian test environment, selecting Clang 19 through `BLOOD_CC`
 and installing its matching compiler-rt were needed for the ASan run.
 The unfiltered `blood test --release` and `blood test --asan` invocations
-each ran and passed all three unit tests. The `--seeds 64` invocation
+each passed three baseline tests, four after lane expansion and five with the short path. The `--seeds 64` invocation
 selected only the test with a seed parameter, so the seeded sweep is an
 additional check. No compiler defect has been confirmed in these runs. [Correctness workflow](../.github/workflows/correctness.yml) · [Pinned test runner flags](https://github.com/anomalyco/blood/blob/5e39bf1df33b6f948a10ad29dc8060682bf0233d/docs/guide/testing.md)
 
@@ -114,3 +114,55 @@ compiler version and binary digest, the platform, the command, the
 expected result and the observed result. Where applicable, record the
 VM and native release results separately. Follow the upstream reporting
 policy for safety defects. [Release changes](https://github.com/anomalyco/blood/releases/tag/v0.0.26) · [Testing guide](https://github.com/anomalyco/blood/blob/5e39bf1df33b6f948a10ad29dc8060682bf0233d/docs/guide/testing.md) · [Reporting policy](https://github.com/anomalyco/blood/blob/5e39bf1df33b6f948a10ad29dc8060682bf0233d/.github/SECURITY.md)
+
+### Copying bounded matches
+
+The baseline expands each match byte in forward order. In the optimized
+version, a distance of one reduces to a checked slice fill. For longer
+periods and matches of at least 32 bytes, the decoder starts with the
+original distance as its look-back. A seed step writes one complete
+initialized period and doubles the look-back. Each step advances by at
+most 31 bytes and keeps the look-back at most the number of initialized
+bytes. It remains a multiple of the original distance, so the next byte
+has the same phase in the periodic output.
+
+If fewer than one period remain during seeding, fewer than 32 bytes remain.
+Otherwise the look-back has reached at least 32 before any vector load.
+A lane therefore reads an already initialized 32-byte interval and writes
+exactly 32 bytes inside the fit checked by the parser. The scalar tail may
+read earlier bytes from the same match. There is no speculative read or
+overshoot allowance in this expansion helper. The finite native test checks every distance 1–65 and
+length 4–129 against the periodic definition and checks the two adjacent
+bytes. [Optimized expansion](../src/block.blood) · [Native tests](../src/block_tests.blood)
+
+The Blood 0.0.26 profiler accepts `--prove` as a standalone mode. Running
+`blood profile driver.main --static --prove` exits 2 because the modes
+are mutually exclusive. Select the decoder explicitly with
+`blood profile block.decode_into --prove`. The function-level SIGPROF
+sampler reports self-time and cannot provide line attribution. The
+assembly command supplies a separate view of the generated loops.
+
+### Short sequences
+
+The final revision ports Rattle's direct short copy. It probes one sequence
+per iteration. A successful probe advances to the next token, so adjacent
+short sequences take this path consecutively. A miss uses the full parser
+at the same cursor. The two checks before the probe reserve **17 input bytes
+after the token** and **46 destination bytes from the current output index**.
+
+* With at most 14 literals, the offset and at most one extension byte fit
+  within 17 input bytes. A match extension of 14 or more forces fallback
+  because the run would exceed 32.
+* The 16-byte source snapshot is stored at the output cursor. A 32-byte
+  dictionary snapshot follows, starting at `used + literals - distance`.
+  The offset is at least the run length and at most `used + literals`.
+  Therefore the logical match lies entirely in the prefix including the
+  newly copied literals. The load can read other initialized bytes inside
+  the destination slice. They cannot affect the logical result.
+* Both stores fit because `14 + 32 = 46`. Extra bytes written to the
+  borrowed slice are scratch. Only `literals + run` bytes become history,
+  and Strict tracks the actual run. Callers must treat every byte of the
+  supplied slice as mutable. Near a boundary the general path still works
+  with an exact-size buffer.
+
+[Original direct copy](https://github.com/glebvmx/rattle-rnd/blob/5fdfae7de9def70c0ff9131015d52b8feb4e4057/src/lib.rt#L297) · [Blood implementation](../src/block.blood)

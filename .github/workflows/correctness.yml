@@ -5,7 +5,7 @@ permissions:
 jobs:
   native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
@@ -39,5 +39,10 @@ jobs:
           go build -trimpath -o bin/godec ./cmd/godec 2>&1 | tee .work/diagnostics
           go build -trimpath -o bin/check ./cmd/check 2>&1 | tee .work/diagnostics
           go build -trimpath -o bin/bench ./cmd/bench 2>&1 | tee .work/diagnostics
+          go vet ./... 2>&1 | tee .work/diagnostics
+          go run ./cmd/compare results/baseline results/lanes > .work/lanes.md
+          diff -u results/lanes/comparison.md .work/lanes.md
+          go run ./cmd/compare results/baseline results/optimized > .work/comparison.md
+          diff -u results/comparison.md .work/comparison.md
           go run ./cmd/rattlesetup 2>&1 | tee .work/diagnostics
           bin/check 2>&1 | tee .work/diagnostics

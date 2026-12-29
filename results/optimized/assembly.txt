@@ -1,0 +1,1571 @@
+profile driver.main  cpu=zen4  mode=asm  def=61b2338c  std=default (ok)
+asm: filter='decode_into'  matches=1  tool=objdump  source=lines  (x86_64-unknown-linux-gnu, 0 runs)
+
+ASM block.decode_into (src/block.blood)  5405B  [blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1]
+block.decode_into():
+src/block.blood:57
+}
+
+/// Decode one dictionary-free raw LZ4 block. Only dst[..n] is valid on
+/// success. The rest of the supplied slice may change. On failure discard
+/// any partial writes and reuse the slice.
+pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
+       0:	push   %rbp
+       1:	mov    %rsp,%rbp
+       4:	push   %r15
+       6:	push   %r14
+       8:	push   %r13
+       a:	push   %r12
+       c:	push   %rbx
+       d:	sub    $0x128,%rsp
+src/block.blood:61
+    let pos: u64 = 0
+    let used: u64 = 0
+    let last_match: u64 = 0
+    while pos < src.len {
+      14:	test   %rsi,%rsi
+      17:	je     131d <block.decode_into+0x131d>
+      1d:	mov    %rcx,%r10
+      20:	mov    %rsi,%r9
+      23:	mov    %r8d,-0x10c(%rbp)
+      2a:	lea    -0x2(%rsi),%rax
+      2e:	mov    %rax,-0x120(%rbp)
+      35:	lea    0x1(%rdx),%rax
+      39:	mov    %rax,-0x100(%rbp)
+      40:	lea    0x2(%rdx),%rax
+      44:	mov    %rax,-0xe0(%rbp)
+      4b:	lea    0x3(%rdx),%rax
+      4f:	mov    %rax,-0xe8(%rbp)
+      56:	lea    0x4(%rdx),%rax
+      5a:	mov    %rax,-0x138(%rbp)
+      61:	lea    -0x1(%rdx),%rax
+      65:	mov    %rax,-0xc8(%rbp)
+      6c:	lea    -0x2(%rdx),%rax
+      70:	mov    %rax,-0xf8(%rbp)
+      77:	lea    -0x3(%rdx),%rax
+      7b:	mov    %rax,-0xf0(%rbp)
+      82:	lea    -0x4(%rdx),%rax
+      86:	mov    %rax,-0xd8(%rbp)
+      8d:	lea    -0x40(%rdx),%rax
+      91:	mov    %rax,-0x128(%rbp)
+      98:	lea    -0x20(%rdx),%rax
+      9c:	mov    %rax,-0x140(%rbp)
+      a3:	lea    -0x10(%rdx),%rax
+      a7:	mov    %rax,-0x148(%rbp)
+      ae:	lea    0x60(%rdx),%rax
+      b2:	mov    %rax,-0x130(%rbp)
+      b9:	xor    %r11d,%r11d
+      bc:	xor    %ebx,%ebx
+      be:	xor    %r14d,%r14d
+      c1:	xor    %r13d,%r13d
+      c4:	mov    %rcx,-0xc0(%rbp)
+      cb:	mov    %rsi,-0xb0(%rbp)
+      d2:	mov    %rdi,-0x108(%rbp)
+      d9:	mov    %rdx,-0x30(%rbp)
+src/block.blood:62
+        let token = src[pos].to_u64()
+      dd:	movzbl (%rdi,%r13,1),%r8d
+src/block.blood:63
+        pos += 1
+      e2:	mov    %r13,%r15
+      e5:	inc    %r15
+src/block.blood:64
+        let literals = token >> 4
+      e8:	mov    %r8d,%r12d
+      eb:	shr    $0x4,%r12d
+src/block.blood:68
+        // Rattle's short-sequence probe. At most 14 literals, two offset
+        // bytes and one extension. Both snapshots fit the physical slices.
+        // A miss changes neither the cursors nor the output.
+        if literals < 15 && src.len - pos >= 17 && dst.len - used >= 46 {
+      ef:	cmp    $0xf,%r12d
+      f3:	setne  %al
+      f6:	mov    %r9,%rcx
+      f9:	sub    %r15,%rcx
+      fc:	cmp    $0x11,%rcx
+     100:	setae  %cl
+     103:	and    %al,%cl
+     105:	cmp    $0x1,%cl
+     108:	jne    170 <block.decode_into+0x170>
+     10a:	mov    %r10,%rax
+     10d:	sub    %rbx,%rax
+     110:	jb     1439 <block.decode_into+0x1439>
+     116:	cmp    $0x2e,%rax
+     11a:	jb     260 <block.decode_into+0x260>
+     120:	cmp    $0x1,%r9
+std/bytes.blood:2385
+     124:	je     14e1 <block.decode_into+0x14e1>
+     12a:	lea    (%r12,%r15,1),%rax
+std.bytes.load_u16_le():
+std/bytes.blood:2385
+     12e:	cmp    %rax,-0x120(%rbp)
+     135:	jb     14e1 <block.decode_into+0x14e1>
+block.decode_into():
+     13b:	mov    %r14,%rsi
+src/block.blood:71
+            let offset_at = pos + literals
+            let d = std.bytes.load_u16_le(src, offset_at).to_u64()
+            let run = (token & 15) + 4
+     13e:	mov    %r8d,%r14d
+     141:	and    $0xf,%r14d
+     145:	add    $0x4,%r14
+src/block.blood:73
+            let next = offset_at + 2
+            if run == 19 {
+     149:	cmp    $0x13,%r14
+     14d:	jne    1d7 <block.decode_into+0x1d7>
+src/block.blood:74
+                run += src[next].to_u64()
+     153:	movzbl 0x2(%rdi,%rax,1),%r14d
+     159:	add    $0x13,%r14
+src/block.blood:75
+                next += 1
+     15d:	lea    0x3(%rax),%r13
+src/block.blood:78
+            }
+            let start = used + literals
+            if run <= 32 && run <= d && d <= start {
+     161:	cmp    $0x20,%r14d
+     165:	jbe    1e1 <block.decode_into+0x1e1>
+     167:	jmp    252 <block.decode_into+0x252>
+     16c:	nopl   0x0(%rax)
+src/block.blood:91
+                used = start + run
+                last_match = run
+                continue
+            }
+        }
+        if literals == 15 {
+     170:	cmp    $0xf,%r12d
+     174:	jne    260 <block.decode_into+0x260>
+src/block.blood:92
+            literals = length(src, mut pos, 15, dst.len - used) ?? return .None
+     17a:	mov    %r10,%rax
+     17d:	sub    %rbx,%rax
+     180:	jb     1475 <block.decode_into+0x1475>
+src/block.blood:11
+    if base > limit { return .None }
+     186:	cmp    $0xf,%rax
+block.length():
+src/block.blood:11
+     18a:	jb     1320 <block.decode_into+0x1320>
+     190:	mov    $0xf,%r12d
+     196:	cs nopw 0x0(%rax,%rax,1)
+src/block.blood:13
+    while pos < src.len {
+     1a0:	cmp    %r9,%r15
+     1a3:	jae    1320 <block.decode_into+0x1320>
+src/block.blood:16
+        if part > limit - n { return .None }
+     1a9:	mov    %rax,%rdx
+     1ac:	sub    %r12,%rdx
+     1af:	jb     138b <block.decode_into+0x138b>
+     1b5:	movzbl (%rdi,%r15,1),%ecx
+     1ba:	cmp    %rcx,%rdx
+     1bd:	jb     1320 <block.decode_into+0x1320>
+src/block.blood:17
+        n += part
+     1c3:	add    %rcx,%r12
+src/block.blood:15
+        pos += 1
+     1c6:	inc    %r15
+src/block.blood:18
+        if part != 255 { return .Some(n) }
+     1c9:	cmp    $0xff,%rcx
+     1d0:	je     1a0 <block.decode_into+0x1a0>
+     1d2:	jmp    260 <block.decode_into+0x260>
+block.decode_into():
+     1d7:	lea    0x2(%rax),%r13
+src/block.blood:78
+            if run <= 32 && run <= d && d <= start {
+     1db:	cmp    $0x20,%r14d
+     1df:	ja     252 <block.decode_into+0x252>
+     1e1:	movzwl (%rdi,%rax,1),%ecx
+     1e5:	cmp    %ecx,%r14d
+     1e8:	ja     252 <block.decode_into+0x252>
+     1ea:	lea    (%r12,%rbx,1),%rax
+     1ee:	mov    %rax,%rdx
+     1f1:	sub    %rcx,%rax
+     1f4:	jb     252 <block.decode_into+0x252>
+src/block.blood:80
+                std.simd.u8x16.store(head, mut dst, used)
+     1f6:	cmp    %r10,%rbx
+     1f9:	ja     14b4 <block.decode_into+0x14b4>
+src/block.blood:79
+                let head = std.simd.u8x16.load(src, pos)
+     1ff:	vmovups (%rdi,%r15,1),%xmm0
+     205:	mov    -0x30(%rbp),%r15
+src/block.blood:80
+                std.simd.u8x16.store(head, mut dst, used)
+     209:	vmovups %xmm0,(%r15,%rbx,1)
+src/block.blood:83
+                let copy = std.simd.u8x32.load(dst, start - d)
+     20f:	mov    %r10,%rcx
+     212:	sub    %rax,%rcx
+     215:	jb     14c3 <block.decode_into+0x14c3>
+     21b:	cmp    $0x1f,%rcx
+     21f:	jbe    14c3 <block.decode_into+0x14c3>
+     225:	mov    %rdx,%r12
+src/block.blood:84
+                std.simd.u8x32.store(copy, mut dst, start)
+     228:	mov    %r10,%rcx
+     22b:	sub    %rdx,%rcx
+     22e:	jb     14d2 <block.decode_into+0x14d2>
+     234:	cmp    $0x1f,%rcx
+     238:	jbe    14d2 <block.decode_into+0x14d2>
+src/block.blood:83
+                let copy = std.simd.u8x32.load(dst, start - d)
+     23e:	vmovups (%r15,%rax,1),%ymm0
+src/block.blood:84
+                std.simd.u8x32.store(copy, mut dst, start)
+     244:	vmovups %ymm0,(%r15,%r12,1)
+src/block.blood:86
+                used = start + run
+     24a:	add    %r14,%r12
+     24d:	jmp    130f <block.decode_into+0x130f>
+     252:	mov    %rsi,%r14
+     255:	data16 cs nopw 0x0(%rax,%rax,1)
+src/block.blood:94
+        }
+        if literals > src.len - pos || literals > dst.len - used { return .None }
+     260:	mov    %r9,%rax
+     263:	sub    %r15,%rax
+     266:	jb     13fd <block.decode_into+0x13fd>
+     26c:	cmp    %rax,%r12
+     26f:	ja     1320 <block.decode_into+0x1320>
+     275:	mov    %r10,%rax
+     278:	sub    %rbx,%rax
+     27b:	jb     13fd <block.decode_into+0x13fd>
+     281:	cmp    %rax,%r12
+     284:	ja     1320 <block.decode_into+0x1320>
+src/block.blood:95
+        for i in 0..literals {
+     28a:	test   %r12,%r12
+     28d:	je     2c4 <block.decode_into+0x2c4>
+     28f:	lea    (%rdi,%r15,1),%rsi
+     293:	mov    -0x30(%rbp),%rax
+     297:	lea    (%rax,%rbx,1),%rdi
+src/block.blood:96
+            dst[used + i] = src[pos + i]
+     29b:	mov    %r12,%rdx
+     29e:	mov    %r8,%r13
+     2a1:	vzeroupper
+     2a4:	call   2a9 <block.decode_into+0x2a9>
+			2a5: R_X86_64_PLT32	memcpy-0x4
+     2a9:	mov    %r13,%r8
+     2ac:	mov    -0x108(%rbp),%rdi
+     2b3:	mov    -0xb0(%rbp),%r9
+     2ba:	mov    -0xc0(%rbp),%r10
+     2c1:	xor    %r11d,%r11d
+src/block.blood:98
+        }
+        pos += literals
+     2c4:	add    %r12,%r15
+src/block.blood:99
+        used += literals
+     2c7:	add    %r12,%rbx
+src/block.blood:100
+        if pos == src.len {
+     2ca:	mov    %r9,%rax
+     2cd:	sub    %r15,%rax
+     2d0:	je     133a <block.decode_into+0x133a>
+src/block.blood:109
+                }
+            }
+            return .Some(used)
+        }
+
+        if src.len - pos < 2 { return .None }
+     2d6:	cmp    $0x2,%rax
+     2da:	jb     1320 <block.decode_into+0x1320>
+     2e0:	cmp    %r15,-0x120(%rbp)
+std/bytes.blood:2385
+     2e7:	jb     14e1 <block.decode_into+0x14e1>
+src/block.blood:111
+        let distance = std.bytes.load_u16_le(src, pos).to_u64()
+        pos += 2
+     2ed:	mov    %r15,%r13
+     2f0:	add    $0x2,%r13
+     2f4:	jb     142a <block.decode_into+0x142a>
+     2fa:	movzwl (%rdi,%r15,1),%eax
+src/block.blood:112
+        if distance == 0 || distance > used { return .None }
+     2ff:	test   %ax,%ax
+     302:	je     1320 <block.decode_into+0x1320>
+     308:	mov    $0x0,%edx
+     30d:	cmp    %rax,%rbx
+     310:	jb     1322 <block.decode_into+0x1322>
+src/block.blood:113
+        let count = (token & 15) + 4
+     316:	and    $0xf,%r8d
+     31a:	mov    %r8,%r14
+     31d:	add    $0x4,%r14
+     321:	mov    %r10,%rcx
+     324:	sub    %rbx,%rcx
+     327:	setb   %dl
+src/block.blood:114
+        if count == 19 {
+     32a:	cmp    $0x13,%r14
+     32e:	jne    390 <block.decode_into+0x390>
+src/block.blood:115
+            count = length(src, mut pos, 19, dst.len - used) ?? return .None
+     330:	test   %dl,%dl
+     332:	mov    -0x30(%rbp),%r15
+     336:	jne    1466 <block.decode_into+0x1466>
+src/block.blood:11
+    if base > limit { return .None }
+     33c:	cmp    $0x13,%rcx
+block.length():
+src/block.blood:11
+     340:	jb     1320 <block.decode_into+0x1320>
+     346:	mov    $0x13,%r14d
+     34c:	nopl   0x0(%rax)
+src/block.blood:13
+    while pos < src.len {
+     350:	cmp    %r9,%r13
+     353:	jae    1320 <block.decode_into+0x1320>
+src/block.blood:16
+        if part > limit - n { return .None }
+     359:	mov    %rcx,%rsi
+     35c:	sub    %r14,%rsi
+     35f:	jb     138b <block.decode_into+0x138b>
+     365:	movzbl (%rdi,%r13,1),%edx
+     36a:	cmp    %rdx,%rsi
+     36d:	jb     1320 <block.decode_into+0x1320>
+src/block.blood:17
+        n += part
+     373:	add    %rdx,%r14
+src/block.blood:15
+        pos += 1
+     376:	inc    %r13
+src/block.blood:18
+        if part != 255 { return .Some(n) }
+     379:	cmp    $0xff,%rdx
+     380:	je     350 <block.decode_into+0x350>
+     382:	jmp    39c <block.decode_into+0x39c>
+block.decode_into():
+src/block.blood:18
+     384:	data16 data16 cs nopw 0x0(%rax,%rax,1)
+src/block.blood:117
+        }
+        if count > dst.len - used { return .None }
+     390:	test   %dl,%dl
+     392:	mov    -0x30(%rbp),%r15
+     396:	jne    1448 <block.decode_into+0x1448>
+     39c:	cmp    %rcx,%r14
+     39f:	ja     1320 <block.decode_into+0x1320>
+src/block.blood:28
+    let end = start + count
+     3a5:	mov    %rbx,%r12
+block.expand():
+src/block.blood:28
+     3a8:	add    %r14,%r12
+     3ab:	jb     1457 <block.decode_into+0x1457>
+src/block.blood:30
+    if distance == 1 {
+     3b1:	cmp    $0x1,%ax
+     3b5:	jne    412 <block.decode_into+0x412>
+src/block.blood:31
+        let value = dst[start - 1]
+     3b7:	mov    %rbx,%rsi
+     3ba:	sub    $0x1,%rsi
+     3be:	jb     1484 <block.decode_into+0x1484>
+     3c4:	cmp    %r10,%rsi
+     3c7:	jae    1493 <block.decode_into+0x1493>
+src/block.blood:32
+        std.slice.fill(mut dst[start..end], value)
+     3cd:	cmp    %r10,%r12
+     3d0:	ja     14a5 <block.decode_into+0x14a5>
+block.decode_into():
+std/slice.blood:26
+     3d6:	mov    %r12,%rdx
+std.slice.fill():
+std/slice.blood:26
+     3d9:	sub    %rbx,%rdx
+     3dc:	je     130f <block.decode_into+0x130f>
+block.expand():
+src/block.blood:32
+     3e2:	add    %r15,%rbx
+std.slice.fill():
+std/slice.blood:27
+     3e5:	movzbl (%r15,%rsi,1),%esi
+     3ea:	mov    %rbx,%rdi
+     3ed:	vzeroupper
+     3f0:	call   3f5 <block.decode_into+0x3f5>
+			3f1: R_X86_64_PLT32	memset-0x4
+     3f5:	mov    -0x108(%rbp),%rdi
+     3fc:	mov    -0xb0(%rbp),%r9
+     403:	mov    -0xc0(%rbp),%r10
+     40a:	xor    %r11d,%r11d
+std/slice.blood:26
+     40d:	jmp    130f <block.decode_into+0x130f>
+block.expand():
+src/block.blood:35
+    if count >= 32 {
+     412:	cmp    $0x20,%r14
+     416:	jb     130a <block.decode_into+0x130a>
+src/block.blood:36
+        while back < 32 && end - pos >= back {
+     41c:	cmp    $0x1f,%ax
+     420:	ja     1254 <block.decode_into+0x1254>
+     426:	mov    %r12,-0x118(%rbp)
+     42d:	jmp    44b <block.decode_into+0x44b>
+     42f:	nop
+src/block.blood:38
+            pos += back
+     430:	add    %rax,%rbx
+src/block.blood:39
+            back += back
+     433:	lea    (%rax,%rax,1),%rcx
+src/block.blood:36
+        while back < 32 && end - pos >= back {
+     437:	cmp    $0x10,%rax
+     43b:	mov    %rcx,%rax
+     43e:	mov    -0x108(%rbp),%rdi
+     445:	jae    1257 <block.decode_into+0x1257>
+     44b:	mov    %r12,%rcx
+     44e:	sub    %rbx,%rcx
+     451:	jb     140c <block.decode_into+0x140c>
+     457:	cmp    %rax,%rcx
+     45a:	jb     1254 <block.decode_into+0x1254>
+src/block.blood:37
+            std.slice.copy_within(mut dst, pos, pos - back, back)
+     460:	mov    %rbx,%rcx
+     463:	sub    %rax,%rcx
+     466:	jb     141b <block.decode_into+0x141b>
+     46c:	mov    %r10,%rdx
+     46f:	sub    %rcx,%rdx
+     472:	setb   %sil
+block.decode_into():
+std/slice.blood:66
+     476:	mov    %r10,%rdi
+std.slice.copy_within():
+std/slice.blood:66
+     479:	sub    %rbx,%rdi
+     47c:	jb     14f6 <block.decode_into+0x14f6>
+     482:	cmp    %rax,%rdi
+     485:	jb     14f6 <block.decode_into+0x14f6>
+     48b:	test   %sil,%sil
+     48e:	jne    14f6 <block.decode_into+0x14f6>
+     494:	cmp    %rax,%rdx
+     497:	jb     14f6 <block.decode_into+0x14f6>
+std/slice.blood:67
+     49d:	test   %rax,%rax
+     4a0:	je     430 <block.decode_into+0x430>
+     4a2:	cmp    %rcx,%rbx
+     4a5:	je     430 <block.decode_into+0x430>
+std/slice.blood:68
+     4a7:	jae    520 <block.decode_into+0x520>
+std/slice.blood:70
+     4a9:	cmp    $0x4,%rax
+     4ad:	jb     5b0 <block.decode_into+0x5b0>
+std/slice.blood:71
+     4b3:	lea    -0x4(%rax),%rdx
+std/slice.blood:72
+     4b7:	cmp    $0x17c,%rdx
+     4be:	jae    600 <block.decode_into+0x600>
+     4c4:	xor    %r8d,%r8d
+     4c7:	lea    0x3(%rbx),%rcx
+     4cb:	lea    (%r15,%rbx,1),%rsi
+     4cf:	add    $0x3,%rsi
+     4d3:	sub    %rax,%rcx
+     4d6:	add    %r15,%rcx
+     4d9:	nopl   0x0(%rax)
+std/slice.blood:73
+     4e0:	movzbl -0x3(%rcx,%r8,1),%edi
+     4e6:	mov    %dil,-0x3(%rsi,%r8,1)
+std/slice.blood:74
+     4eb:	movzbl -0x2(%rcx,%r8,1),%edi
+     4f1:	mov    %dil,-0x2(%rsi,%r8,1)
+std/slice.blood:75
+     4f6:	movzbl -0x1(%rcx,%r8,1),%edi
+     4fc:	mov    %dil,-0x1(%rsi,%r8,1)
+std/slice.blood:76
+     501:	movzbl (%rcx,%r8,1),%edi
+     506:	mov    %dil,(%rsi,%r8,1)
+std/slice.blood:77
+     50a:	add    $0x4,%r8
+std/slice.blood:72
+     50e:	cmp    %rdx,%r8
+     511:	jbe    4e0 <block.decode_into+0x4e0>
+     513:	jmp    5b3 <block.decode_into+0x5b3>
+     518:	nopl   0x0(%rax,%rax,1)
+     520:	mov    %rax,%r8
+std/slice.blood:86
+     523:	cmp    $0x4,%rax
+     527:	jb     5a2 <block.decode_into+0x5a2>
+     529:	lea    (%r15,%rbx,1),%rdx
+     52d:	lea    -0x4(%rax),%rsi
+     531:	mov    %rax,%r8
+     534:	mov    %rsi,-0x78(%rbp)
+     538:	cmp    $0x17b,%rsi
+     53f:	ja     a91 <block.decode_into+0xa91>
+     545:	add    %r15,%rcx
+     548:	mov    %r8,%rsi
+     54b:	nopl   0x0(%rax,%rax,1)
+std/slice.blood:87
+     550:	lea    -0x4(%rsi),%r8
+std/slice.blood:88
+     554:	movzbl -0x1(%rcx,%rsi,1),%edi
+     559:	mov    %dil,-0x1(%rdx,%rsi,1)
+std/slice.blood:89
+     55e:	movzbl -0x2(%rcx,%rsi,1),%edi
+     563:	mov    %dil,-0x2(%rdx,%rsi,1)
+std/slice.blood:90
+     568:	movzbl -0x3(%rcx,%rsi,1),%edi
+     56d:	mov    %dil,-0x3(%rdx,%rsi,1)
+std/slice.blood:91
+     572:	movzbl -0x4(%rcx,%rsi,1),%edi
+     577:	mov    %dil,-0x4(%rdx,%rsi,1)
+     57c:	mov    %r8,%rsi
+std/slice.blood:86
+     57f:	cmp    $0x3,%r8
+     583:	ja     550 <block.decode_into+0x550>
+std/slice.blood:93
+     585:	test   %r8,%r8
+     588:	mov    $0x0,%r11d
+     58e:	mov    -0xc0(%rbp),%r10
+     595:	mov    -0xb0(%rbp),%r9
+     59c:	je     430 <block.decode_into+0x430>
+     5a2:	cmp    $0x10,%r8
+     5a6:	jae    5ec <block.decode_into+0x5ec>
+     5a8:	mov    %r8,%rdx
+     5ab:	jmp    10fc <block.decode_into+0x10fc>
+     5b0:	xor    %r8d,%r8d
+std/slice.blood:80
+     5b3:	mov    %rax,%rcx
+     5b6:	sub    %r8,%rcx
+     5b9:	mov    $0x0,%r11d
+     5bf:	mov    -0xc0(%rbp),%r10
+     5c6:	mov    -0xb0(%rbp),%r9
+     5cd:	mov    -0x118(%rbp),%r12
+     5d4:	jbe    430 <block.decode_into+0x430>
+     5da:	cmp    $0x10,%rcx
+     5de:	jae    1002 <block.decode_into+0x1002>
+     5e4:	mov    %r8,%rdx
+     5e7:	jmp    120c <block.decode_into+0x120c>
+std/slice.blood:93
+     5ec:	cmp    $0x80,%r8
+     5f3:	jae    1016 <block.decode_into+0x1016>
+     5f9:	xor    %ecx,%ecx
+     5fb:	jmp    1099 <block.decode_into+0x1099>
+     600:	lea    (%r15,%rbx,1),%rsi
+std/slice.blood:72
+     604:	mov    %rdx,%r9
+     607:	and    $0xfffffffffffffffc,%r9
+     60b:	lea    (%rsi,%r9,1),%rdi
+     60f:	cmp    %rsi,%rdi
+     612:	jb     4c4 <block.decode_into+0x4c4>
+     618:	mov    -0x100(%rbp),%rdi
+     61f:	lea    (%rdi,%rbx,1),%r12
+     623:	lea    (%r12,%r9,1),%rdi
+     627:	cmp    %r12,%rdi
+     62a:	jb     4c4 <block.decode_into+0x4c4>
+     630:	mov    -0xe0(%rbp),%rdi
+     637:	lea    (%rdi,%rbx,1),%r11
+     63b:	lea    (%r11,%r9,1),%rdi
+     63f:	cmp    %r11,%rdi
+     642:	jb     4c4 <block.decode_into+0x4c4>
+     648:	mov    -0xe8(%rbp),%rdi
+     64f:	lea    (%rdi,%rbx,1),%r10
+     653:	lea    (%r10,%r9,1),%rdi
+     657:	cmp    %r10,%rdi
+     65a:	jb     4c4 <block.decode_into+0x4c4>
+     660:	lea    (%r15,%rcx,1),%rdi
+     664:	lea    (%rdi,%r9,1),%r8
+     668:	cmp    %rdi,%r8
+     66b:	jb     4c4 <block.decode_into+0x4c4>
+     671:	mov    %r12,-0x98(%rbp)
+     678:	mov    -0x100(%rbp),%r8
+     67f:	lea    (%r8,%rcx,1),%r12
+     683:	lea    (%r12,%r9,1),%r8
+     687:	mov    %r12,-0x70(%rbp)
+     68b:	cmp    %r12,%r8
+     68e:	jb     4c4 <block.decode_into+0x4c4>
+     694:	mov    -0xe0(%rbp),%r8
+     69b:	lea    (%r8,%rcx,1),%r12
+     69f:	lea    (%r12,%r9,1),%r8
+     6a3:	mov    %r12,-0x78(%rbp)
+     6a7:	cmp    %r12,%r8
+     6aa:	jb     4c4 <block.decode_into+0x4c4>
+     6b0:	add    -0xe8(%rbp),%rcx
+     6b7:	lea    (%rcx,%r9,1),%r15
+     6bb:	mov    $0x0,%r8d
+     6c1:	cmp    %rcx,%r15
+     6c4:	mov    -0x30(%rbp),%r15
+     6c8:	jb     4c7 <block.decode_into+0x4c7>
+     6ce:	add    %rbx,%r9
+     6d1:	mov    %r10,-0xa8(%rbp)
+     6d8:	mov    -0x100(%rbp),%r12
+     6df:	lea    (%r12,%r9,1),%r10
+     6e3:	mov    %r11,-0x80(%rbp)
+     6e7:	mov    -0xe0(%rbp),%r8
+     6ee:	add    %r9,%r8
+     6f1:	mov    %r8,-0xa0(%rbp)
+     6f8:	mov    -0xe8(%rbp),%r15
+     6ff:	lea    (%r15,%r9,1),%r8
+     703:	mov    %r8,-0xb8(%rbp)
+     70a:	mov    -0x138(%rbp),%r11
+     711:	lea    (%r11,%r9,1),%r8
+     715:	mov    %r8,-0x90(%rbp)
+     71c:	sub    %rax,%r9
+     71f:	lea    (%r12,%r9,1),%r8
+     723:	mov    %r8,-0x68(%rbp)
+     727:	mov    -0xe0(%rbp),%r8
+     72e:	add    %r9,%r8
+     731:	mov    %r8,-0x60(%rbp)
+     735:	lea    (%r15,%r9,1),%r8
+     739:	mov    %r8,-0x88(%rbp)
+     740:	add    %r11,%r9
+     743:	cmp    -0xa0(%rbp),%rsi
+     74a:	setb   -0xd0(%rbp)
+     751:	mov    -0x98(%rbp),%r11
+     758:	cmp    %r10,%r11
+     75b:	setb   -0x50(%rbp)
+     75f:	mov    -0xb8(%rbp),%r15
+     766:	cmp    %r15,%rsi
+     769:	setb   -0x4f(%rbp)
+     76d:	cmp    %r10,-0x80(%rbp)
+     771:	setb   -0x4e(%rbp)
+     775:	cmp    -0x90(%rbp),%rsi
+     77c:	setb   -0x4d(%rbp)
+     780:	cmp    %r10,-0xa8(%rbp)
+     787:	setb   -0x4c(%rbp)
+     78b:	cmp    -0x68(%rbp),%rsi
+     78f:	setb   -0x4b(%rbp)
+     793:	cmp    %r10,%rdi
+     796:	setb   -0x4a(%rbp)
+     79a:	cmp    -0x60(%rbp),%rsi
+     79e:	setb   -0x49(%rbp)
+     7a2:	cmp    %r10,-0x70(%rbp)
+     7a6:	setb   -0x48(%rbp)
+     7aa:	cmp    -0x88(%rbp),%rsi
+     7b1:	setb   -0x47(%rbp)
+     7b5:	cmp    %r10,-0x78(%rbp)
+     7b9:	setb   -0x46(%rbp)
+     7bd:	cmp    %r9,%rsi
+     7c0:	setb   -0x45(%rbp)
+     7c4:	cmp    %r10,%rcx
+     7c7:	setb   -0x44(%rbp)
+     7cb:	cmp    %r15,%r11
+     7ce:	setb   -0x43(%rbp)
+     7d2:	mov    -0x80(%rbp),%r8
+     7d6:	mov    -0xa0(%rbp),%r12
+     7dd:	cmp    %r12,%r8
+     7e0:	setb   -0x42(%rbp)
+     7e4:	cmp    -0x90(%rbp),%r11
+     7eb:	setb   -0x41(%rbp)
+     7ef:	mov    -0xa8(%rbp),%r15
+     7f6:	cmp    %r12,%r15
+     7f9:	setb   -0x40(%rbp)
+     7fd:	cmp    -0x68(%rbp),%r11
+     801:	setb   -0x3f(%rbp)
+     805:	cmp    %r12,%rdi
+     808:	setb   -0x3e(%rbp)
+     80c:	cmp    -0x60(%rbp),%r11
+     810:	setb   -0x3d(%rbp)
+     814:	mov    -0x70(%rbp),%r10
+     818:	cmp    %r12,%r10
+     81b:	setb   -0x3c(%rbp)
+     81f:	cmp    -0x88(%rbp),%r11
+     826:	setb   -0x3b(%rbp)
+     82a:	cmp    %r12,-0x78(%rbp)
+     82e:	setb   -0x3a(%rbp)
+     832:	cmp    %r9,%r11
+     835:	setb   -0x98(%rbp)
+     83c:	cmp    %r12,%rcx
+     83f:	setb   -0xa0(%rbp)
+     846:	mov    -0x90(%rbp),%r11
+     84d:	cmp    %r11,%r8
+     850:	setb   -0x39(%rbp)
+     854:	mov    -0xb8(%rbp),%r12
+     85b:	cmp    %r12,%r15
+     85e:	setb   -0x38(%rbp)
+     862:	cmp    -0x68(%rbp),%r8
+     866:	setb   -0x37(%rbp)
+     86a:	cmp    %r12,%rdi
+     86d:	setb   -0x36(%rbp)
+     871:	cmp    -0x60(%rbp),%r8
+     875:	setb   -0x35(%rbp)
+     879:	cmp    %r12,%r10
+     87c:	setb   -0x34(%rbp)
+     880:	mov    -0x88(%rbp),%r10
+     887:	cmp    %r10,%r8
+     88a:	setb   -0x33(%rbp)
+     88e:	cmp    %r12,-0x78(%rbp)
+     892:	setb   -0x32(%rbp)
+     896:	cmp    %r9,%r8
+     899:	setb   -0x80(%rbp)
+     89d:	cmp    %r12,%rcx
+     8a0:	setb   -0xb8(%rbp)
+     8a7:	cmp    -0x68(%rbp),%r15
+     8ab:	setb   -0x68(%rbp)
+     8af:	cmp    %r11,%rdi
+     8b2:	setb   -0x31(%rbp)
+     8b6:	cmp    -0x60(%rbp),%r15
+     8ba:	setb   -0x60(%rbp)
+     8be:	cmp    %r11,-0x70(%rbp)
+     8c2:	setb   -0x70(%rbp)
+     8c6:	cmp    %r10,%r15
+     8c9:	mov    %r15,%r10
+     8cc:	setb   %r15b
+     8d0:	cmp    %r11,-0x78(%rbp)
+     8d4:	setb   -0x78(%rbp)
+     8d8:	cmp    %r9,%r10
+     8db:	setb   %r9b
+     8df:	cmp    %r11,%rcx
+     8e2:	setb   %cl
+     8e5:	movzbl -0x50(%rbp),%r8d
+     8ea:	test   %r8b,-0xd0(%rbp)
+     8f1:	jne    1240 <block.decode_into+0x1240>
+     8f7:	movzbl -0x4e(%rbp),%r8d
+     8fc:	and    %r8b,-0x4f(%rbp)
+     900:	jne    1240 <block.decode_into+0x1240>
+     906:	movzbl -0x4c(%rbp),%r8d
+     90b:	and    %r8b,-0x4d(%rbp)
+     90f:	jne    1240 <block.decode_into+0x1240>
+     915:	movzbl -0x4a(%rbp),%r8d
+     91a:	and    %r8b,-0x4b(%rbp)
+     91e:	jne    1240 <block.decode_into+0x1240>
+     924:	movzbl -0x48(%rbp),%r8d
+     929:	and    %r8b,-0x49(%rbp)
+     92d:	jne    1240 <block.decode_into+0x1240>
+     933:	movzbl -0x46(%rbp),%r8d
+     938:	and    %r8b,-0x47(%rbp)
+     93c:	jne    1240 <block.decode_into+0x1240>
+     942:	movzbl -0x44(%rbp),%r8d
+     947:	and    %r8b,-0x45(%rbp)
+     94b:	jne    1240 <block.decode_into+0x1240>
+     951:	movzbl -0x42(%rbp),%r8d
+     956:	and    %r8b,-0x43(%rbp)
+     95a:	jne    1240 <block.decode_into+0x1240>
+     960:	movzbl -0x40(%rbp),%r8d
+     965:	and    %r8b,-0x41(%rbp)
+     969:	jne    1240 <block.decode_into+0x1240>
+     96f:	movzbl -0x3e(%rbp),%r8d
+     974:	and    %r8b,-0x3f(%rbp)
+     978:	jne    1240 <block.decode_into+0x1240>
+     97e:	movzbl -0x3c(%rbp),%r8d
+     983:	and    %r8b,-0x3d(%rbp)
+     987:	jne    1240 <block.decode_into+0x1240>
+     98d:	movzbl -0x3a(%rbp),%r8d
+     992:	and    %r8b,-0x3b(%rbp)
+     996:	jne    1240 <block.decode_into+0x1240>
+     99c:	movzbl -0x98(%rbp),%r8d
+     9a4:	and    -0xa0(%rbp),%r8b
+     9ab:	jne    1240 <block.decode_into+0x1240>
+     9b1:	movzbl -0x38(%rbp),%r8d
+     9b6:	and    %r8b,-0x39(%rbp)
+     9ba:	jne    1240 <block.decode_into+0x1240>
+     9c0:	movzbl -0x36(%rbp),%r8d
+     9c5:	and    %r8b,-0x37(%rbp)
+     9c9:	jne    1240 <block.decode_into+0x1240>
+     9cf:	movzbl -0x34(%rbp),%r8d
+     9d4:	and    %r8b,-0x35(%rbp)
+     9d8:	jne    1240 <block.decode_into+0x1240>
+     9de:	movzbl -0x32(%rbp),%r8d
+     9e3:	and    %r8b,-0x33(%rbp)
+     9e7:	jne    1240 <block.decode_into+0x1240>
+     9ed:	movzbl -0xb8(%rbp),%r8d
+     9f5:	and    %r8b,-0x80(%rbp)
+     9f9:	jne    1240 <block.decode_into+0x1240>
+     9ff:	movzbl -0x31(%rbp),%r8d
+     a04:	and    %r8b,-0x68(%rbp)
+     a08:	jne    1240 <block.decode_into+0x1240>
+     a0e:	movzbl -0x70(%rbp),%r8d
+     a13:	and    %r8b,-0x60(%rbp)
+     a17:	jne    1240 <block.decode_into+0x1240>
+     a1d:	and    -0x78(%rbp),%r15b
+     a21:	jne    1240 <block.decode_into+0x1240>
+     a27:	mov    $0x0,%r8d
+     a2d:	and    %cl,%r9b
+     a30:	mov    -0x30(%rbp),%r15
+     a34:	jne    4c7 <block.decode_into+0x4c7>
+     a3a:	mov    %rdx,%rcx
+     a3d:	shr    $0x2,%rcx
+     a41:	inc    %rcx
+     a44:	mov    %rcx,%r9
+     a47:	and    $0xfffffffffffffff0,%r9
+     a4b:	lea    0x0(,%r9,4),%r8
+     a53:	xor    %r10d,%r10d
+     a56:	cs nopw 0x0(%rax,%rax,1)
+std/slice.blood:73 (discriminator 65)
+     a60:	vmovups (%rdi,%r10,4),%ymm0
+     a66:	vmovups 0x20(%rdi,%r10,4),%ymm1
+std/slice.blood:76 (discriminator 65)
+     a6d:	vmovups %ymm1,0x20(%rsi,%r10,4)
+     a74:	vmovups %ymm0,(%rsi,%r10,4)
+     a7a:	add    $0x10,%r10
+     a7e:	cmp    %r10,%r9
+     a81:	jne    a60 <block.decode_into+0xa60>
+std/slice.blood:72 (discriminator 65)
+     a83:	cmp    %r9,%rcx
+     a86:	jne    4c7 <block.decode_into+0x4c7>
+     a8c:	jmp    5b3 <block.decode_into+0x5b3>
+     a91:	mov    -0x78(%rbp),%rsi
+std/slice.blood:86
+     a95:	and    $0xfffffffffffffffc,%rsi
+     a99:	lea    (%rax,%rbx,1),%rdi
+     a9d:	mov    -0xc8(%rbp),%r8
+     aa4:	lea    (%r8,%rdi,1),%r10
+     aa8:	mov    %r10,%r9
+     aab:	sub    %rsi,%r9
+     aae:	mov    %rax,%r8
+     ab1:	mov    %r10,-0xa0(%rbp)
+     ab8:	cmp    %r10,%r9
+     abb:	ja     545 <block.decode_into+0x545>
+     ac1:	mov    -0xf8(%rbp),%r8
+     ac8:	lea    (%r8,%rdi,1),%r10
+     acc:	mov    %r10,%r9
+     acf:	sub    %rsi,%r9
+     ad2:	mov    %rax,%r8
+     ad5:	mov    %r10,-0x68(%rbp)
+     ad9:	cmp    %r10,%r9
+     adc:	ja     545 <block.decode_into+0x545>
+     ae2:	mov    -0xf0(%rbp),%r8
+     ae9:	lea    (%r8,%rdi,1),%r10
+     aed:	mov    %r10,%r9
+     af0:	sub    %rsi,%r9
+     af3:	mov    %rax,%r8
+     af6:	mov    %r10,-0xb8(%rbp)
+     afd:	cmp    %r10,%r9
+     b00:	ja     545 <block.decode_into+0x545>
+     b06:	mov    -0xd8(%rbp),%r8
+     b0d:	lea    (%r8,%rdi,1),%r9
+     b11:	mov    %r9,%r15
+     b14:	sub    %rsi,%r15
+     b17:	mov    %rax,%r8
+     b1a:	cmp    %r9,%r15
+     b1d:	mov    -0x30(%rbp),%r15
+     b21:	ja     545 <block.decode_into+0x545>
+     b27:	mov    -0xc8(%rbp),%r8
+     b2e:	lea    (%r8,%rbx,1),%r11
+     b32:	mov    %r11,%r9
+     b35:	sub    %rsi,%r9
+     b38:	mov    %rax,%r8
+     b3b:	mov    %r11,-0x70(%rbp)
+     b3f:	cmp    %r11,%r9
+     b42:	ja     545 <block.decode_into+0x545>
+     b48:	mov    -0xf8(%rbp),%r8
+     b4f:	lea    (%r8,%rbx,1),%r11
+     b53:	mov    %r11,%r9
+     b56:	sub    %rsi,%r9
+     b59:	mov    %rax,%r8
+     b5c:	cmp    %r11,%r9
+     b5f:	ja     545 <block.decode_into+0x545>
+     b65:	mov    -0xf0(%rbp),%r8
+     b6c:	lea    (%r8,%rbx,1),%r10
+     b70:	mov    %r10,%r9
+     b73:	sub    %rsi,%r9
+     b76:	mov    %rax,%r8
+     b79:	mov    %r10,-0x90(%rbp)
+     b80:	cmp    %r10,%r9
+     b83:	ja     545 <block.decode_into+0x545>
+     b89:	mov    -0xd8(%rbp),%r8
+     b90:	lea    (%r8,%rbx,1),%r9
+     b94:	mov    %r9,%r15
+     b97:	sub    %rsi,%r15
+     b9a:	mov    %rax,%r8
+     b9d:	cmp    %r9,%r15
+     ba0:	mov    -0x30(%rbp),%r15
+     ba4:	ja     545 <block.decode_into+0x545>
+     baa:	movabs $0x7ffffffffffffff0,%rsi
+     bb4:	lea    0xc(%rsi),%r10
+     bb8:	and    %rax,%r10
+     bbb:	add    $0xfffffffffffffffc,%r10
+     bbf:	mov    %rdi,%r8
+     bc2:	sub    %r10,%r8
+     bc5:	mov    -0xc8(%rbp),%rsi
+     bcc:	lea    (%rsi,%r8,1),%r9
+     bd0:	mov    %r11,-0xa8(%rbp)
+     bd7:	mov    -0xf8(%rbp),%r11
+     bde:	lea    (%r11,%r8,1),%r15
+     be2:	mov    -0xf0(%rbp),%rsi
+     be9:	lea    (%rsi,%r8,1),%r12
+     bed:	mov    %r12,-0x88(%rbp)
+     bf4:	add    -0xd8(%rbp),%r8
+     bfb:	mov    %rbx,%r12
+     bfe:	sub    %r10,%r12
+     c01:	mov    -0xc8(%rbp),%r10
+     c08:	add    %r12,%r10
+     c0b:	mov    %r10,-0x60(%rbp)
+     c0f:	add    %r12,%r11
+     c12:	add    %r12,%rsi
+     c15:	mov    %rsi,-0x80(%rbp)
+     c19:	add    -0xd8(%rbp),%r12
+     c20:	mov    %r12,-0xd0(%rbp)
+     c27:	mov    -0xa0(%rbp),%r12
+     c2e:	cmp    %r12,%r9
+     c31:	setb   -0x50(%rbp)
+     c35:	mov    -0x30(%rbp),%r10
+     c39:	add    %rdi,%r10
+     c3c:	cmp    %r10,%r15
+     c3f:	setb   -0x4f(%rbp)
+     c43:	cmp    -0x68(%rbp),%r9
+     c47:	setb   -0x4e(%rbp)
+     c4b:	cmp    %r10,-0x88(%rbp)
+     c52:	setb   -0x4d(%rbp)
+     c56:	cmp    -0xb8(%rbp),%r9
+     c5d:	setb   -0x4c(%rbp)
+     c61:	cmp    %r10,%r8
+     c64:	setb   -0x4b(%rbp)
+     c68:	cmp    %rdx,%r9
+     c6b:	setb   -0x4a(%rbp)
+     c6f:	cmp    %r10,-0x60(%rbp)
+     c73:	setb   -0x49(%rbp)
+     c77:	cmp    -0x70(%rbp),%r9
+     c7b:	setb   -0x48(%rbp)
+     c7f:	mov    %r11,-0x98(%rbp)
+     c86:	cmp    %r10,%r11
+     c89:	setb   -0x47(%rbp)
+     c8d:	cmp    -0xa8(%rbp),%r9
+     c94:	setb   -0x46(%rbp)
+     c98:	cmp    %r10,%rsi
+     c9b:	setb   -0x45(%rbp)
+     c9f:	cmp    -0x90(%rbp),%r9
+     ca6:	setb   -0x44(%rbp)
+     caa:	mov    -0xd0(%rbp),%rsi
+     cb1:	cmp    %r10,%rsi
+     cb4:	setb   -0x43(%rbp)
+     cb8:	cmp    -0x68(%rbp),%r15
+     cbc:	setb   -0x42(%rbp)
+     cc0:	cmp    %r12,-0x88(%rbp)
+     cc7:	setb   -0x41(%rbp)
+     ccb:	mov    -0xb8(%rbp),%r9
+     cd2:	cmp    %r9,%r15
+     cd5:	setb   -0x40(%rbp)
+     cd9:	cmp    %r12,%r8
+     cdc:	setb   -0x3f(%rbp)
+     ce0:	cmp    %rdx,%r15
+     ce3:	setb   -0x3e(%rbp)
+     ce7:	cmp    %r12,-0x60(%rbp)
+     ceb:	setb   -0x3d(%rbp)
+     cef:	cmp    -0x70(%rbp),%r15
+     cf3:	setb   -0x3c(%rbp)
+     cf7:	cmp    %r12,%r11
+     cfa:	setb   -0x3b(%rbp)
+     cfe:	mov    -0xa8(%rbp),%r10
+     d05:	cmp    %r10,%r15
+     d08:	setb   -0x3a(%rbp)
+     d0c:	cmp    %r12,-0x80(%rbp)
+     d10:	setb   -0x39(%rbp)
+     d14:	cmp    -0x90(%rbp),%r15
+     d1b:	mov    -0x30(%rbp),%r15
+     d1f:	setb   -0x38(%rbp)
+     d23:	cmp    %r12,%rsi
+     d26:	setb   -0xa0(%rbp)
+     d2d:	mov    -0x88(%rbp),%rsi
+     d34:	cmp    %r9,%rsi
+     d37:	setb   -0x36(%rbp)
+     d3b:	mov    -0x68(%rbp),%r11
+     d3f:	cmp    %r11,%r8
+     d42:	setb   -0x37(%rbp)
+     d46:	cmp    %rdx,%rsi
+     d49:	setb   -0x35(%rbp)
+     d4d:	cmp    %r11,-0x60(%rbp)
+     d51:	setb   -0x34(%rbp)
+     d55:	mov    -0x70(%rbp),%r12
+     d59:	cmp    %r12,%rsi
+     d5c:	setb   -0x33(%rbp)
+     d60:	cmp    %r11,-0x98(%rbp)
+     d67:	setb   -0x32(%rbp)
+     d6b:	cmp    %r10,%rsi
+     d6e:	mov    %rsi,%r10
+     d71:	setb   -0x31(%rbp)
+     d75:	cmp    %r11,-0x80(%rbp)
+     d79:	setb   -0x52(%rbp)
+     d7d:	mov    -0x90(%rbp),%rsi
+     d84:	cmp    %rsi,%r10
+     d87:	setb   -0x88(%rbp)
+     d8e:	mov    -0xd0(%rbp),%r10
+     d95:	cmp    %r11,%r10
+     d98:	setb   -0x68(%rbp)
+     d9c:	cmp    %rdx,%r8
+     d9f:	setb   -0x51(%rbp)
+     da3:	cmp    %r9,-0x60(%rbp)
+     da7:	setb   -0x60(%rbp)
+     dab:	cmp    %r12,%r8
+     dae:	setb   -0x70(%rbp)
+     db2:	cmp    %r9,-0x98(%rbp)
+     db9:	setb   -0x98(%rbp)
+     dc0:	cmp    -0xa8(%rbp),%r8
+     dc7:	setb   -0xa8(%rbp)
+     dce:	cmp    %r9,-0x80(%rbp)
+     dd2:	setb   -0x80(%rbp)
+     dd6:	cmp    %rsi,%r8
+     dd9:	setb   %sil
+     ddd:	cmp    %r9,%r10
+     de0:	mov    -0x118(%rbp),%r12
+     de7:	mov    %rax,%r8
+     dea:	setb   -0x90(%rbp)
+     df1:	movzbl -0x4f(%rbp),%r10d
+     df6:	test   %r10b,-0x50(%rbp)
+     dfa:	jne    545 <block.decode_into+0x545>
+     e00:	mov    %rax,%r8
+     e03:	movzbl -0x4d(%rbp),%r10d
+     e08:	and    %r10b,-0x4e(%rbp)
+     e0c:	jne    545 <block.decode_into+0x545>
+     e12:	mov    %rax,%r8
+     e15:	movzbl -0x4b(%rbp),%r11d
+     e1a:	and    %r11b,-0x4c(%rbp)
+     e1e:	jne    545 <block.decode_into+0x545>
+     e24:	mov    %rax,%r8
+     e27:	movzbl -0x49(%rbp),%r11d
+     e2c:	and    %r11b,-0x4a(%rbp)
+     e30:	jne    545 <block.decode_into+0x545>
+     e36:	mov    %rax,%r8
+     e39:	movzbl -0x47(%rbp),%r11d
+     e3e:	and    %r11b,-0x48(%rbp)
+     e42:	jne    545 <block.decode_into+0x545>
+     e48:	mov    %rax,%r8
+     e4b:	movzbl -0x45(%rbp),%r11d
+     e50:	and    %r11b,-0x46(%rbp)
+     e54:	jne    545 <block.decode_into+0x545>
+     e5a:	mov    %rax,%r8
+     e5d:	movzbl -0x43(%rbp),%r11d
+     e62:	and    %r11b,-0x44(%rbp)
+     e66:	jne    545 <block.decode_into+0x545>
+     e6c:	mov    %rax,%r8
+     e6f:	movzbl -0x41(%rbp),%r11d
+     e74:	and    %r11b,-0x42(%rbp)
+     e78:	jne    545 <block.decode_into+0x545>
+     e7e:	mov    %rax,%r8
+     e81:	movzbl -0x3f(%rbp),%r11d
+     e86:	and    %r11b,-0x40(%rbp)
+     e8a:	jne    545 <block.decode_into+0x545>
+     e90:	mov    %rax,%r8
+     e93:	movzbl -0x3d(%rbp),%r11d
+     e98:	and    %r11b,-0x3e(%rbp)
+     e9c:	jne    545 <block.decode_into+0x545>
+     ea2:	mov    %rax,%r8
+     ea5:	movzbl -0x3b(%rbp),%r11d
+     eaa:	and    %r11b,-0x3c(%rbp)
+     eae:	jne    545 <block.decode_into+0x545>
+     eb4:	mov    %rax,%r8
+     eb7:	movzbl -0x39(%rbp),%r11d
+     ebc:	and    %r11b,-0x3a(%rbp)
+     ec0:	jne    545 <block.decode_into+0x545>
+     ec6:	mov    %rax,%r8
+     ec9:	movzbl -0xa0(%rbp),%r11d
+     ed1:	and    %r11b,-0x38(%rbp)
+     ed5:	jne    545 <block.decode_into+0x545>
+     edb:	mov    %rax,%r8
+     ede:	movzbl -0x36(%rbp),%r9d
+     ee3:	and    -0x37(%rbp),%r9b
+     ee7:	jne    545 <block.decode_into+0x545>
+     eed:	mov    %rax,%r8
+     ef0:	movzbl -0x34(%rbp),%r9d
+     ef5:	and    %r9b,-0x35(%rbp)
+     ef9:	jne    545 <block.decode_into+0x545>
+     eff:	mov    %rax,%r8
+     f02:	movzbl -0x32(%rbp),%r9d
+     f07:	and    %r9b,-0x33(%rbp)
+     f0b:	jne    545 <block.decode_into+0x545>
+     f11:	mov    %rax,%r8
+     f14:	movzbl -0x52(%rbp),%r11d
+     f19:	and    %r11b,-0x31(%rbp)
+     f1d:	jne    545 <block.decode_into+0x545>
+     f23:	mov    %rax,%r8
+     f26:	movzbl -0x68(%rbp),%r11d
+     f2b:	and    %r11b,-0x88(%rbp)
+     f32:	jne    545 <block.decode_into+0x545>
+     f38:	mov    %rax,%r8
+     f3b:	movzbl -0x51(%rbp),%r9d
+     f40:	and    -0x60(%rbp),%r9b
+     f44:	jne    545 <block.decode_into+0x545>
+     f4a:	mov    %rax,%r8
+     f4d:	movzbl -0x98(%rbp),%r10d
+     f55:	and    %r10b,-0x70(%rbp)
+     f59:	jne    545 <block.decode_into+0x545>
+     f5f:	mov    %rax,%r8
+     f62:	movzbl -0x80(%rbp),%r10d
+     f67:	and    %r10b,-0xa8(%rbp)
+     f6e:	jne    545 <block.decode_into+0x545>
+     f74:	mov    %rax,%r8
+     f77:	and    -0x90(%rbp),%sil
+     f7e:	jne    545 <block.decode_into+0x545>
+     f84:	mov    -0x78(%rbp),%r10
+     f88:	shr    $0x2,%r10
+     f8c:	inc    %r10
+     f8f:	mov    %r10,%rsi
+     f92:	movabs $0x7ffffffffffffff0,%r8
+     f9c:	and    %r8,%rsi
+     f9f:	lea    0x0(,%rsi,4),%r9
+     fa7:	mov    %rax,%r8
+     faa:	sub    %r9,%r8
+     fad:	mov    -0x128(%rbp),%r9
+     fb4:	add    %r9,%rdi
+     fb7:	add    %rbx,%r9
+     fba:	mov    %r10,-0x78(%rbp)
+     fbe:	and    $0xfffffffffffffff0,%r10
+     fc2:	neg    %r10
+     fc5:	xor    %r11d,%r11d
+     fc8:	nopl   0x0(%rax,%rax,1)
+std/slice.blood:88 (discriminator 65)
+     fd0:	vmovups (%r9,%r11,4),%ymm0
+     fd6:	vmovups 0x20(%r9,%r11,4),%ymm1
+std/slice.blood:91 (discriminator 65)
+     fdd:	vmovups %ymm1,0x20(%rdi,%r11,4)
+     fe4:	vmovups %ymm0,(%rdi,%r11,4)
+     fea:	add    $0xfffffffffffffff0,%r11
+     fee:	cmp    %r11,%r10
+     ff1:	jne    fd0 <block.decode_into+0xfd0>
+std/slice.blood:86 (discriminator 65)
+     ff3:	cmp    %rsi,-0x78(%rbp)
+     ff7:	jne    545 <block.decode_into+0x545>
+     ffd:	jmp    585 <block.decode_into+0x585>
+std/slice.blood:80
+    1002:	cmp    $0x80,%rcx
+    1009:	jae    1134 <block.decode_into+0x1134>
+    100f:	xor    %esi,%esi
+    1011:	jmp    11b8 <block.decode_into+0x11b8>
+std/slice.blood:93
+    1016:	mov    %r8,%rcx
+    1019:	and    $0xffffffffffffff80,%rcx
+    101d:	lea    (%r8,%rbx,1),%rdx
+    1021:	mov    -0x140(%rbp),%rdi
+    1028:	lea    (%rdi,%rdx,1),%rsi
+    102c:	sub    %rax,%rdx
+    102f:	add    %rdi,%rdx
+    1032:	mov    %rcx,%rdi
+    1035:	neg    %rdi
+    1038:	xor    %r9d,%r9d
+    103b:	nopl   0x0(%rax,%rax,1)
+std/slice.blood:95 (discriminator 1153)
+    1040:	vmovups -0x60(%rdx,%r9,1),%ymm0
+    1047:	vmovups -0x40(%rdx,%r9,1),%ymm1
+    104e:	vmovups -0x20(%rdx,%r9,1),%ymm2
+    1055:	vmovups (%rdx,%r9,1),%ymm3
+    105b:	vmovups %ymm3,(%rsi,%r9,1)
+    1061:	vmovups %ymm2,-0x20(%rsi,%r9,1)
+    1068:	vmovups %ymm1,-0x40(%rsi,%r9,1)
+    106f:	vmovups %ymm0,-0x60(%rsi,%r9,1)
+    1076:	add    $0xffffffffffffff80,%r9
+    107a:	cmp    %r9,%rdi
+    107d:	jne    1040 <block.decode_into+0x1040>
+std/slice.blood:93 (discriminator 1153)
+    107f:	cmp    %rcx,%r8
+    1082:	mov    -0xb0(%rbp),%r9
+    1089:	je     430 <block.decode_into+0x430>
+std/slice.blood:93
+    108f:	test   $0x70,%r8b
+    1093:	je     1237 <block.decode_into+0x1237>
+    1099:	mov    %r8,%rsi
+    109c:	and    $0xfffffffffffffff0,%rsi
+    10a0:	mov    %r8d,%edx
+    10a3:	and    $0xf,%edx
+    10a6:	lea    (%r8,%rbx,1),%rdi
+    10aa:	sub    %rcx,%rdi
+    10ad:	mov    -0x148(%rbp),%r10
+    10b4:	lea    (%r10,%rdi,1),%r9
+    10b8:	sub    %rax,%rdi
+    10bb:	add    %r10,%rdi
+    10be:	sub    %rsi,%rcx
+    10c1:	xor    %r10d,%r10d
+    10c4:	data16 data16 cs nopw 0x0(%rax,%rax,1)
+std/slice.blood:95 (discriminator 65)
+    10d0:	vmovups (%rdi,%r10,1),%xmm0
+    10d6:	vmovups %xmm0,(%r9,%r10,1)
+    10dc:	add    $0xfffffffffffffff0,%r10
+    10e0:	cmp    %r10,%rcx
+    10e3:	jne    10d0 <block.decode_into+0x10d0>
+std/slice.blood:93 (discriminator 65)
+    10e5:	cmp    %rsi,%r8
+    10e8:	mov    -0xc0(%rbp),%r10
+    10ef:	mov    -0xb0(%rbp),%r9
+    10f6:	je     430 <block.decode_into+0x430>
+std/slice.blood:93
+    10fc:	mov    %rdx,%rcx
+    10ff:	neg    %rcx
+    1102:	add    %rbx,%rdx
+    1105:	add    -0xc8(%rbp),%rdx
+    110c:	mov    %rax,%rsi
+    110f:	neg    %rsi
+    1112:	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+std/slice.blood:95
+    1120:	movzbl (%rdx,%rsi,1),%edi
+    1124:	mov    %dil,(%rdx)
+std/slice.blood:93
+    1127:	dec    %rdx
+    112a:	inc    %rcx
+    112d:	jne    1120 <block.decode_into+0x1120>
+    112f:	jmp    430 <block.decode_into+0x430>
+std/slice.blood:80
+    1134:	mov    %rcx,%rsi
+    1137:	and    $0xffffffffffffff80,%rsi
+    113b:	lea    (%r8,%rbx,1),%rdx
+    113f:	mov    -0x130(%rbp),%r9
+    1146:	lea    (%r9,%rdx,1),%rdi
+    114a:	sub    %rax,%rdx
+    114d:	add    %r9,%rdx
+    1150:	xor    %r9d,%r9d
+    1153:	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+std/slice.blood:81 (discriminator 1153)
+    1160:	vmovups -0x60(%rdx,%r9,1),%ymm0
+    1167:	vmovups -0x40(%rdx,%r9,1),%ymm1
+    116e:	vmovups -0x20(%rdx,%r9,1),%ymm2
+    1175:	vmovups (%rdx,%r9,1),%ymm3
+    117b:	vmovups %ymm0,-0x60(%rdi,%r9,1)
+    1182:	vmovups %ymm1,-0x40(%rdi,%r9,1)
+    1189:	vmovups %ymm2,-0x20(%rdi,%r9,1)
+    1190:	vmovups %ymm3,(%rdi,%r9,1)
+    1196:	sub    $0xffffffffffffff80,%r9
+    119a:	cmp    %r9,%rsi
+    119d:	jne    1160 <block.decode_into+0x1160>
+std/slice.blood:80 (discriminator 1153)
+    119f:	cmp    %rsi,%rcx
+    11a2:	mov    -0xb0(%rbp),%r9
+    11a9:	je     430 <block.decode_into+0x430>
+std/slice.blood:80
+    11af:	test   $0x70,%cl
+    11b2:	je     124c <block.decode_into+0x124c>
+    11b8:	mov    %rcx,%rdi
+    11bb:	and    $0xfffffffffffffff0,%rdi
+    11bf:	lea    (%r8,%rdi,1),%rdx
+    11c3:	add    %rsi,%r8
+    11c6:	add    %rbx,%r8
+    11c9:	lea    (%r15,%r8,1),%r9
+    11cd:	sub    %rax,%r8
+    11d0:	add    %r15,%r8
+    11d3:	mov    %rdi,%r10
+    11d6:	sub    %rsi,%r10
+    11d9:	xor    %esi,%esi
+    11db:	nopl   0x0(%rax,%rax,1)
+std/slice.blood:81 (discriminator 65)
+    11e0:	vmovups (%r8,%rsi,1),%xmm0
+    11e6:	vmovups %xmm0,(%r9,%rsi,1)
+    11ec:	add    $0x10,%rsi
+    11f0:	cmp    %rsi,%r10
+    11f3:	jne    11e0 <block.decode_into+0x11e0>
+std/slice.blood:80 (discriminator 65)
+    11f5:	cmp    %rdi,%rcx
+    11f8:	mov    -0xc0(%rbp),%r10
+    11ff:	mov    -0xb0(%rbp),%r9
+    1206:	je     430 <block.decode_into+0x430>
+std/slice.blood:80
+    120c:	mov    %rax,%rcx
+    120f:	neg    %rcx
+    1212:	mov    %rdx,%rsi
+    1215:	neg    %rsi
+    1218:	add    %rbx,%rdx
+    121b:	add    %r15,%rdx
+    121e:	xchg   %ax,%ax
+std/slice.blood:81
+    1220:	movzbl (%rdx,%rcx,1),%edi
+    1224:	mov    %dil,(%rdx)
+std/slice.blood:80
+    1227:	dec    %rsi
+    122a:	inc    %rdx
+    122d:	cmp    %rsi,%rcx
+    1230:	jne    1220 <block.decode_into+0x1220>
+    1232:	jmp    430 <block.decode_into+0x430>
+    1237:	and    $0x7f,%r8d
+    123b:	jmp    5a8 <block.decode_into+0x5a8>
+    1240:	xor    %r8d,%r8d
+    1243:	mov    -0x30(%rbp),%r15
+    1247:	jmp    4c7 <block.decode_into+0x4c7>
+    124c:	add    %rsi,%r8
+    124f:	jmp    5e4 <block.decode_into+0x5e4>
+block.expand():
+    1254:	mov    %rax,%rcx
+src/block.blood:41
+        while end - pos >= 32 {
+    1257:	mov    %r12,%rdx
+    125a:	sub    %rbx,%rdx
+    125d:	jb     137c <block.decode_into+0x137c>
+    1263:	mov    %r10,%rax
+    1266:	sub    %rbx,%rax
+    1269:	nopl   0x0(%rax)
+    1270:	cmp    $0x20,%rdx
+    1274:	jb     12cf <block.decode_into+0x12cf>
+src/block.blood:42
+            let lane = std.simd.u8x32.load(dst, pos - back)
+    1276:	mov    %rbx,%rdx
+    1279:	sub    %rcx,%rdx
+    127c:	jb     13d0 <block.decode_into+0x13d0>
+    1282:	mov    %r10,%rsi
+    1285:	sub    %rdx,%rsi
+    1288:	jb     13df <block.decode_into+0x13df>
+    128e:	cmp    $0x1f,%rsi
+    1292:	jbe    13df <block.decode_into+0x13df>
+src/block.blood:43
+            std.simd.u8x32.store(lane, mut dst, pos)
+    1298:	sub    $0x20,%rax
+    129c:	setb   %sil
+    12a0:	cmp    %r10,%rbx
+    12a3:	ja     13ee <block.decode_into+0x13ee>
+    12a9:	test   %sil,%sil
+    12ac:	jne    13ee <block.decode_into+0x13ee>
+src/block.blood:42
+            let lane = std.simd.u8x32.load(dst, pos - back)
+    12b2:	vmovups (%r15,%rdx,1),%ymm0
+src/block.blood:43
+            std.simd.u8x32.store(lane, mut dst, pos)
+    12b8:	vmovups %ymm0,(%r15,%rbx,1)
+src/block.blood:44
+            pos += 32
+    12be:	add    $0x20,%rbx
+src/block.blood:41
+        while end - pos >= 32 {
+    12c2:	mov    %r12,%rdx
+    12c5:	sub    %rbx,%rdx
+    12c8:	jae    1270 <block.decode_into+0x1270>
+    12ca:	jmp    137c <block.decode_into+0x137c>
+    12cf:	mov    %rcx,%rax
+    12d2:	jmp    130a <block.decode_into+0x130a>
+    12d4:	data16 data16 cs nopw 0x0(%rax,%rax,1)
+src/block.blood:49
+        dst[pos] = dst[pos - back]
+    12e0:	mov    %rbx,%rsi
+    12e3:	sub    %rax,%rsi
+    12e6:	jb     139a <block.decode_into+0x139a>
+    12ec:	cmp    %r10,%rsi
+    12ef:	jae    13a9 <block.decode_into+0x13a9>
+    12f5:	cmp    %r10,%rbx
+    12f8:	jae    13bb <block.decode_into+0x13bb>
+    12fe:	movzbl (%r15,%rsi,1),%ecx
+    1303:	mov    %cl,(%r15,%rbx,1)
+src/block.blood:50
+        pos += 1
+    1307:	inc    %rbx
+src/block.blood:48
+    while pos < end {
+    130a:	cmp    %r12,%rbx
+    130d:	jb     12e0 <block.decode_into+0x12e0>
+block.decode_into():
+    130f:	mov    %r12,%rbx
+src/block.blood:61
+    while pos < src.len {
+    1312:	cmp    %r9,%r13
+    1315:	jb     dd <block.decode_into+0xdd>
+    131b:	jmp    1320 <block.decode_into+0x1320>
+    131d:	xor    %r11d,%r11d
+    1320:	xor    %edx,%edx
+    1322:	mov    %r11,%rax
+    1325:	add    $0x128,%rsp
+    132c:	pop    %rbx
+    132d:	pop    %r12
+    132f:	pop    %r13
+    1331:	pop    %r14
+    1333:	pop    %r15
+    1335:	pop    %rbp
+    1336:	vzeroupper
+    1339:	ret
+src/block.blood:101
+            if mode is .Strict && last_match != 0 {
+    133a:	cmpb   $0x1,-0x10c(%rbp)
+    1341:	jne    1371 <block.decode_into+0x1371>
+    1343:	test   %r14,%r14
+    1346:	je     1371 <block.decode_into+0x1371>
+    1348:	xor    %r11d,%r11d
+    134b:	mov    $0x0,%edx
+src/block.blood:102
+                if literals < 5 || (literals < 12 && last_match < 12 - literals) {
+    1350:	cmp    $0x5,%r12
+    1354:	jb     1322 <block.decode_into+0x1322>
+    1356:	cmp    $0xb,%r12
+    135a:	ja     1371 <block.decode_into+0x1371>
+    135c:	mov    $0xc,%eax
+    1361:	sub    %r12,%rax
+    1364:	xor    %r11d,%r11d
+    1367:	mov    $0x0,%edx
+    136c:	cmp    %rax,%r14
+    136f:	jb     1322 <block.decode_into+0x1322>
+    1371:	mov    $0x1,%r11d
+    1377:	mov    %rbx,%rdx
+src/block.blood:106
+            return .Some(used)
+    137a:	jmp    1322 <block.decode_into+0x1322>
+block.expand():
+src/block.blood:41
+        while end - pos >= 32 {
+    137c:	lea    0x0(%rip),%rdi        # 1383 <block.decode_into+0x1383>
+			137f: R_X86_64_PC32	.lsite_66e0c9b41c5dd93278d777409a14440e-0x4
+    1383:	vzeroupper
+    1386:	call   138b <block.decode_into+0x138b>
+			1387: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+block.decode_into():
+src/block.blood:16
+        if part > limit - n { return .None }
+    138b:	lea    0x0(%rip),%rdi        # 1392 <block.decode_into+0x1392>
+			138e: R_X86_64_PC32	.lsite_4dba0136700d9d2e11846dab12af4bcc-0x4
+block.length():
+src/block.blood:16
+    1392:	vzeroupper
+    1395:	call   139a <block.decode_into+0x139a>
+			1396: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+block.expand():
+src/block.blood:49
+        dst[pos] = dst[pos - back]
+    139a:	lea    0x0(%rip),%rdi        # 13a1 <block.decode_into+0x13a1>
+			139d: R_X86_64_PC32	.lsite_56ce76685aef0fa43025b0c4f6e52e18-0x4
+    13a1:	vzeroupper
+    13a4:	call   13a9 <block.decode_into+0x13a9>
+			13a5: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+    13a9:	lea    0x0(%rip),%rdi        # 13b0 <block.decode_into+0x13b0>
+			13ac: R_X86_64_PC32	.lsite_56ce76685aef0fa43025b0c4f6e52e18-0x4
+    13b0:	mov    %r10,%rdx
+    13b3:	vzeroupper
+    13b6:	call   13bb <block.decode_into+0x13bb>
+			13b7: R_X86_64_PLT32	__blood_trap_bounds-0x4
+    13bb:	lea    0x0(%rip),%rdi        # 13c2 <block.decode_into+0x13c2>
+			13be: R_X86_64_PC32	.lsite_56ce76685aef0fa43025b0c4f6e52e18-0x4
+    13c2:	mov    %rbx,%rsi
+    13c5:	mov    %r10,%rdx
+    13c8:	vzeroupper
+    13cb:	call   13d0 <block.decode_into+0x13d0>
+			13cc: R_X86_64_PLT32	__blood_trap_bounds-0x4
+src/block.blood:42
+            let lane = std.simd.u8x32.load(dst, pos - back)
+    13d0:	lea    0x0(%rip),%rdi        # 13d7 <block.decode_into+0x13d7>
+			13d3: R_X86_64_PC32	.lsite_90ae2a31e22b3609cb40f7de1217de37-0x4
+    13d7:	vzeroupper
+    13da:	call   13df <block.decode_into+0x13df>
+			13db: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+    13df:	lea    0x0(%rip),%rdi        # 13e6 <block.decode_into+0x13e6>
+			13e2: R_X86_64_PC32	.lsite_90ae2a31e22b3609cb40f7de1217de37-0x4
+    13e6:	vzeroupper
+    13e9:	call   13ee <block.decode_into+0x13ee>
+			13ea: R_X86_64_PLT32	__blood_trap_bounds_check-0x4
+src/block.blood:43
+            std.simd.u8x32.store(lane, mut dst, pos)
+    13ee:	lea    0x0(%rip),%rdi        # 13f5 <block.decode_into+0x13f5>
+			13f1: R_X86_64_PC32	.lsite_5fa6563b17109d08d58fdb9ae880850d-0x4
+    13f5:	vzeroupper
+    13f8:	call   13fd <block.decode_into+0x13fd>
+			13f9: R_X86_64_PLT32	__blood_trap_bounds_check-0x4
+block.decode_into():
+src/block.blood:94
+        if literals > src.len - pos || literals > dst.len - used { return .None }
+    13fd:	lea    0x0(%rip),%rdi        # 1404 <block.decode_into+0x1404>
+			1400: R_X86_64_PC32	.lsite_50304bf0a3cd93f613aba3de51aeca16-0x4
+    1404:	vzeroupper
+    1407:	call   140c <block.decode_into+0x140c>
+			1408: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+block.expand():
+src/block.blood:36
+        while back < 32 && end - pos >= back {
+    140c:	lea    0x0(%rip),%rdi        # 1413 <block.decode_into+0x1413>
+			140f: R_X86_64_PC32	.lsite_8538274a194bb8cb8c211c7b1200a9c2-0x4
+    1413:	vzeroupper
+    1416:	call   141b <block.decode_into+0x141b>
+			1417: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+src/block.blood:37
+            std.slice.copy_within(mut dst, pos, pos - back, back)
+    141b:	lea    0x0(%rip),%rdi        # 1422 <block.decode_into+0x1422>
+			141e: R_X86_64_PC32	.lsite_8e965b6c485999c792c2d97ecf500496-0x4
+    1422:	vzeroupper
+    1425:	call   142a <block.decode_into+0x142a>
+			1426: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+block.decode_into():
+src/block.blood:111
+        pos += 2
+    142a:	lea    0x0(%rip),%rdi        # 1431 <block.decode_into+0x1431>
+			142d: R_X86_64_PC32	.lsite_5f4c66ac82b224bc9a385f3af46262ba-0x4
+    1431:	vzeroupper
+    1434:	call   1439 <block.decode_into+0x1439>
+			1435: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+src/block.blood:68
+        if literals < 15 && src.len - pos >= 17 && dst.len - used >= 46 {
+    1439:	lea    0x0(%rip),%rdi        # 1440 <block.decode_into+0x1440>
+			143c: R_X86_64_PC32	.lsite_af8438d4ad3d380c8bd48e034df1bd6c-0x4
+    1440:	vzeroupper
+    1443:	call   1448 <block.decode_into+0x1448>
+			1444: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+src/block.blood:117
+        if count > dst.len - used { return .None }
+    1448:	lea    0x0(%rip),%rdi        # 144f <block.decode_into+0x144f>
+			144b: R_X86_64_PC32	.lsite_8e1cab1debc85029534f9ebcf2224194-0x4
+    144f:	vzeroupper
+    1452:	call   1457 <block.decode_into+0x1457>
+			1453: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+block.expand():
+src/block.blood:28
+    let end = start + count
+    1457:	lea    0x0(%rip),%rdi        # 145e <block.decode_into+0x145e>
+			145a: R_X86_64_PC32	.lsite_9cd2957fa12caf48fb13e699aabb2016-0x4
+    145e:	vzeroupper
+    1461:	call   1466 <block.decode_into+0x1466>
+			1462: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+block.decode_into():
+src/block.blood:115
+            count = length(src, mut pos, 19, dst.len - used) ?? return .None
+    1466:	lea    0x0(%rip),%rdi        # 146d <block.decode_into+0x146d>
+			1469: R_X86_64_PC32	.lsite_3335904cd58e589443cc07d63f538bbb-0x4
+    146d:	vzeroupper
+    1470:	call   1475 <block.decode_into+0x1475>
+			1471: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+src/block.blood:92
+            literals = length(src, mut pos, 15, dst.len - used) ?? return .None
+    1475:	lea    0x0(%rip),%rdi        # 147c <block.decode_into+0x147c>
+			1478: R_X86_64_PC32	.lsite_006d1f6019afbd086c862033b91c6634-0x4
+    147c:	vzeroupper
+    147f:	call   1484 <block.decode_into+0x1484>
+			1480: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+block.expand():
+src/block.blood:31
+        let value = dst[start - 1]
+    1484:	lea    0x0(%rip),%rdi        # 148b <block.decode_into+0x148b>
+			1487: R_X86_64_PC32	.lsite_b828e04de9548174315c68cd0e8f530a-0x4
+    148b:	vzeroupper
+    148e:	call   1493 <block.decode_into+0x1493>
+			148f: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+    1493:	lea    0x0(%rip),%rdi        # 149a <block.decode_into+0x149a>
+			1496: R_X86_64_PC32	.lsite_b828e04de9548174315c68cd0e8f530a-0x4
+    149a:	mov    %r10,%rdx
+    149d:	vzeroupper
+    14a0:	call   14a5 <block.decode_into+0x14a5>
+			14a1: R_X86_64_PLT32	__blood_trap_bounds-0x4
+src/block.blood:32
+        std.slice.fill(mut dst[start..end], value)
+    14a5:	lea    0x0(%rip),%rdi        # 14ac <block.decode_into+0x14ac>
+			14a8: R_X86_64_PC32	.lsite_5695054dc4d87d2c1241f7517d403bc2-0x4
+    14ac:	vzeroupper
+    14af:	call   14b4 <block.decode_into+0x14b4>
+			14b0: R_X86_64_PLT32	__blood_trap_bounds_check-0x4
+block.decode_into():
+src/block.blood:80
+                std.simd.u8x16.store(head, mut dst, used)
+    14b4:	lea    0x0(%rip),%rdi        # 14bb <block.decode_into+0x14bb>
+			14b7: R_X86_64_PC32	.lsite_662d68b81b00c3dcebc52429d257ad11-0x4
+    14bb:	vzeroupper
+    14be:	call   14c3 <block.decode_into+0x14c3>
+			14bf: R_X86_64_PLT32	__blood_trap_bounds_check-0x4
+src/block.blood:83
+                let copy = std.simd.u8x32.load(dst, start - d)
+    14c3:	lea    0x0(%rip),%rdi        # 14ca <block.decode_into+0x14ca>
+			14c6: R_X86_64_PC32	.lsite_b0140c591fd950a1daadd38e808df686-0x4
+    14ca:	vzeroupper
+    14cd:	call   14d2 <block.decode_into+0x14d2>
+			14ce: R_X86_64_PLT32	__blood_trap_bounds_check-0x4
+src/block.blood:84
+                std.simd.u8x32.store(copy, mut dst, start)
+    14d2:	lea    0x0(%rip),%rdi        # 14d9 <block.decode_into+0x14d9>
+			14d5: R_X86_64_PC32	.lsite_6b4d5f7b2fbeddfc119c8bffb6c4853c-0x4
+    14d9:	vzeroupper
+    14dc:	call   14e1 <block.decode_into+0x14e1>
+			14dd: R_X86_64_PLT32	__blood_trap_bounds_check-0x4
+std/bytes.blood:2388
+    14e1:	lea    0x0(%rip),%rdi        # 14e8 <block.decode_into+0x14e8>
+			14e4: R_X86_64_PC32	.lsite_abb479910b01bcfc0c02892673fe6f21-0x4
+std.bytes.load_u16_le():
+std/bytes.blood:2388
+    14e8:	mov    %r9,%rsi
+    14eb:	mov    %r9,%rdx
+    14ee:	vzeroupper
+    14f1:	call   14f6 <block.decode_into+0x14f6>
+			14f2: R_X86_64_PLT32	__blood_trap_bounds-0x4
+std.slice.copy_within():
+std/slice.blood:66
+    14f6:	lea    0x0(%rip),%rdi        # 14fd <block.decode_into+0x14fd>
+			14f9: R_X86_64_PC32	.blame_caller-0x4
+    14fd:	lea    0x0(%rip),%rsi        # 1504 <block.decode_into+0x1504>
+			1500: R_X86_64_PC32	.fn_606c2ffbfcc68a8e9a7d82e24c1cf5c7-0x4
+    1504:	mov    $0x2e,%edx
+    1509:	vzeroupper
+    150c:	call   1511 <block.decode_into+0x1511>
+			150d: R_X86_64_PLT32	__blood_blame-0x4
+    1511:	lea    0x0(%rip),%rdi        # 1518 <block.decode_into+0x1518>
+			1514: R_X86_64_PC32	.lsite_ed9cc7e21023b64b164a691842d2cbd6-0x4
+    1518:	call   151d <.loc_f972a6cf8715d7f4a21972604d79a4fd+0x125d>
+			1519: R_X86_64_PLT32	__blood_trap_requires_violation-0x4

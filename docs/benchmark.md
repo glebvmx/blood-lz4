@@ -17,10 +17,12 @@ go build -trimpath -o bin/godec ./cmd/godec
 go build -trimpath -o bin/bench ./cmd/bench
 clang -O3 -DNDEBUG -I "$LZ4_DIR/lib" \
   bench/c/main.c "$LZ4_DIR/lib/lz4.c" -o bin/cdec
-bin/bench -cpu "$CPU" -out results/baseline -silesia .work/silesia.tar.gz
+bin/bench -cpu "$CPU" -out .work/baseline -silesia .work/silesia.tar.gz -revision "$(git rev-parse HEAD)"
 ```
 
-Use a fresh output directory for each run. With the optimized Blood binary in place, add `-only blood` to the command and change the output directory to `results/optimized`. `-samples` accepts at least 10 follow-up observations per case and mode. Its default is 20. `-batch` controls the target per observation and defaults to 12 ms. `-revision` records the benchmark source revision. A successful run has both raw and summary files. An interrupted run may leave a partial `raw.csv`.
+Use a fresh output directory for each run. Build the baseline at `0dc7e562bac3124ded805a09e9d50f6bef4ab483`. In the same working directory switch to `f4f19d3373f94718e5b6b1ebfd7d8bbae5f361e1`, rebuild only Blood with the same compiler flags, rerun the correctness checks and repeat the full six-mode command with `-out .work/optimized`. Keep the three existing control executables. Run `go run ./cmd/compare .work/baseline .work/optimized` to check the pair.
+
+`-samples` accepts 10 or more observations per case and mode. Its default is 20, required for the published comparison. `-batch` controls the target per observation and defaults to 12 ms. `-revision` records the benchmark source revision. A successful run has both raw and summary files. An interrupted run may leave a partial `raw.csv`.
 
 ## Workloads
 
@@ -48,3 +50,11 @@ RUNNER bench MODE SRC CAPACITY WARMUP ITERATIONS
 ```
 
 Decode writes the decoded bytes to `DST` and returns exit 0. A rejected block returns exit 2. I/O and usage errors return exit 1. Bench writes three decimal fields for the elapsed nanoseconds, decoded size and unsigned 64-bit checksum, followed by an optional total allocation count. Its checksum starts at zero and adds the output size and the byte at `iteration % size` every iteration. The configured iteration bounds keep this sum within u64. Iteration numbering starts at zero in each warmup and timed batch.
+
+## Intermediate revision
+
+The first optimization at `47054027e91738236545a2b5743d23e858d692d4` is in
+[results/lanes](../results/lanes/summary.md). To reproduce all three runs,
+measure it between the baseline and final revision, changing the output
+directory to `.work/lanes`. The release includes the separate
+[comparison with the baseline](../results/lanes/comparison.md).
