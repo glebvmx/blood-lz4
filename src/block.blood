@@ -7,6 +7,7 @@ pub enum Mode { Normal, Strict }
 
 // Consume extensions up to and including the first octet smaller than 255.
 // Keeping a remaining budget makes even a hostile chain safe to add.
+@inline(never)
 priv fn length(src: [u8], mut pos: u64, base: u64, limit: u64) -> Option<u64> {
     if base > limit { return .None }
     let n = base
@@ -85,42 +86,35 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
         let token = src[pos].to_u64()
         pos += 1
         let literals = token >> 4
-        // One literal extension, up to 32 literals, two offset bytes
-        // and one match extension. A miss does not consume input.
-        if src.len - pos >= 36 && dst.len - used >= 96 {
-            let first = pos
-            let n = literals
-            if n == 15 {
-                n += src[first].to_u64()
-                first += 1
+        // Rattle's short-sequence probe. At most 14 literals, two offset
+        // bytes and one extension. Both snapshots fit the physical slices.
+        // A miss changes neither the cursors nor the output.
+        if literals < 15 && src.len - pos >= 17 && dst.len - used >= 78 {
+            let offset_at = pos + literals
+            let d = std.bytes.load_u16_le(src, offset_at).to_u64()
+            let run = (token & 15) + 4
+            let next = offset_at + 2
+            if run == 19 {
+                run += src[next].to_u64()
+                next += 1
             }
-            if n <= 32 {
-                let offset_at = first + n
-                let d = std.bytes.load_u16_le(src, offset_at).to_u64()
-                let run = (token & 15) + 4
-                let next = offset_at + 2
-                if run == 19 {
-                    run += src[next].to_u64()
-                    next += 1
+            let start = used + literals
+            if run <= 64 && run <= d && d <= start {
+                let head = std.simd.u8x16.load(src, pos)
+                std.simd.u8x16.store(head, mut dst, used)
+                // The dictionary may include literals written just above.
+                // Only the first run bytes of this snapshot are committed.
+                let copy = std.simd.u8x32.load(dst, start - d)
+                std.simd.u8x32.store(copy, mut dst, start)
+                if run > 32 {
+                    let tail = start + run - 32
+                    let more = std.simd.u8x32.load(dst, tail - d)
+                    std.simd.u8x32.store(more, mut dst, tail)
                 }
-                let start = used + n
-                if run <= 64 && run <= d && d <= start {
-                    let head = std.simd.u8x32.load(src, first)
-                    std.simd.u8x32.store(head, mut dst, used)
-                    // The dictionary may include literals written just above.
-                    // Only the first run bytes of this snapshot are committed.
-                    let copy = std.simd.u8x32.load(dst, start - d)
-                    std.simd.u8x32.store(copy, mut dst, start)
-                    if run > 32 {
-                        let tail = start + run - 32
-                        let more = std.simd.u8x32.load(dst, tail - d)
-                        std.simd.u8x32.store(more, mut dst, tail)
-                    }
-                    pos = next
-                    used = start + run
-                    last_match = run
-                    continue
-                }
+                pos = next
+                used = start + run
+                last_match = run
+                continue
             }
         }
         if literals == 15 {
