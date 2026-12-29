@@ -26,3 +26,16 @@ jobs:
           blood test --release --seeds 32 2>&1 | tee .work/diagnostics
           blood test --asan 2>&1 | tee .work/diagnostics
           blood build --release --opt 3 driver.main -o bin/blood 2>&1 | tee .work/diagnostics
+      - name: Cross-language correctness
+        run: |
+          set -eo pipefail
+          trap 'tail -35 .work/diagnostics | sed "s/^/::error::/"' ERR
+          mkdir -p .work/lz4
+          curl -fLsS --retry 3 https://codeload.github.com/lz4/lz4/tar.gz/36f36d0f3e59668936da3d2b3a48e85cd1613062 -o .work/lz4.tgz
+          echo 'b72b59238b072c7d74a0f041e268debdd7f7b1d9fd76ca3b104d8e33a52b2396  .work/lz4.tgz' | sha256sum -c
+          tar xzf .work/lz4.tgz --strip-components=1 -C .work/lz4
+          clang -O3 -DNDEBUG -I.work/lz4/lib bench/c/main.c .work/lz4/lib/lz4.c -o bin/cdec 2>&1 | tee .work/diagnostics
+          go build -trimpath -o bin/godec ./cmd/godec 2>&1 | tee .work/diagnostics
+          go build -trimpath -o bin/check ./cmd/check 2>&1 | tee .work/diagnostics
+          go run ./cmd/rattlesetup 2>&1 | tee .work/diagnostics
+          bin/check 2>&1 | tee .work/diagnostics

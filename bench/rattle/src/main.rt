@@ -1,0 +1,79 @@
+#![dialect(Rust)]
+// Copyright 2026 Gleb Orlioglo (glebvmx)
+// SPDX-License-Identifier: Apache-2.0
+
+use std::{env, fs, process, time::Instant};
+
+fn fail(message: &str) -> ! {
+    eprintln!("{message}");
+    process::exit(1);
+}
+
+fn decode(block: &[u8], out: &mut Vec<u8>, strict: bool) -> Option<usize> {
+    if strict {
+        lz4::decode_strict_into(block, out)
+    } else {
+        lz4::decode_into(block, out)
+    }
+}
+
+#[inline(never)]
+fn run(block: &[u8], out: &mut Vec<u8>, strict: bool, size: usize, iterations: usize) -> Option<u64> {
+    let mut checksum = 0u64;
+    for iteration in 0..iterations {
+        if decode(block, out, strict) != Some(size) {
+            return None;
+        }
+        checksum += size as u64 + out[iteration % size] as u64;
+    }
+    Some(checksum)
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let usage = "usage: rattle bench MODE SRC SIZE WARMUP ITERS | rattle decode MODE SRC SIZE DST";
+    if args.len() != 6 && args.len() != 7 {
+        fail(usage);
+    }
+    let strict = match args[2].as_str() {
+        "normal" => false,
+        "strict" => true,
+        _ => fail(usage),
+    };
+    let size = args[4].parse::<usize>().unwrap_or_else(|_| fail("invalid size"));
+    let capacity = size.checked_add(64).unwrap_or_else(|| fail("size plus slack overflows"));
+    let block = fs::read(&args[3]).unwrap_or_else(|_| fail("cannot read source block"));
+    let mut out = vec![0u8; capacity];
+
+    if args[1] == "decode" && args.len() == 6 {
+        // Rattle's size parameter is a hint. The original decoder can grow the window.
+        match decode(&block, &mut out, strict) {
+            Some(n) => fs::write(&args[5], &out[..n]).unwrap_or_else(|_| fail("cannot write output")),
+            None => process::exit(2),
+        }
+        return;
+    }
+    if args[1] != "bench" || args.len() != 7 {
+        fail(usage);
+    }
+    let warmup = args[5].parse::<usize>().unwrap_or_else(|_| fail("invalid warmup count"));
+    let iterations = args[6].parse::<usize>().unwrap_or_else(|_| fail("invalid iteration count"));
+    if size == 0 || iterations == 0 {
+        fail("benchmark needs positive size and iteration count");
+    }
+    let limit = (size as u64).checked_add(255).unwrap_or_else(|| fail("checksum bound overflows"));
+    if (iterations as u64) > u64::MAX / limit || (warmup as u64) > u64::MAX / limit {
+        fail("checksum could overflow");
+    }
+
+    let window = (out.as_ptr(), out.len(), out.capacity());
+    run(&block, &mut out, strict, size, warmup).unwrap_or_else(|| fail("warmup decoded wrong length or rejected block"));
+    let start = Instant::now();
+    let result = run(&block, &mut out, strict, size, iterations);
+    let elapsed = start.elapsed().as_nanos();
+    let checksum = result.unwrap_or_else(|| fail("benchmark decoded wrong length or rejected block"));
+    if window != (out.as_ptr(), out.len(), out.capacity()) {
+        fail("decoder changed the initialized window");
+    }
+    println!("{} {} {}", elapsed, size, checksum);
+}
