@@ -23,6 +23,7 @@ priv fn length(src: [u8], mut pos: u64, base: u64, limit: u64) -> Option<u64> {
 // The caller has established 0 < distance <= start and count <= len - start.
 // A lane must be completely initialized before the load. For short periods
 // seed a full lane by copying the current period, then doubling it.
+@inline(never)
 priv fn expand(mut dst: [u8], start: u64, distance: u64, count: u64) {
     let pos = start
     let end = start + count
