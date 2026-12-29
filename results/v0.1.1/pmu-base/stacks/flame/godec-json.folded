@@ -1,0 +1,10 @@
+_rt0_amd64_linux;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.check;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlock.abi0 624
+runtime.morestack.abi0;runtime.goschedImpl 1
+runtime.morestack.abi0;runtime.newstack;runtime.goschedImpl;runtime.schedule 1
+runtime.rt0_go.abi0;[unknown];[unknown];[unknown] 1
+runtime.rt0_go.abi0;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.rt0_go.abi0;runtime.args.abi0;runtime.args;runtime.sysargs;runtime.vdsoauxv;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.rt0_go.abi0;runtime.schedinit;cpu.Initialize;cpu.doinit;runtime.newobject;runtime.mallocgc;runtime.mallocgcSmallScanNoHeader;runtime.(*mcache).nextFree;runtime.(*mcache).refill;runtime.(*mcentral).cacheSpan;runtime.(*mcentral).grow;runtime.(*mheap).alloc;runtime.(*mheap).alloc.func1;runtime.(*mheap).allocSpan;runtime.(*mheap).grow;runtime.(*mheap).sysAlloc;runtime.sysReserveOS;runtime.sysMmap.abi0;[unknown] 1
+runtime.rt0_go.abi0;runtime.settls.abi0;[unknown] 1

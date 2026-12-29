@@ -1,0 +1,7 @@
+decoder,workload,rank,symbol,self_overhead_pct
+blood,json,1,block.decode_into,99.78
+blood,logs,1,block.decode_into,99.90
+blood,repetitive,1,block.expand,88.46
+blood,repetitive,2,block.decode_into,11.11
+blood,silesia,1,block.decode_into,91.20
+blood,silesia,2,block.expand,2.97

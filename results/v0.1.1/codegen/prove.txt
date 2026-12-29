@@ -1,0 +1,99 @@
+prove block.decode_into
+def block.decode_into (src/block.blood)
+[LOOP] PROVED  Index  src/block.blood:85:21
+[LOOP] PROVED  int_add  src/block.blood:86:9
+[LOOP] PROVED  shr  src/block.blood:87:24
+[LOOP] PROVED  int_sub  src/block.blood:91:29
+[LOOP] CHECKED  int_sub  src/block.blood:91:52
+[LOOP] PROVED  int_add  src/block.blood:92:29
+[LOOP] PROVED  int_add  src/block.blood:94:23
+[LOOP] PROVED  int_add  src/block.blood:95:24
+[LOOP] PROVED  Index  src/block.blood:97:24
+[LOOP] PROVED  int_add  src/block.blood:97:17
+[LOOP] PROVED  int_add  src/block.blood:98:17
+[LOOP] PROVED  int_add  src/block.blood:100:25
+[LOOP] CHECKED  simd_load  src/block.blood:102:28
+[LOOP] CHECKED  simd_store  src/block.blood:103:17
+[LOOP] PROVED  int_sub  src/block.blood:106:53
+[LOOP] CHECKED  simd_load  src/block.blood:106:28
+[LOOP] CHECKED  simd_store  src/block.blood:107:17
+[LOOP] PROVED  int_add  src/block.blood:109:32
+[LOOP] PROVED  int_sub  src/block.blood:109:32
+[LOOP] PROVED  int_sub  src/block.blood:110:57
+[LOOP] CHECKED  simd_load  src/block.blood:110:32
+[LOOP] CHECKED  simd_store  src/block.blood:111:21
+[LOOP] PROVED  int_add  src/block.blood:114:24
+[LOOP] CHECKED  int_sub  src/block.blood:120:49
+[LOOP] CHECKED  int_sub  src/block.blood:122:23
+[LOOP] CHECKED  int_sub  src/block.blood:122:51
+[LOOP] PROVED  int_sub  src/block.blood:123:30
+[LOOP] PROVED  int_sub  src/block.blood:123:53
+[LOOP] PROVED  simd_load  src/block.blood:124:23
+[LOOP] PROVED  simd_store  src/block.blood:125:13
+[LOOP] PROVED  int_add  src/block.blood:127:13
+[LOOP] PROVED  int_add  src/block.blood:128:21
+[LOOP] PROVED  int_add  src/block.blood:128:37
+[LOOP] PROVED  Index  src/block.blood:128:33
+[LOOP] PROVED  Index  src/block.blood:128:17
+[LOOP] PROVED  int_add  src/block.blood:131:9
+[LOOP] PROVED  int_add  src/block.blood:132:9
+PROVED  int_sub  src/block.blood:135:67
+[LOOP] PROVED  int_sub  src/block.blood:142:12
+[LOOP] CHECKED  int_add  src/block.blood:144:9
+[LOOP] PROVED  int_add  src/block.blood:146:21
+[LOOP] CHECKED  int_sub  src/block.blood:148:46
+[LOOP] CHECKED  int_sub  src/block.blood:150:20
+[LOOP] PROVED  int_sub  src/block.blood:153:48
+[LOOP] PROVED  int_sub  src/block.blood:154:49
+[LOOP] PROVED  simd_load  src/block.blood:154:24
+[LOOP] PROVED  simd_store  src/block.blood:155:13
+[LOOP] PROVED  int_add  src/block.blood:159:9
+35 proved, 13 checked (72.3% loop-proved)
+prove block.expand
+def block.expand (src/block.blood)
+CHECKED  int_add  src/block.blood:29:15
+CHECKED  int_sub  src/block.blood:32:25
+CHECKED  Index  src/block.blood:32:21
+CHECKED  SliceSub  src/block.blood:33:28
+CHECKED  int_sub  src/block.blood:40:22
+[LOOP] PROVED  int_sub  src/block.blood:41:28
+[LOOP] PROVED  int_sub  src/block.blood:42:24
+[LOOP] PROVED  int_sub  src/block.blood:43:23
+[LOOP] PROVED  int_sub  src/block.blood:43:42
+[LOOP] PROVED  int_add  src/block.blood:44:13
+[LOOP] CHECKED  int_add  src/block.blood:44:36
+[LOOP] PROVED  int_add  src/block.blood:44:51
+[LOOP] CHECKED  Index  src/block.blood:44:47
+[LOOP] CHECKED  Index  src/block.blood:44:32
+[LOOP] CHECKED  int_add  src/block.blood:45:13
+PROVED  int_sub  src/block.blood:47:20
+[LOOP] PROVED  int_add  src/block.blood:48:9
+[LOOP] PROVED  int_sub  src/block.blood:48:42
+[LOOP] CHECKED  Index  src/block.blood:48:38
+[LOOP] CHECKED  Index  src/block.blood:48:29
+[LOOP] CHECKED  int_sub  src/block.blood:52:28
+[LOOP] CHECKED  int_sub  src/block.blood:53:49
+[LOOP] PROVED  int_add  src/block.blood:54:13
+[LOOP] PROVED  int_add  src/block.blood:55:13
+[LOOP] CHECKED  int_sub  src/block.blood:57:15
+[LOOP] CHECKED  int_sub  src/block.blood:58:49
+[LOOP] CHECKED  simd_load  src/block.blood:58:24
+[LOOP] CHECKED  simd_store  src/block.blood:59:13
+[LOOP] PROVED  int_add  src/block.blood:60:13
+PROVED  int_sub  src/block.blood:65:49
+CHECKED  int_sub  src/block.blood:65:49
+CHECKED  simd_load  src/block.blood:65:24
+PROVED  int_sub  src/block.blood:66:49
+CHECKED  simd_store  src/block.blood:66:13
+[LOOP] CHECKED  int_sub  src/block.blood:72:24
+[LOOP] CHECKED  Index  src/block.blood:72:20
+[LOOP] CHECKED  Index  src/block.blood:72:9
+[LOOP] PROVED  int_add  src/block.blood:73:9
+15 proved, 23 checked (44.4% loop-proved)
+prove block.length
+def block.length (src/block.blood)
+[LOOP] PROVED  Index  src/block.blood:14:20
+[LOOP] PROVED  int_add  src/block.blood:15:9
+[LOOP] CHECKED  int_sub  src/block.blood:16:19
+[LOOP] PROVED  int_add  src/block.blood:17:9
+3 proved, 1 checked (75.0% loop-proved)

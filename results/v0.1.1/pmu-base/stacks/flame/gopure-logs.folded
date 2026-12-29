@@ -1,0 +1,12 @@
+[unknown];[unknown];runtime.mstart.abi0;runtime.mstart0;runtime.mstart1;runtime.sysmon 1
+_rt0_amd64_linux;[unknown] 1
+_rt0_amd64_linux;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlockGo 809
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlockGo;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;runtime.memmove 191
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;runtime.sigreturn__sigaction.abi0;runtime.sigtramp.abi0;runtime.sigtrampgo;runtime.sighandler;runtime.doSigPreempt;runtime.isAsyncSafePoint;runtime.findfunc 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;runtime.ReadMemStats;runtime.systemstack.abi0;runtime.ReadMemStats.func1;runtime.readmemstats_m;runtime.flushallmcaches;runtime.flushmcache;runtime.(*mcache).releaseAll;runtime.(*mcentral).uncacheSpan;runtime.(*spanSet).push;[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.morestack.abi0;runtime.newstack;runtime.mstart.abi0;runtime.mstart0;runtime.mstart1;runtime.sysmon 1
+runtime.rt0_go.abi0;[unknown] 1
+runtime.rt0_go.abi0;runtime.args.abi0;runtime.args;runtime.sysargs;runtime.sysauxv;runtime.vdsoauxv;runtime.vdsoFindVersion;bytealg.IndexByteString.abi0;[unknown] 1
+runtime.rt0_go.abi0;runtime.schedinit;runtime.itabsinit;runtime.lock2 1

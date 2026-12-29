@@ -1,0 +1,1214 @@
+ Percent |	Source code & Disassembly of bsym for cycles:u (627 samples, percent: local period)
+---------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Disassembly of section .text:
+         :
+         : 5    000000000000c640 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1>:
+    0.00 :   c640:   push   %rbp
+    0.00 :   c641:   mov    %rsp,%rbp
+    0.00 :   c644:   push   %r15
+    0.00 :   c646:   push   %r14
+    0.00 :   c648:   push   %r13
+    0.00 :   c64a:   push   %r12
+    0.00 :   c64c:   push   %rbx
+    0.00 :   c64d:   sub    $0x128,%rsp
+    0.00 :   c654:   test   %rsi,%rsi
+    0.00 :   c657:   je     d95d <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x131d>
+    0.00 :   c65d:   mov    %rcx,%r10
+    0.00 :   c660:   mov    %rsi,%r9
+    0.00 :   c663:   mov    %r8d,-0x10c(%rbp)
+    0.00 :   c66a:   lea    -0x2(%rsi),%rax
+    0.00 :   c66e:   mov    %rax,-0x120(%rbp)
+    0.00 :   c675:   lea    0x1(%rdx),%rax
+    0.00 :   c679:   mov    %rax,-0x100(%rbp)
+    0.00 :   c680:   lea    0x2(%rdx),%rax
+    0.00 :   c684:   mov    %rax,-0xe0(%rbp)
+    0.00 :   c68b:   lea    0x3(%rdx),%rax
+    0.00 :   c68f:   mov    %rax,-0xe8(%rbp)
+    0.00 :   c696:   lea    0x4(%rdx),%rax
+    0.00 :   c69a:   mov    %rax,-0x138(%rbp)
+    0.00 :   c6a1:   lea    -0x1(%rdx),%rax
+    0.00 :   c6a5:   mov    %rax,-0xc8(%rbp)
+    0.00 :   c6ac:   lea    -0x2(%rdx),%rax
+    0.00 :   c6b0:   mov    %rax,-0xf8(%rbp)
+    0.00 :   c6b7:   lea    -0x3(%rdx),%rax
+    0.00 :   c6bb:   mov    %rax,-0xf0(%rbp)
+    0.00 :   c6c2:   lea    -0x4(%rdx),%rax
+    0.00 :   c6c6:   mov    %rax,-0xd8(%rbp)
+    0.00 :   c6cd:   lea    -0x40(%rdx),%rax
+    0.00 :   c6d1:   mov    %rax,-0x128(%rbp)
+    0.00 :   c6d8:   lea    -0x20(%rdx),%rax
+    0.00 :   c6dc:   mov    %rax,-0x140(%rbp)
+    0.00 :   c6e3:   lea    -0x10(%rdx),%rax
+    0.00 :   c6e7:   mov    %rax,-0x148(%rbp)
+    0.00 :   c6ee:   lea    0x60(%rdx),%rax
+    0.00 :   c6f2:   mov    %rax,-0x130(%rbp)
+    0.00 :   c6f9:   xor    %r11d,%r11d
+    0.00 :   c6fc:   xor    %ebx,%ebx
+    0.00 :   c6fe:   xor    %r14d,%r14d
+    0.00 :   c701:   xor    %r13d,%r13d
+    0.00 :   c704:   mov    %rcx,-0xc0(%rbp)
+    0.00 :   c70b:   mov    %rsi,-0xb0(%rbp)
+    0.00 :   c712:   mov    %rdi,-0x108(%rbp)
+    0.00 :   c719:   mov    %rdx,-0x30(%rbp)
+    0.00 :   c71d:   movzbl (%rdi,%r13,1),%r8d
+    0.00 :   c722:   mov    %r13,%r15
+    0.00 :   c725:   inc    %r15
+    0.00 :   c728:   mov    %r8d,%r12d
+    0.00 :   c72b:   shr    $0x4,%r12d
+    0.00 :   c72f:   cmp    $0xf,%r12d
+    0.00 :   c733:   setne  %al
+    0.00 :   c736:   mov    %r9,%rcx
+    0.00 :   c739:   sub    %r15,%rcx
+    0.00 :   c73c:   cmp    $0x11,%rcx
+    0.00 :   c740:   setae  %cl
+    0.00 :   c743:   and    %al,%cl
+    0.00 :   c745:   cmp    $0x1,%cl
+    0.00 :   c748:   jne    c7b0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x170>
+    0.00 :   c74a:   mov    %r10,%rax
+    0.00 :   c74d:   sub    %rbx,%rax
+    0.00 :   c750:   jb     da79 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1439>
+    0.00 :   c756:   cmp    $0x2e,%rax
+    0.00 :   c75a:   jb     c8a0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x260>
+    0.00 :   c760:   cmp    $0x1,%r9
+    0.00 :   c764:   je     db21 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14e1>
+    0.00 :   c76a:   lea    (%r12,%r15,1),%rax
+    0.00 :   c76e:   cmp    %rax,-0x120(%rbp)
+    0.00 :   c775:   jb     db21 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14e1>
+    0.00 :   c77b:   mov    %r14,%rsi
+    0.00 :   c77e:   mov    %r8d,%r14d
+    0.00 :   c781:   and    $0xf,%r14d
+    0.00 :   c785:   add    $0x4,%r14
+    0.00 :   c789:   cmp    $0x13,%r14
+    0.00 :   c78d:   jne    c817 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1d7>
+    0.00 :   c793:   movzbl 0x2(%rdi,%rax,1),%r14d
+    0.00 :   c799:   add    $0x13,%r14
+    0.00 :   c79d:   lea    0x3(%rax),%r13
+    0.00 :   c7a1:   cmp    $0x20,%r14d
+    0.00 :   c7a5:   jbe    c821 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1e1>
+    0.00 :   c7a7:   jmp    c892 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x252>
+    0.00 :   c7ac:   nopl   0x0(%rax)
+    0.00 :   c7b0:   cmp    $0xf,%r12d
+    0.00 :   c7b4:   jne    c8a0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x260>
+    0.00 :   c7ba:   mov    %r10,%rax
+    0.00 :   c7bd:   sub    %rbx,%rax
+    0.00 :   c7c0:   jb     dab5 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1475>
+    0.00 :   c7c6:   cmp    $0xf,%rax
+    0.00 :   c7ca:   jb     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c7d0:   mov    $0xf,%r12d
+    0.00 :   c7d6:   cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c7e0:   cmp    %r9,%r15
+    0.00 :   c7e3:   jae    d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c7e9:   mov    %rax,%rdx
+    0.00 :   c7ec:   sub    %r12,%rdx
+    0.00 :   c7ef:   jb     d9cb <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x138b>
+    0.00 :   c7f5:   movzbl (%rdi,%r15,1),%ecx
+    0.00 :   c7fa:   cmp    %rcx,%rdx
+    0.00 :   c7fd:   jb     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c803:   add    %rcx,%r12
+    0.00 :   c806:   inc    %r15
+    0.00 :   c809:   cmp    $0xff,%rcx
+    0.00 :   c810:   je     c7e0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1a0>
+    0.00 :   c812:   jmp    c8a0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x260>
+    0.00 :   c817:   lea    0x2(%rax),%r13
+    0.00 :   c81b:   cmp    $0x20,%r14d
+    0.00 :   c81f:   ja     c892 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x252>
+    0.00 :   c821:   movzwl (%rdi,%rax,1),%ecx
+    0.00 :   c825:   cmp    %ecx,%r14d
+    0.00 :   c828:   ja     c892 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x252>
+    0.00 :   c82a:   lea    (%r12,%rbx,1),%rax
+    0.00 :   c82e:   mov    %rax,%rdx
+    0.00 :   c831:   sub    %rcx,%rax
+    0.00 :   c834:   jb     c892 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x252>
+    0.00 :   c836:   cmp    %r10,%rbx
+    0.00 :   c839:   ja     daf4 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14b4>
+    0.00 :   c83f:   vmovups (%rdi,%r15,1),%xmm0
+    0.00 :   c845:   mov    -0x30(%rbp),%r15
+    0.00 :   c849:   vmovups %xmm0,(%r15,%rbx,1)
+    0.00 :   c84f:   mov    %r10,%rcx
+    0.00 :   c852:   sub    %rax,%rcx
+    0.00 :   c855:   jb     db03 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14c3>
+    0.00 :   c85b:   cmp    $0x1f,%rcx
+    0.00 :   c85f:   jbe    db03 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14c3>
+    0.00 :   c865:   mov    %rdx,%r12
+    0.00 :   c868:   mov    %r10,%rcx
+    0.00 :   c86b:   sub    %rdx,%rcx
+    0.00 :   c86e:   jb     db12 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14d2>
+    0.00 :   c874:   cmp    $0x1f,%rcx
+    0.00 :   c878:   jbe    db12 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14d2>
+    0.00 :   c87e:   vmovups (%r15,%rax,1),%ymm0
+    0.00 :   c884:   vmovups %ymm0,(%r15,%r12,1)
+    0.00 :   c88a:   add    %r14,%r12
+    0.00 :   c88d:   jmp    d94f <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x130f>
+    0.00 :   c892:   mov    %rsi,%r14
+    0.00 :   c895:   data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c8a0:   mov    %r9,%rax
+    0.00 :   c8a3:   sub    %r15,%rax
+    0.00 :   c8a6:   jb     da3d <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13fd>
+    0.00 :   c8ac:   cmp    %rax,%r12
+    0.00 :   c8af:   ja     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c8b5:   mov    %r10,%rax
+    0.00 :   c8b8:   sub    %rbx,%rax
+    0.00 :   c8bb:   jb     da3d <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13fd>
+    0.00 :   c8c1:   cmp    %rax,%r12
+    0.00 :   c8c4:   ja     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c8ca:   test   %r12,%r12
+    0.00 :   c8cd:   je     c904 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x2c4>
+    0.00 :   c8cf:   lea    (%rdi,%r15,1),%rsi
+    0.00 :   c8d3:   mov    -0x30(%rbp),%rax
+    0.00 :   c8d7:   lea    (%rax,%rbx,1),%rdi
+    0.00 :   c8db:   mov    %r12,%rdx
+    0.00 :   c8de:   mov    %r8,%r13
+    0.00 :   c8e1:   vzeroupper
+    0.00 :   c8e4:   call   2f160 <memcpy@plt>
+    0.00 :   c8e9:   mov    %r13,%r8
+    0.00 :   c8ec:   mov    -0x108(%rbp),%rdi
+    0.00 :   c8f3:   mov    -0xb0(%rbp),%r9
+    0.00 :   c8fa:   mov    -0xc0(%rbp),%r10
+    0.00 :   c901:   xor    %r11d,%r11d
+    0.00 :   c904:   add    %r12,%r15
+    0.00 :   c907:   add    %r12,%rbx
+    0.00 :   c90a:   mov    %r9,%rax
+    0.00 :   c90d:   sub    %r15,%rax
+    0.00 :   c910:   je     d97a <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x133a>
+    0.00 :   c916:   cmp    $0x2,%rax
+    0.00 :   c91a:   jb     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c920:   cmp    %r15,-0x120(%rbp)
+    0.00 :   c927:   jb     db21 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14e1>
+    0.00 :   c92d:   mov    %r15,%r13
+    0.00 :   c930:   add    $0x2,%r13
+    0.00 :   c934:   jb     da6a <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x142a>
+    0.00 :   c93a:   movzwl (%rdi,%r15,1),%eax
+    0.00 :   c93f:   test   %ax,%ax
+    0.00 :   c942:   je     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c948:   mov    $0x0,%edx
+    0.00 :   c94d:   cmp    %rax,%rbx
+    0.00 :   c950:   jb     d962 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1322>
+    0.00 :   c956:   and    $0xf,%r8d
+    0.00 :   c95a:   mov    %r8,%r14
+    0.00 :   c95d:   add    $0x4,%r14
+    0.00 :   c961:   mov    %r10,%rcx
+    0.00 :   c964:   sub    %rbx,%rcx
+    0.00 :   c967:   setb   %dl
+    0.00 :   c96a:   cmp    $0x13,%r14
+    0.00 :   c96e:   jne    c9d0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x390>
+    0.00 :   c970:   test   %dl,%dl
+    0.00 :   c972:   mov    -0x30(%rbp),%r15
+    0.00 :   c976:   jne    daa6 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1466>
+    0.00 :   c97c:   cmp    $0x13,%rcx
+    0.00 :   c980:   jb     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c986:   mov    $0x13,%r14d
+    0.00 :   c98c:   nopl   0x0(%rax)
+    0.00 :   c990:   cmp    %r9,%r13
+    0.32 :   c993:   jae    d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c999:   mov    %rcx,%rsi
+    0.00 :   c99c:   sub    %r14,%rsi
+    0.16 :   c99f:   jb     d9cb <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x138b>
+    0.00 :   c9a5:   movzbl (%rdi,%r13,1),%edx
+    0.32 :   c9aa:   cmp    %rdx,%rsi
+    0.00 :   c9ad:   jb     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c9b3:   add    %rdx,%r14
+    0.00 :   c9b6:   inc    %r13
+    0.00 :   c9b9:   cmp    $0xff,%rdx
+    0.48 :   c9c0:   je     c990 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x350>
+    0.00 :   c9c2:   jmp    c9dc <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x39c>
+    0.00 :   c9c4:   data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c9d0:   test   %dl,%dl
+    0.00 :   c9d2:   mov    -0x30(%rbp),%r15
+    0.00 :   c9d6:   jne    da88 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1448>
+    0.00 :   c9dc:   cmp    %rcx,%r14
+    0.00 :   c9df:   ja     d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   c9e5:   mov    %rbx,%r12
+    0.00 :   c9e8:   add    %r14,%r12
+    0.00 :   c9eb:   jb     da97 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1457>
+    0.00 :   c9f1:   cmp    $0x1,%ax
+    0.00 :   c9f5:   jne    ca52 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x412>
+    0.00 :   c9f7:   mov    %rbx,%rsi
+    0.00 :   c9fa:   sub    $0x1,%rsi
+    0.00 :   c9fe:   jb     dac4 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1484>
+    0.00 :   ca04:   cmp    %r10,%rsi
+    0.00 :   ca07:   jae    dad3 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1493>
+    0.00 :   ca0d:   cmp    %r10,%r12
+    0.00 :   ca10:   ja     dae5 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14a5>
+    0.00 :   ca16:   mov    %r12,%rdx
+    0.00 :   ca19:   sub    %rbx,%rdx
+    0.00 :   ca1c:   je     d94f <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x130f>
+    0.00 :   ca22:   add    %r15,%rbx
+    0.00 :   ca25:   movzbl (%r15,%rsi,1),%esi
+    0.00 :   ca2a:   mov    %rbx,%rdi
+    0.00 :   ca2d:   vzeroupper
+    0.00 :   ca30:   call   2f170 <memset@plt>
+    0.00 :   ca35:   mov    -0x108(%rbp),%rdi
+    0.00 :   ca3c:   mov    -0xb0(%rbp),%r9
+    0.00 :   ca43:   mov    -0xc0(%rbp),%r10
+    0.00 :   ca4a:   xor    %r11d,%r11d
+    0.00 :   ca4d:   jmp    d94f <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x130f>
+    0.00 :   ca52:   cmp    $0x20,%r14
+    0.00 :   ca56:   jb     d94a <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x130a>
+    0.00 :   ca5c:   cmp    $0x1f,%ax
+    0.00 :   ca60:   ja     d894 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1254>
+    0.00 :   ca66:   mov    %r12,-0x118(%rbp)
+    0.00 :   ca6d:   jmp    ca8b <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x44b>
+    0.00 :   ca6f:   nop
+    0.00 :   ca70:   add    %rax,%rbx
+    0.00 :   ca73:   lea    (%rax,%rax,1),%rcx
+    0.00 :   ca77:   cmp    $0x10,%rax
+    0.00 :   ca7b:   mov    %rcx,%rax
+    0.00 :   ca7e:   mov    -0x108(%rbp),%rdi
+    0.00 :   ca85:   jae    d897 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1257>
+    0.00 :   ca8b:   mov    %r12,%rcx
+    0.00 :   ca8e:   sub    %rbx,%rcx
+    0.00 :   ca91:   jb     da4c <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x140c>
+    0.00 :   ca97:   cmp    %rax,%rcx
+    0.00 :   ca9a:   jb     d894 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1254>
+    0.00 :   caa0:   mov    %rbx,%rcx
+    0.00 :   caa3:   sub    %rax,%rcx
+    0.00 :   caa6:   jb     da5b <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x141b>
+    0.00 :   caac:   mov    %r10,%rdx
+    0.00 :   caaf:   sub    %rcx,%rdx
+    0.00 :   cab2:   setb   %sil
+    0.00 :   cab6:   mov    %r10,%rdi
+    0.00 :   cab9:   sub    %rbx,%rdi
+    0.00 :   cabc:   jb     db36 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14f6>
+    0.00 :   cac2:   cmp    %rax,%rdi
+    0.00 :   cac5:   jb     db36 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14f6>
+    0.00 :   cacb:   test   %sil,%sil
+    0.00 :   cace:   jne    db36 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14f6>
+    0.00 :   cad4:   cmp    %rax,%rdx
+    0.00 :   cad7:   jb     db36 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x14f6>
+    0.00 :   cadd:   test   %rax,%rax
+    0.00 :   cae0:   je     ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   cae2:   cmp    %rcx,%rbx
+    0.00 :   cae5:   je     ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   cae7:   jae    cb60 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x520>
+    0.00 :   cae9:   cmp    $0x4,%rax
+    0.00 :   caed:   jb     cbf0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x5b0>
+    0.00 :   caf3:   lea    -0x4(%rax),%rdx
+    0.00 :   caf7:   cmp    $0x17c,%rdx
+    0.00 :   cafe:   jae    cc40 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x600>
+    0.00 :   cb04:   xor    %r8d,%r8d
+    0.00 :   cb07:   lea    0x3(%rbx),%rcx
+    0.00 :   cb0b:   lea    (%r15,%rbx,1),%rsi
+    0.00 :   cb0f:   add    $0x3,%rsi
+    0.00 :   cb13:   sub    %rax,%rcx
+    0.00 :   cb16:   add    %r15,%rcx
+    0.00 :   cb19:   nopl   0x0(%rax)
+    0.00 :   cb20:   movzbl -0x3(%rcx,%r8,1),%edi
+    0.00 :   cb26:   mov    %dil,-0x3(%rsi,%r8,1)
+    0.00 :   cb2b:   movzbl -0x2(%rcx,%r8,1),%edi
+    0.00 :   cb31:   mov    %dil,-0x2(%rsi,%r8,1)
+    0.00 :   cb36:   movzbl -0x1(%rcx,%r8,1),%edi
+    0.00 :   cb3c:   mov    %dil,-0x1(%rsi,%r8,1)
+    0.00 :   cb41:   movzbl (%rcx,%r8,1),%edi
+    0.00 :   cb46:   mov    %dil,(%rsi,%r8,1)
+    0.00 :   cb4a:   add    $0x4,%r8
+    0.00 :   cb4e:   cmp    %rdx,%r8
+    0.00 :   cb51:   jbe    cb20 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4e0>
+    0.00 :   cb53:   jmp    cbf3 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x5b3>
+    0.00 :   cb58:   nopl   0x0(%rax,%rax,1)
+    0.00 :   cb60:   mov    %rax,%r8
+    0.00 :   cb63:   cmp    $0x4,%rax
+    0.00 :   cb67:   jb     cbe2 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x5a2>
+    0.00 :   cb69:   lea    (%r15,%rbx,1),%rdx
+    0.00 :   cb6d:   lea    -0x4(%rax),%rsi
+    0.00 :   cb71:   mov    %rax,%r8
+    0.00 :   cb74:   mov    %rsi,-0x78(%rbp)
+    0.00 :   cb78:   cmp    $0x17b,%rsi
+    0.00 :   cb7f:   ja     d0d1 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0xa91>
+    0.00 :   cb85:   add    %r15,%rcx
+    0.00 :   cb88:   mov    %r8,%rsi
+    0.00 :   cb8b:   nopl   0x0(%rax,%rax,1)
+    0.00 :   cb90:   lea    -0x4(%rsi),%r8
+    0.00 :   cb94:   movzbl -0x1(%rcx,%rsi,1),%edi
+    0.00 :   cb99:   mov    %dil,-0x1(%rdx,%rsi,1)
+    0.00 :   cb9e:   movzbl -0x2(%rcx,%rsi,1),%edi
+    0.00 :   cba3:   mov    %dil,-0x2(%rdx,%rsi,1)
+    0.00 :   cba8:   movzbl -0x3(%rcx,%rsi,1),%edi
+    0.00 :   cbad:   mov    %dil,-0x3(%rdx,%rsi,1)
+    0.00 :   cbb2:   movzbl -0x4(%rcx,%rsi,1),%edi
+    0.00 :   cbb7:   mov    %dil,-0x4(%rdx,%rsi,1)
+    0.00 :   cbbc:   mov    %r8,%rsi
+    0.00 :   cbbf:   cmp    $0x3,%r8
+    0.00 :   cbc3:   ja     cb90 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x550>
+    0.00 :   cbc5:   test   %r8,%r8
+    0.00 :   cbc8:   mov    $0x0,%r11d
+    0.00 :   cbce:   mov    -0xc0(%rbp),%r10
+    0.00 :   cbd5:   mov    -0xb0(%rbp),%r9
+    0.00 :   cbdc:   je     ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   cbe2:   cmp    $0x10,%r8
+    0.00 :   cbe6:   jae    cc2c <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x5ec>
+    0.00 :   cbe8:   mov    %r8,%rdx
+    0.00 :   cbeb:   jmp    d73c <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x10fc>
+    0.00 :   cbf0:   xor    %r8d,%r8d
+    0.00 :   cbf3:   mov    %rax,%rcx
+    0.00 :   cbf6:   sub    %r8,%rcx
+    0.00 :   cbf9:   mov    $0x0,%r11d
+    0.00 :   cbff:   mov    -0xc0(%rbp),%r10
+    0.00 :   cc06:   mov    -0xb0(%rbp),%r9
+    0.00 :   cc0d:   mov    -0x118(%rbp),%r12
+    0.00 :   cc14:   jbe    ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   cc1a:   cmp    $0x10,%rcx
+    0.00 :   cc1e:   jae    d642 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1002>
+    0.00 :   cc24:   mov    %r8,%rdx
+    0.00 :   cc27:   jmp    d84c <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x120c>
+    0.00 :   cc2c:   cmp    $0x80,%r8
+    0.00 :   cc33:   jae    d656 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1016>
+    0.00 :   cc39:   xor    %ecx,%ecx
+    0.00 :   cc3b:   jmp    d6d9 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1099>
+    0.00 :   cc40:   lea    (%r15,%rbx,1),%rsi
+    0.00 :   cc44:   mov    %rdx,%r9
+    0.00 :   cc47:   and    $0xfffffffffffffffc,%r9
+    0.00 :   cc4b:   lea    (%rsi,%r9,1),%rdi
+    0.00 :   cc4f:   cmp    %rsi,%rdi
+    0.00 :   cc52:   jb     cb04 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c4>
+    0.00 :   cc58:   mov    -0x100(%rbp),%rdi
+    0.00 :   cc5f:   lea    (%rdi,%rbx,1),%r12
+    0.00 :   cc63:   lea    (%r12,%r9,1),%rdi
+    0.00 :   cc67:   cmp    %r12,%rdi
+    0.00 :   cc6a:   jb     cb04 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c4>
+    0.00 :   cc70:   mov    -0xe0(%rbp),%rdi
+    0.00 :   cc77:   lea    (%rdi,%rbx,1),%r11
+    0.00 :   cc7b:   lea    (%r11,%r9,1),%rdi
+    0.00 :   cc7f:   cmp    %r11,%rdi
+    0.00 :   cc82:   jb     cb04 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c4>
+    0.00 :   cc88:   mov    -0xe8(%rbp),%rdi
+    0.00 :   cc8f:   lea    (%rdi,%rbx,1),%r10
+    0.00 :   cc93:   lea    (%r10,%r9,1),%rdi
+    0.00 :   cc97:   cmp    %r10,%rdi
+    0.00 :   cc9a:   jb     cb04 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c4>
+    0.00 :   cca0:   lea    (%r15,%rcx,1),%rdi
+    0.00 :   cca4:   lea    (%rdi,%r9,1),%r8
+    0.00 :   cca8:   cmp    %rdi,%r8
+    0.00 :   ccab:   jb     cb04 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c4>
+    0.00 :   ccb1:   mov    %r12,-0x98(%rbp)
+    0.00 :   ccb8:   mov    -0x100(%rbp),%r8
+    0.00 :   ccbf:   lea    (%r8,%rcx,1),%r12
+    0.00 :   ccc3:   lea    (%r12,%r9,1),%r8
+    0.00 :   ccc7:   mov    %r12,-0x70(%rbp)
+    0.00 :   cccb:   cmp    %r12,%r8
+    0.00 :   ccce:   jb     cb04 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c4>
+    0.00 :   ccd4:   mov    -0xe0(%rbp),%r8
+    0.00 :   ccdb:   lea    (%r8,%rcx,1),%r12
+    0.00 :   ccdf:   lea    (%r12,%r9,1),%r8
+    0.00 :   cce3:   mov    %r12,-0x78(%rbp)
+    0.00 :   cce7:   cmp    %r12,%r8
+    0.00 :   ccea:   jb     cb04 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c4>
+    0.00 :   ccf0:   add    -0xe8(%rbp),%rcx
+    0.00 :   ccf7:   lea    (%rcx,%r9,1),%r15
+    0.00 :   ccfb:   mov    $0x0,%r8d
+    0.00 :   cd01:   cmp    %rcx,%r15
+    0.00 :   cd04:   mov    -0x30(%rbp),%r15
+    0.00 :   cd08:   jb     cb07 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c7>
+    0.00 :   cd0e:   add    %rbx,%r9
+    0.00 :   cd11:   mov    %r10,-0xa8(%rbp)
+    0.00 :   cd18:   mov    -0x100(%rbp),%r12
+    0.00 :   cd1f:   lea    (%r12,%r9,1),%r10
+    0.00 :   cd23:   mov    %r11,-0x80(%rbp)
+    0.00 :   cd27:   mov    -0xe0(%rbp),%r8
+    0.00 :   cd2e:   add    %r9,%r8
+    0.00 :   cd31:   mov    %r8,-0xa0(%rbp)
+    0.00 :   cd38:   mov    -0xe8(%rbp),%r15
+    0.00 :   cd3f:   lea    (%r15,%r9,1),%r8
+    0.00 :   cd43:   mov    %r8,-0xb8(%rbp)
+    0.00 :   cd4a:   mov    -0x138(%rbp),%r11
+    0.00 :   cd51:   lea    (%r11,%r9,1),%r8
+    0.00 :   cd55:   mov    %r8,-0x90(%rbp)
+    0.00 :   cd5c:   sub    %rax,%r9
+    0.00 :   cd5f:   lea    (%r12,%r9,1),%r8
+    0.00 :   cd63:   mov    %r8,-0x68(%rbp)
+    0.00 :   cd67:   mov    -0xe0(%rbp),%r8
+    0.00 :   cd6e:   add    %r9,%r8
+    0.00 :   cd71:   mov    %r8,-0x60(%rbp)
+    0.00 :   cd75:   lea    (%r15,%r9,1),%r8
+    0.00 :   cd79:   mov    %r8,-0x88(%rbp)
+    0.00 :   cd80:   add    %r11,%r9
+    0.00 :   cd83:   cmp    -0xa0(%rbp),%rsi
+    0.00 :   cd8a:   setb   -0xd0(%rbp)
+    0.00 :   cd91:   mov    -0x98(%rbp),%r11
+    0.00 :   cd98:   cmp    %r10,%r11
+    0.00 :   cd9b:   setb   -0x50(%rbp)
+    0.00 :   cd9f:   mov    -0xb8(%rbp),%r15
+    0.00 :   cda6:   cmp    %r15,%rsi
+    0.00 :   cda9:   setb   -0x4f(%rbp)
+    0.00 :   cdad:   cmp    %r10,-0x80(%rbp)
+    0.00 :   cdb1:   setb   -0x4e(%rbp)
+    0.00 :   cdb5:   cmp    -0x90(%rbp),%rsi
+    0.00 :   cdbc:   setb   -0x4d(%rbp)
+    0.00 :   cdc0:   cmp    %r10,-0xa8(%rbp)
+    0.00 :   cdc7:   setb   -0x4c(%rbp)
+    0.00 :   cdcb:   cmp    -0x68(%rbp),%rsi
+    0.00 :   cdcf:   setb   -0x4b(%rbp)
+    0.00 :   cdd3:   cmp    %r10,%rdi
+    0.00 :   cdd6:   setb   -0x4a(%rbp)
+    0.00 :   cdda:   cmp    -0x60(%rbp),%rsi
+    0.00 :   cdde:   setb   -0x49(%rbp)
+    0.00 :   cde2:   cmp    %r10,-0x70(%rbp)
+    0.00 :   cde6:   setb   -0x48(%rbp)
+    0.00 :   cdea:   cmp    -0x88(%rbp),%rsi
+    0.00 :   cdf1:   setb   -0x47(%rbp)
+    0.00 :   cdf5:   cmp    %r10,-0x78(%rbp)
+    0.00 :   cdf9:   setb   -0x46(%rbp)
+    0.00 :   cdfd:   cmp    %r9,%rsi
+    0.00 :   ce00:   setb   -0x45(%rbp)
+    0.00 :   ce04:   cmp    %r10,%rcx
+    0.00 :   ce07:   setb   -0x44(%rbp)
+    0.00 :   ce0b:   cmp    %r15,%r11
+    0.00 :   ce0e:   setb   -0x43(%rbp)
+    0.00 :   ce12:   mov    -0x80(%rbp),%r8
+    0.00 :   ce16:   mov    -0xa0(%rbp),%r12
+    0.00 :   ce1d:   cmp    %r12,%r8
+    0.00 :   ce20:   setb   -0x42(%rbp)
+    0.00 :   ce24:   cmp    -0x90(%rbp),%r11
+    0.00 :   ce2b:   setb   -0x41(%rbp)
+    0.00 :   ce2f:   mov    -0xa8(%rbp),%r15
+    0.00 :   ce36:   cmp    %r12,%r15
+    0.00 :   ce39:   setb   -0x40(%rbp)
+    0.00 :   ce3d:   cmp    -0x68(%rbp),%r11
+    0.00 :   ce41:   setb   -0x3f(%rbp)
+    0.00 :   ce45:   cmp    %r12,%rdi
+    0.00 :   ce48:   setb   -0x3e(%rbp)
+    0.00 :   ce4c:   cmp    -0x60(%rbp),%r11
+    0.00 :   ce50:   setb   -0x3d(%rbp)
+    0.00 :   ce54:   mov    -0x70(%rbp),%r10
+    0.00 :   ce58:   cmp    %r12,%r10
+    0.00 :   ce5b:   setb   -0x3c(%rbp)
+    0.00 :   ce5f:   cmp    -0x88(%rbp),%r11
+    0.00 :   ce66:   setb   -0x3b(%rbp)
+    0.00 :   ce6a:   cmp    %r12,-0x78(%rbp)
+    0.00 :   ce6e:   setb   -0x3a(%rbp)
+    0.00 :   ce72:   cmp    %r9,%r11
+    0.00 :   ce75:   setb   -0x98(%rbp)
+    0.00 :   ce7c:   cmp    %r12,%rcx
+    0.00 :   ce7f:   setb   -0xa0(%rbp)
+    0.00 :   ce86:   mov    -0x90(%rbp),%r11
+    0.00 :   ce8d:   cmp    %r11,%r8
+    0.00 :   ce90:   setb   -0x39(%rbp)
+    0.00 :   ce94:   mov    -0xb8(%rbp),%r12
+    0.00 :   ce9b:   cmp    %r12,%r15
+    0.00 :   ce9e:   setb   -0x38(%rbp)
+    0.00 :   cea2:   cmp    -0x68(%rbp),%r8
+    0.00 :   cea6:   setb   -0x37(%rbp)
+    0.00 :   ceaa:   cmp    %r12,%rdi
+    0.00 :   cead:   setb   -0x36(%rbp)
+    0.00 :   ceb1:   cmp    -0x60(%rbp),%r8
+    0.00 :   ceb5:   setb   -0x35(%rbp)
+    0.00 :   ceb9:   cmp    %r12,%r10
+    0.00 :   cebc:   setb   -0x34(%rbp)
+    0.00 :   cec0:   mov    -0x88(%rbp),%r10
+    0.00 :   cec7:   cmp    %r10,%r8
+    0.00 :   ceca:   setb   -0x33(%rbp)
+    0.00 :   cece:   cmp    %r12,-0x78(%rbp)
+    0.00 :   ced2:   setb   -0x32(%rbp)
+    0.00 :   ced6:   cmp    %r9,%r8
+    0.00 :   ced9:   setb   -0x80(%rbp)
+    0.00 :   cedd:   cmp    %r12,%rcx
+    0.00 :   cee0:   setb   -0xb8(%rbp)
+    0.00 :   cee7:   cmp    -0x68(%rbp),%r15
+    0.00 :   ceeb:   setb   -0x68(%rbp)
+    0.00 :   ceef:   cmp    %r11,%rdi
+    0.00 :   cef2:   setb   -0x31(%rbp)
+    0.00 :   cef6:   cmp    -0x60(%rbp),%r15
+    0.00 :   cefa:   setb   -0x60(%rbp)
+    0.00 :   cefe:   cmp    %r11,-0x70(%rbp)
+    0.00 :   cf02:   setb   -0x70(%rbp)
+    0.00 :   cf06:   cmp    %r10,%r15
+    0.00 :   cf09:   mov    %r15,%r10
+    0.00 :   cf0c:   setb   %r15b
+    0.00 :   cf10:   cmp    %r11,-0x78(%rbp)
+    0.00 :   cf14:   setb   -0x78(%rbp)
+    0.00 :   cf18:   cmp    %r9,%r10
+    0.00 :   cf1b:   setb   %r9b
+    0.00 :   cf1f:   cmp    %r11,%rcx
+    0.00 :   cf22:   setb   %cl
+    0.00 :   cf25:   movzbl -0x50(%rbp),%r8d
+    0.00 :   cf2a:   test   %r8b,-0xd0(%rbp)
+    0.00 :   cf31:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cf37:   movzbl -0x4e(%rbp),%r8d
+    0.00 :   cf3c:   and    %r8b,-0x4f(%rbp)
+    0.00 :   cf40:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cf46:   movzbl -0x4c(%rbp),%r8d
+    0.00 :   cf4b:   and    %r8b,-0x4d(%rbp)
+    0.00 :   cf4f:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cf55:   movzbl -0x4a(%rbp),%r8d
+    0.00 :   cf5a:   and    %r8b,-0x4b(%rbp)
+    0.00 :   cf5e:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cf64:   movzbl -0x48(%rbp),%r8d
+    0.00 :   cf69:   and    %r8b,-0x49(%rbp)
+    0.00 :   cf6d:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cf73:   movzbl -0x46(%rbp),%r8d
+    0.00 :   cf78:   and    %r8b,-0x47(%rbp)
+    0.00 :   cf7c:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cf82:   movzbl -0x44(%rbp),%r8d
+    0.00 :   cf87:   and    %r8b,-0x45(%rbp)
+    0.00 :   cf8b:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cf91:   movzbl -0x42(%rbp),%r8d
+    0.00 :   cf96:   and    %r8b,-0x43(%rbp)
+    0.00 :   cf9a:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cfa0:   movzbl -0x40(%rbp),%r8d
+    0.00 :   cfa5:   and    %r8b,-0x41(%rbp)
+    0.00 :   cfa9:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cfaf:   movzbl -0x3e(%rbp),%r8d
+    0.00 :   cfb4:   and    %r8b,-0x3f(%rbp)
+    0.00 :   cfb8:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cfbe:   movzbl -0x3c(%rbp),%r8d
+    0.00 :   cfc3:   and    %r8b,-0x3d(%rbp)
+    0.00 :   cfc7:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cfcd:   movzbl -0x3a(%rbp),%r8d
+    0.00 :   cfd2:   and    %r8b,-0x3b(%rbp)
+    0.00 :   cfd6:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cfdc:   movzbl -0x98(%rbp),%r8d
+    0.00 :   cfe4:   and    -0xa0(%rbp),%r8b
+    0.00 :   cfeb:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   cff1:   movzbl -0x38(%rbp),%r8d
+    0.00 :   cff6:   and    %r8b,-0x39(%rbp)
+    0.00 :   cffa:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   d000:   movzbl -0x36(%rbp),%r8d
+    0.00 :   d005:   and    %r8b,-0x37(%rbp)
+    0.00 :   d009:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   d00f:   movzbl -0x34(%rbp),%r8d
+    0.00 :   d014:   and    %r8b,-0x35(%rbp)
+    0.00 :   d018:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   d01e:   movzbl -0x32(%rbp),%r8d
+    0.00 :   d023:   and    %r8b,-0x33(%rbp)
+    0.00 :   d027:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   d02d:   movzbl -0xb8(%rbp),%r8d
+    0.00 :   d035:   and    %r8b,-0x80(%rbp)
+    0.00 :   d039:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   d03f:   movzbl -0x31(%rbp),%r8d
+    0.00 :   d044:   and    %r8b,-0x68(%rbp)
+    0.00 :   d048:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   d04e:   movzbl -0x70(%rbp),%r8d
+    0.00 :   d053:   and    %r8b,-0x60(%rbp)
+    0.00 :   d057:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   d05d:   and    -0x78(%rbp),%r15b
+    0.00 :   d061:   jne    d880 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1240>
+    0.00 :   d067:   mov    $0x0,%r8d
+    0.00 :   d06d:   and    %cl,%r9b
+    0.00 :   d070:   mov    -0x30(%rbp),%r15
+    0.00 :   d074:   jne    cb07 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c7>
+    0.00 :   d07a:   mov    %rdx,%rcx
+    0.00 :   d07d:   shr    $0x2,%rcx
+    0.00 :   d081:   inc    %rcx
+    0.00 :   d084:   mov    %rcx,%r9
+    0.00 :   d087:   and    $0xfffffffffffffff0,%r9
+    0.00 :   d08b:   lea    0x0(,%r9,4),%r8
+    0.00 :   d093:   xor    %r10d,%r10d
+    0.00 :   d096:   cs nopw 0x0(%rax,%rax,1)
+    0.00 :   d0a0:   vmovups (%rdi,%r10,4),%ymm0
+    0.00 :   d0a6:   vmovups 0x20(%rdi,%r10,4),%ymm1
+    0.00 :   d0ad:   vmovups %ymm1,0x20(%rsi,%r10,4)
+    0.00 :   d0b4:   vmovups %ymm0,(%rsi,%r10,4)
+    0.00 :   d0ba:   add    $0x10,%r10
+    0.00 :   d0be:   cmp    %r10,%r9
+    0.00 :   d0c1:   jne    d0a0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0xa60>
+    0.00 :   d0c3:   cmp    %r9,%rcx
+    0.00 :   d0c6:   jne    cb07 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c7>
+    0.00 :   d0cc:   jmp    cbf3 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x5b3>
+    0.00 :   d0d1:   mov    -0x78(%rbp),%rsi
+    0.00 :   d0d5:   and    $0xfffffffffffffffc,%rsi
+    0.00 :   d0d9:   lea    (%rax,%rbx,1),%rdi
+    0.00 :   d0dd:   mov    -0xc8(%rbp),%r8
+    0.00 :   d0e4:   lea    (%r8,%rdi,1),%r10
+    0.00 :   d0e8:   mov    %r10,%r9
+    0.00 :   d0eb:   sub    %rsi,%r9
+    0.00 :   d0ee:   mov    %rax,%r8
+    0.00 :   d0f1:   mov    %r10,-0xa0(%rbp)
+    0.00 :   d0f8:   cmp    %r10,%r9
+    0.00 :   d0fb:   ja     cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d101:   mov    -0xf8(%rbp),%r8
+    0.00 :   d108:   lea    (%r8,%rdi,1),%r10
+    0.00 :   d10c:   mov    %r10,%r9
+    0.00 :   d10f:   sub    %rsi,%r9
+    0.00 :   d112:   mov    %rax,%r8
+    0.00 :   d115:   mov    %r10,-0x68(%rbp)
+    0.00 :   d119:   cmp    %r10,%r9
+    0.00 :   d11c:   ja     cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d122:   mov    -0xf0(%rbp),%r8
+    0.00 :   d129:   lea    (%r8,%rdi,1),%r10
+    0.00 :   d12d:   mov    %r10,%r9
+    0.00 :   d130:   sub    %rsi,%r9
+    0.00 :   d133:   mov    %rax,%r8
+    0.00 :   d136:   mov    %r10,-0xb8(%rbp)
+    0.00 :   d13d:   cmp    %r10,%r9
+    0.00 :   d140:   ja     cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d146:   mov    -0xd8(%rbp),%r8
+    0.00 :   d14d:   lea    (%r8,%rdi,1),%r9
+    0.00 :   d151:   mov    %r9,%r15
+    0.00 :   d154:   sub    %rsi,%r15
+    0.00 :   d157:   mov    %rax,%r8
+    0.00 :   d15a:   cmp    %r9,%r15
+    0.00 :   d15d:   mov    -0x30(%rbp),%r15
+    0.00 :   d161:   ja     cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d167:   mov    -0xc8(%rbp),%r8
+    0.00 :   d16e:   lea    (%r8,%rbx,1),%r11
+    0.00 :   d172:   mov    %r11,%r9
+    0.00 :   d175:   sub    %rsi,%r9
+    0.00 :   d178:   mov    %rax,%r8
+    0.00 :   d17b:   mov    %r11,-0x70(%rbp)
+    0.00 :   d17f:   cmp    %r11,%r9
+    0.00 :   d182:   ja     cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d188:   mov    -0xf8(%rbp),%r8
+    0.00 :   d18f:   lea    (%r8,%rbx,1),%r11
+    0.00 :   d193:   mov    %r11,%r9
+    0.00 :   d196:   sub    %rsi,%r9
+    0.00 :   d199:   mov    %rax,%r8
+    0.00 :   d19c:   cmp    %r11,%r9
+    0.00 :   d19f:   ja     cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d1a5:   mov    -0xf0(%rbp),%r8
+    0.00 :   d1ac:   lea    (%r8,%rbx,1),%r10
+    0.00 :   d1b0:   mov    %r10,%r9
+    0.00 :   d1b3:   sub    %rsi,%r9
+    0.00 :   d1b6:   mov    %rax,%r8
+    0.00 :   d1b9:   mov    %r10,-0x90(%rbp)
+    0.00 :   d1c0:   cmp    %r10,%r9
+    0.00 :   d1c3:   ja     cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d1c9:   mov    -0xd8(%rbp),%r8
+    0.00 :   d1d0:   lea    (%r8,%rbx,1),%r9
+    0.00 :   d1d4:   mov    %r9,%r15
+    0.00 :   d1d7:   sub    %rsi,%r15
+    0.00 :   d1da:   mov    %rax,%r8
+    0.00 :   d1dd:   cmp    %r9,%r15
+    0.00 :   d1e0:   mov    -0x30(%rbp),%r15
+    0.00 :   d1e4:   ja     cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d1ea:   movabs $0x7ffffffffffffff0,%rsi
+    0.00 :   d1f4:   lea    0xc(%rsi),%r10
+    0.00 :   d1f8:   and    %rax,%r10
+    0.00 :   d1fb:   add    $0xfffffffffffffffc,%r10
+    0.00 :   d1ff:   mov    %rdi,%r8
+    0.00 :   d202:   sub    %r10,%r8
+    0.00 :   d205:   mov    -0xc8(%rbp),%rsi
+    0.00 :   d20c:   lea    (%rsi,%r8,1),%r9
+    0.00 :   d210:   mov    %r11,-0xa8(%rbp)
+    0.00 :   d217:   mov    -0xf8(%rbp),%r11
+    0.00 :   d21e:   lea    (%r11,%r8,1),%r15
+    0.00 :   d222:   mov    -0xf0(%rbp),%rsi
+    0.00 :   d229:   lea    (%rsi,%r8,1),%r12
+    0.00 :   d22d:   mov    %r12,-0x88(%rbp)
+    0.00 :   d234:   add    -0xd8(%rbp),%r8
+    0.00 :   d23b:   mov    %rbx,%r12
+    0.00 :   d23e:   sub    %r10,%r12
+    0.00 :   d241:   mov    -0xc8(%rbp),%r10
+    0.00 :   d248:   add    %r12,%r10
+    0.00 :   d24b:   mov    %r10,-0x60(%rbp)
+    0.00 :   d24f:   add    %r12,%r11
+    0.00 :   d252:   add    %r12,%rsi
+    0.00 :   d255:   mov    %rsi,-0x80(%rbp)
+    0.00 :   d259:   add    -0xd8(%rbp),%r12
+    0.00 :   d260:   mov    %r12,-0xd0(%rbp)
+    0.00 :   d267:   mov    -0xa0(%rbp),%r12
+    0.00 :   d26e:   cmp    %r12,%r9
+    0.00 :   d271:   setb   -0x50(%rbp)
+    0.00 :   d275:   mov    -0x30(%rbp),%r10
+    0.00 :   d279:   add    %rdi,%r10
+    0.00 :   d27c:   cmp    %r10,%r15
+    0.00 :   d27f:   setb   -0x4f(%rbp)
+    0.00 :   d283:   cmp    -0x68(%rbp),%r9
+    0.00 :   d287:   setb   -0x4e(%rbp)
+    0.00 :   d28b:   cmp    %r10,-0x88(%rbp)
+    0.00 :   d292:   setb   -0x4d(%rbp)
+    0.00 :   d296:   cmp    -0xb8(%rbp),%r9
+    0.00 :   d29d:   setb   -0x4c(%rbp)
+    0.00 :   d2a1:   cmp    %r10,%r8
+    0.00 :   d2a4:   setb   -0x4b(%rbp)
+    0.00 :   d2a8:   cmp    %rdx,%r9
+    0.00 :   d2ab:   setb   -0x4a(%rbp)
+    0.00 :   d2af:   cmp    %r10,-0x60(%rbp)
+    0.00 :   d2b3:   setb   -0x49(%rbp)
+    0.00 :   d2b7:   cmp    -0x70(%rbp),%r9
+    0.00 :   d2bb:   setb   -0x48(%rbp)
+    0.00 :   d2bf:   mov    %r11,-0x98(%rbp)
+    0.00 :   d2c6:   cmp    %r10,%r11
+    0.00 :   d2c9:   setb   -0x47(%rbp)
+    0.00 :   d2cd:   cmp    -0xa8(%rbp),%r9
+    0.00 :   d2d4:   setb   -0x46(%rbp)
+    0.00 :   d2d8:   cmp    %r10,%rsi
+    0.00 :   d2db:   setb   -0x45(%rbp)
+    0.00 :   d2df:   cmp    -0x90(%rbp),%r9
+    0.00 :   d2e6:   setb   -0x44(%rbp)
+    0.00 :   d2ea:   mov    -0xd0(%rbp),%rsi
+    0.00 :   d2f1:   cmp    %r10,%rsi
+    0.00 :   d2f4:   setb   -0x43(%rbp)
+    0.00 :   d2f8:   cmp    -0x68(%rbp),%r15
+    0.00 :   d2fc:   setb   -0x42(%rbp)
+    0.00 :   d300:   cmp    %r12,-0x88(%rbp)
+    0.00 :   d307:   setb   -0x41(%rbp)
+    0.00 :   d30b:   mov    -0xb8(%rbp),%r9
+    0.00 :   d312:   cmp    %r9,%r15
+    0.00 :   d315:   setb   -0x40(%rbp)
+    0.00 :   d319:   cmp    %r12,%r8
+    0.00 :   d31c:   setb   -0x3f(%rbp)
+    0.00 :   d320:   cmp    %rdx,%r15
+    0.00 :   d323:   setb   -0x3e(%rbp)
+    0.00 :   d327:   cmp    %r12,-0x60(%rbp)
+    0.00 :   d32b:   setb   -0x3d(%rbp)
+    0.00 :   d32f:   cmp    -0x70(%rbp),%r15
+    0.00 :   d333:   setb   -0x3c(%rbp)
+    0.00 :   d337:   cmp    %r12,%r11
+    0.00 :   d33a:   setb   -0x3b(%rbp)
+    0.00 :   d33e:   mov    -0xa8(%rbp),%r10
+    0.00 :   d345:   cmp    %r10,%r15
+    0.00 :   d348:   setb   -0x3a(%rbp)
+    0.00 :   d34c:   cmp    %r12,-0x80(%rbp)
+    0.00 :   d350:   setb   -0x39(%rbp)
+    0.00 :   d354:   cmp    -0x90(%rbp),%r15
+    0.00 :   d35b:   mov    -0x30(%rbp),%r15
+    0.00 :   d35f:   setb   -0x38(%rbp)
+    0.00 :   d363:   cmp    %r12,%rsi
+    0.00 :   d366:   setb   -0xa0(%rbp)
+    0.00 :   d36d:   mov    -0x88(%rbp),%rsi
+    0.00 :   d374:   cmp    %r9,%rsi
+    0.00 :   d377:   setb   -0x36(%rbp)
+    0.00 :   d37b:   mov    -0x68(%rbp),%r11
+    0.00 :   d37f:   cmp    %r11,%r8
+    0.00 :   d382:   setb   -0x37(%rbp)
+    0.00 :   d386:   cmp    %rdx,%rsi
+    0.00 :   d389:   setb   -0x35(%rbp)
+    0.00 :   d38d:   cmp    %r11,-0x60(%rbp)
+    0.00 :   d391:   setb   -0x34(%rbp)
+    0.00 :   d395:   mov    -0x70(%rbp),%r12
+    0.00 :   d399:   cmp    %r12,%rsi
+    0.00 :   d39c:   setb   -0x33(%rbp)
+    0.00 :   d3a0:   cmp    %r11,-0x98(%rbp)
+    0.00 :   d3a7:   setb   -0x32(%rbp)
+    0.00 :   d3ab:   cmp    %r10,%rsi
+    0.00 :   d3ae:   mov    %rsi,%r10
+    0.00 :   d3b1:   setb   -0x31(%rbp)
+    0.00 :   d3b5:   cmp    %r11,-0x80(%rbp)
+    0.00 :   d3b9:   setb   -0x52(%rbp)
+    0.00 :   d3bd:   mov    -0x90(%rbp),%rsi
+    0.00 :   d3c4:   cmp    %rsi,%r10
+    0.00 :   d3c7:   setb   -0x88(%rbp)
+    0.00 :   d3ce:   mov    -0xd0(%rbp),%r10
+    0.00 :   d3d5:   cmp    %r11,%r10
+    0.00 :   d3d8:   setb   -0x68(%rbp)
+    0.00 :   d3dc:   cmp    %rdx,%r8
+    0.00 :   d3df:   setb   -0x51(%rbp)
+    0.00 :   d3e3:   cmp    %r9,-0x60(%rbp)
+    0.00 :   d3e7:   setb   -0x60(%rbp)
+    0.00 :   d3eb:   cmp    %r12,%r8
+    0.00 :   d3ee:   setb   -0x70(%rbp)
+    0.00 :   d3f2:   cmp    %r9,-0x98(%rbp)
+    0.00 :   d3f9:   setb   -0x98(%rbp)
+    0.00 :   d400:   cmp    -0xa8(%rbp),%r8
+    0.00 :   d407:   setb   -0xa8(%rbp)
+    0.00 :   d40e:   cmp    %r9,-0x80(%rbp)
+    0.00 :   d412:   setb   -0x80(%rbp)
+    0.00 :   d416:   cmp    %rsi,%r8
+    0.00 :   d419:   setb   %sil
+    0.00 :   d41d:   cmp    %r9,%r10
+    0.00 :   d420:   mov    -0x118(%rbp),%r12
+    0.00 :   d427:   mov    %rax,%r8
+    0.00 :   d42a:   setb   -0x90(%rbp)
+    0.00 :   d431:   movzbl -0x4f(%rbp),%r10d
+    0.00 :   d436:   test   %r10b,-0x50(%rbp)
+    0.00 :   d43a:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d440:   mov    %rax,%r8
+    0.00 :   d443:   movzbl -0x4d(%rbp),%r10d
+    0.00 :   d448:   and    %r10b,-0x4e(%rbp)
+    0.00 :   d44c:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d452:   mov    %rax,%r8
+    0.00 :   d455:   movzbl -0x4b(%rbp),%r11d
+    0.00 :   d45a:   and    %r11b,-0x4c(%rbp)
+    0.00 :   d45e:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d464:   mov    %rax,%r8
+    0.00 :   d467:   movzbl -0x49(%rbp),%r11d
+    0.00 :   d46c:   and    %r11b,-0x4a(%rbp)
+    0.00 :   d470:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d476:   mov    %rax,%r8
+    0.00 :   d479:   movzbl -0x47(%rbp),%r11d
+    0.00 :   d47e:   and    %r11b,-0x48(%rbp)
+    0.00 :   d482:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d488:   mov    %rax,%r8
+    0.00 :   d48b:   movzbl -0x45(%rbp),%r11d
+    0.00 :   d490:   and    %r11b,-0x46(%rbp)
+    0.00 :   d494:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d49a:   mov    %rax,%r8
+    0.00 :   d49d:   movzbl -0x43(%rbp),%r11d
+    0.00 :   d4a2:   and    %r11b,-0x44(%rbp)
+    0.00 :   d4a6:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d4ac:   mov    %rax,%r8
+    0.00 :   d4af:   movzbl -0x41(%rbp),%r11d
+    0.00 :   d4b4:   and    %r11b,-0x42(%rbp)
+    0.00 :   d4b8:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d4be:   mov    %rax,%r8
+    0.00 :   d4c1:   movzbl -0x3f(%rbp),%r11d
+    0.00 :   d4c6:   and    %r11b,-0x40(%rbp)
+    0.00 :   d4ca:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d4d0:   mov    %rax,%r8
+    0.00 :   d4d3:   movzbl -0x3d(%rbp),%r11d
+    0.00 :   d4d8:   and    %r11b,-0x3e(%rbp)
+    0.00 :   d4dc:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d4e2:   mov    %rax,%r8
+    0.00 :   d4e5:   movzbl -0x3b(%rbp),%r11d
+    0.00 :   d4ea:   and    %r11b,-0x3c(%rbp)
+    0.00 :   d4ee:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d4f4:   mov    %rax,%r8
+    0.00 :   d4f7:   movzbl -0x39(%rbp),%r11d
+    0.00 :   d4fc:   and    %r11b,-0x3a(%rbp)
+    0.00 :   d500:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d506:   mov    %rax,%r8
+    0.00 :   d509:   movzbl -0xa0(%rbp),%r11d
+    0.00 :   d511:   and    %r11b,-0x38(%rbp)
+    0.00 :   d515:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d51b:   mov    %rax,%r8
+    0.00 :   d51e:   movzbl -0x36(%rbp),%r9d
+    0.00 :   d523:   and    -0x37(%rbp),%r9b
+    0.00 :   d527:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d52d:   mov    %rax,%r8
+    0.00 :   d530:   movzbl -0x34(%rbp),%r9d
+    0.00 :   d535:   and    %r9b,-0x35(%rbp)
+    0.00 :   d539:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d53f:   mov    %rax,%r8
+    0.00 :   d542:   movzbl -0x32(%rbp),%r9d
+    0.00 :   d547:   and    %r9b,-0x33(%rbp)
+    0.00 :   d54b:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d551:   mov    %rax,%r8
+    0.00 :   d554:   movzbl -0x52(%rbp),%r11d
+    0.00 :   d559:   and    %r11b,-0x31(%rbp)
+    0.00 :   d55d:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d563:   mov    %rax,%r8
+    0.00 :   d566:   movzbl -0x68(%rbp),%r11d
+    0.00 :   d56b:   and    %r11b,-0x88(%rbp)
+    0.00 :   d572:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d578:   mov    %rax,%r8
+    0.00 :   d57b:   movzbl -0x51(%rbp),%r9d
+    0.00 :   d580:   and    -0x60(%rbp),%r9b
+    0.00 :   d584:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d58a:   mov    %rax,%r8
+    0.00 :   d58d:   movzbl -0x98(%rbp),%r10d
+    0.00 :   d595:   and    %r10b,-0x70(%rbp)
+    0.00 :   d599:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d59f:   mov    %rax,%r8
+    0.00 :   d5a2:   movzbl -0x80(%rbp),%r10d
+    0.00 :   d5a7:   and    %r10b,-0xa8(%rbp)
+    0.00 :   d5ae:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d5b4:   mov    %rax,%r8
+    0.00 :   d5b7:   and    -0x90(%rbp),%sil
+    0.00 :   d5be:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d5c4:   mov    -0x78(%rbp),%r10
+    0.00 :   d5c8:   shr    $0x2,%r10
+    0.00 :   d5cc:   inc    %r10
+    0.00 :   d5cf:   mov    %r10,%rsi
+    0.00 :   d5d2:   movabs $0x7ffffffffffffff0,%r8
+    0.00 :   d5dc:   and    %r8,%rsi
+    0.00 :   d5df:   lea    0x0(,%rsi,4),%r9
+    0.00 :   d5e7:   mov    %rax,%r8
+    0.00 :   d5ea:   sub    %r9,%r8
+    0.00 :   d5ed:   mov    -0x128(%rbp),%r9
+    0.00 :   d5f4:   add    %r9,%rdi
+    0.00 :   d5f7:   add    %rbx,%r9
+    0.00 :   d5fa:   mov    %r10,-0x78(%rbp)
+    0.00 :   d5fe:   and    $0xfffffffffffffff0,%r10
+    0.00 :   d602:   neg    %r10
+    0.00 :   d605:   xor    %r11d,%r11d
+    0.00 :   d608:   nopl   0x0(%rax,%rax,1)
+    0.00 :   d610:   vmovups (%r9,%r11,4),%ymm0
+    0.00 :   d616:   vmovups 0x20(%r9,%r11,4),%ymm1
+    0.00 :   d61d:   vmovups %ymm1,0x20(%rdi,%r11,4)
+    0.00 :   d624:   vmovups %ymm0,(%rdi,%r11,4)
+    0.00 :   d62a:   add    $0xfffffffffffffff0,%r11
+    0.00 :   d62e:   cmp    %r11,%r10
+    0.00 :   d631:   jne    d610 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0xfd0>
+    0.00 :   d633:   cmp    %rsi,-0x78(%rbp)
+    0.00 :   d637:   jne    cb85 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x545>
+    0.00 :   d63d:   jmp    cbc5 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x585>
+    0.00 :   d642:   cmp    $0x80,%rcx
+    0.00 :   d649:   jae    d774 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1134>
+    0.00 :   d64f:   xor    %esi,%esi
+    0.00 :   d651:   jmp    d7f8 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x11b8>
+    0.00 :   d656:   mov    %r8,%rcx
+    0.00 :   d659:   and    $0xffffffffffffff80,%rcx
+    0.00 :   d65d:   lea    (%r8,%rbx,1),%rdx
+    0.00 :   d661:   mov    -0x140(%rbp),%rdi
+    0.00 :   d668:   lea    (%rdi,%rdx,1),%rsi
+    0.00 :   d66c:   sub    %rax,%rdx
+    0.00 :   d66f:   add    %rdi,%rdx
+    0.00 :   d672:   mov    %rcx,%rdi
+    0.00 :   d675:   neg    %rdi
+    0.00 :   d678:   xor    %r9d,%r9d
+    0.00 :   d67b:   nopl   0x0(%rax,%rax,1)
+    0.00 :   d680:   vmovups -0x60(%rdx,%r9,1),%ymm0
+    0.00 :   d687:   vmovups -0x40(%rdx,%r9,1),%ymm1
+    0.00 :   d68e:   vmovups -0x20(%rdx,%r9,1),%ymm2
+    0.00 :   d695:   vmovups (%rdx,%r9,1),%ymm3
+    0.00 :   d69b:   vmovups %ymm3,(%rsi,%r9,1)
+    0.00 :   d6a1:   vmovups %ymm2,-0x20(%rsi,%r9,1)
+    0.00 :   d6a8:   vmovups %ymm1,-0x40(%rsi,%r9,1)
+    0.00 :   d6af:   vmovups %ymm0,-0x60(%rsi,%r9,1)
+    0.00 :   d6b6:   add    $0xffffffffffffff80,%r9
+    0.00 :   d6ba:   cmp    %r9,%rdi
+    0.00 :   d6bd:   jne    d680 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1040>
+    0.00 :   d6bf:   cmp    %rcx,%r8
+    0.00 :   d6c2:   mov    -0xb0(%rbp),%r9
+    0.00 :   d6c9:   je     ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   d6cf:   test   $0x70,%r8b
+    0.00 :   d6d3:   je     d877 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1237>
+    0.00 :   d6d9:   mov    %r8,%rsi
+    0.00 :   d6dc:   and    $0xfffffffffffffff0,%rsi
+    0.00 :   d6e0:   mov    %r8d,%edx
+    0.00 :   d6e3:   and    $0xf,%edx
+    0.00 :   d6e6:   lea    (%r8,%rbx,1),%rdi
+    0.00 :   d6ea:   sub    %rcx,%rdi
+    0.00 :   d6ed:   mov    -0x148(%rbp),%r10
+    0.00 :   d6f4:   lea    (%r10,%rdi,1),%r9
+    0.00 :   d6f8:   sub    %rax,%rdi
+    0.00 :   d6fb:   add    %r10,%rdi
+    0.00 :   d6fe:   sub    %rsi,%rcx
+    0.00 :   d701:   xor    %r10d,%r10d
+    0.00 :   d704:   data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   d710:   vmovups (%rdi,%r10,1),%xmm0
+    0.00 :   d716:   vmovups %xmm0,(%r9,%r10,1)
+    0.00 :   d71c:   add    $0xfffffffffffffff0,%r10
+    0.00 :   d720:   cmp    %r10,%rcx
+    0.00 :   d723:   jne    d710 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x10d0>
+    0.00 :   d725:   cmp    %rsi,%r8
+    0.00 :   d728:   mov    -0xc0(%rbp),%r10
+    0.00 :   d72f:   mov    -0xb0(%rbp),%r9
+    0.00 :   d736:   je     ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   d73c:   mov    %rdx,%rcx
+    0.00 :   d73f:   neg    %rcx
+    0.00 :   d742:   add    %rbx,%rdx
+    0.00 :   d745:   add    -0xc8(%rbp),%rdx
+    0.00 :   d74c:   mov    %rax,%rsi
+    0.00 :   d74f:   neg    %rsi
+    0.00 :   d752:   data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   d760:   movzbl (%rdx,%rsi,1),%edi
+    0.00 :   d764:   mov    %dil,(%rdx)
+    0.00 :   d767:   dec    %rdx
+    0.00 :   d76a:   inc    %rcx
+    0.00 :   d76d:   jne    d760 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1120>
+    0.00 :   d76f:   jmp    ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   d774:   mov    %rcx,%rsi
+    0.00 :   d777:   and    $0xffffffffffffff80,%rsi
+    0.00 :   d77b:   lea    (%r8,%rbx,1),%rdx
+    0.00 :   d77f:   mov    -0x130(%rbp),%r9
+    0.00 :   d786:   lea    (%r9,%rdx,1),%rdi
+    0.00 :   d78a:   sub    %rax,%rdx
+    0.00 :   d78d:   add    %r9,%rdx
+    0.00 :   d790:   xor    %r9d,%r9d
+    0.00 :   d793:   data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   d7a0:   vmovups -0x60(%rdx,%r9,1),%ymm0
+    0.00 :   d7a7:   vmovups -0x40(%rdx,%r9,1),%ymm1
+    0.00 :   d7ae:   vmovups -0x20(%rdx,%r9,1),%ymm2
+    0.00 :   d7b5:   vmovups (%rdx,%r9,1),%ymm3
+    0.00 :   d7bb:   vmovups %ymm0,-0x60(%rdi,%r9,1)
+    0.00 :   d7c2:   vmovups %ymm1,-0x40(%rdi,%r9,1)
+    0.00 :   d7c9:   vmovups %ymm2,-0x20(%rdi,%r9,1)
+    0.00 :   d7d0:   vmovups %ymm3,(%rdi,%r9,1)
+    0.00 :   d7d6:   sub    $0xffffffffffffff80,%r9
+    0.00 :   d7da:   cmp    %r9,%rsi
+    0.00 :   d7dd:   jne    d7a0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1160>
+    0.00 :   d7df:   cmp    %rsi,%rcx
+    0.00 :   d7e2:   mov    -0xb0(%rbp),%r9
+    0.00 :   d7e9:   je     ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   d7ef:   test   $0x70,%cl
+    0.00 :   d7f2:   je     d88c <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x124c>
+    0.00 :   d7f8:   mov    %rcx,%rdi
+    0.00 :   d7fb:   and    $0xfffffffffffffff0,%rdi
+    0.00 :   d7ff:   lea    (%r8,%rdi,1),%rdx
+    0.00 :   d803:   add    %rsi,%r8
+    0.00 :   d806:   add    %rbx,%r8
+    0.00 :   d809:   lea    (%r15,%r8,1),%r9
+    0.00 :   d80d:   sub    %rax,%r8
+    0.00 :   d810:   add    %r15,%r8
+    0.00 :   d813:   mov    %rdi,%r10
+    0.00 :   d816:   sub    %rsi,%r10
+    0.00 :   d819:   xor    %esi,%esi
+    0.00 :   d81b:   nopl   0x0(%rax,%rax,1)
+    0.00 :   d820:   vmovups (%r8,%rsi,1),%xmm0
+    0.00 :   d826:   vmovups %xmm0,(%r9,%rsi,1)
+    0.00 :   d82c:   add    $0x10,%rsi
+    0.00 :   d830:   cmp    %rsi,%r10
+    0.00 :   d833:   jne    d820 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x11e0>
+    0.00 :   d835:   cmp    %rdi,%rcx
+    0.00 :   d838:   mov    -0xc0(%rbp),%r10
+    0.00 :   d83f:   mov    -0xb0(%rbp),%r9
+    0.00 :   d846:   je     ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   d84c:   mov    %rax,%rcx
+    0.00 :   d84f:   neg    %rcx
+    0.00 :   d852:   mov    %rdx,%rsi
+    0.00 :   d855:   neg    %rsi
+    0.00 :   d858:   add    %rbx,%rdx
+    0.00 :   d85b:   add    %r15,%rdx
+    0.00 :   d85e:   xchg   %ax,%ax
+    0.00 :   d860:   movzbl (%rdx,%rcx,1),%edi
+    0.00 :   d864:   mov    %dil,(%rdx)
+    0.00 :   d867:   dec    %rsi
+    0.00 :   d86a:   inc    %rdx
+    0.00 :   d86d:   cmp    %rsi,%rcx
+    0.00 :   d870:   jne    d860 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1220>
+    0.00 :   d872:   jmp    ca70 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x430>
+    0.00 :   d877:   and    $0x7f,%r8d
+    0.00 :   d87b:   jmp    cbe8 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x5a8>
+    0.00 :   d880:   xor    %r8d,%r8d
+    0.00 :   d883:   mov    -0x30(%rbp),%r15
+    0.00 :   d887:   jmp    cb07 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x4c7>
+    0.00 :   d88c:   add    %rsi,%r8
+    0.00 :   d88f:   jmp    cc24 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x5e4>
+    0.00 :   d894:   mov    %rax,%rcx
+    0.00 :   d897:   mov    %r12,%rdx
+    0.00 :   d89a:   sub    %rbx,%rdx
+    0.00 :   d89d:   jb     d9bc <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x137c>
+    0.00 :   d8a3:   mov    %r10,%rax
+    0.00 :   d8a6:   sub    %rbx,%rax
+    0.00 :   d8a9:   nopl   0x0(%rax)
+    0.00 :   d8b0:   cmp    $0x20,%rdx
+    0.00 :   d8b4:   jb     d90f <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x12cf>
+    0.00 :   d8b6:   mov    %rbx,%rdx
+    0.00 :   d8b9:   sub    %rcx,%rdx
+    0.00 :   d8bc:   jb     da10 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13d0>
+    0.00 :   d8c2:   mov    %r10,%rsi
+    0.00 :   d8c5:   sub    %rdx,%rsi
+    6.90 :   d8c8:   jb     da1f <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13df>
+    0.00 :   d8ce:   cmp    $0x1f,%rsi
+    0.00 :   d8d2:   jbe    da1f <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13df>
+    0.00 :   d8d8:   sub    $0x20,%rax
+    0.00 :   d8dc:   setb   %sil
+    0.00 :   d8e0:   cmp    %r10,%rbx
+    0.00 :   d8e3:   ja     da2e <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13ee>
+    0.00 :   d8e9:   test   %sil,%sil
+    0.00 :   d8ec:   jne    da2e <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13ee>
+    0.00 :   d8f2:   vmovups (%r15,%rdx,1),%ymm0
+   81.59 :   d8f8:   vmovups %ymm0,(%r15,%rbx,1)
+   10.24 :   d8fe:   add    $0x20,%rbx
+    0.00 :   d902:   mov    %r12,%rdx
+    0.00 :   d905:   sub    %rbx,%rdx
+    0.00 :   d908:   jae    d8b0 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1270>
+    0.00 :   d90a:   jmp    d9bc <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x137c>
+    0.00 :   d90f:   mov    %rcx,%rax
+    0.00 :   d912:   jmp    d94a <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x130a>
+    0.00 :   d914:   data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   d920:   mov    %rbx,%rsi
+    0.00 :   d923:   sub    %rax,%rsi
+    0.00 :   d926:   jb     d9da <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x139a>
+    0.00 :   d92c:   cmp    %r10,%rsi
+    0.00 :   d92f:   jae    d9e9 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13a9>
+    0.00 :   d935:   cmp    %r10,%rbx
+    0.00 :   d938:   jae    d9fb <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x13bb>
+    0.00 :   d93e:   movzbl (%r15,%rsi,1),%ecx
+    0.00 :   d943:   mov    %cl,(%r15,%rbx,1)
+    0.00 :   d947:   inc    %rbx
+    0.00 :   d94a:   cmp    %r12,%rbx
+    0.00 :   d94d:   jb     d920 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x12e0>
+    0.00 :   d94f:   mov    %r12,%rbx
+    0.00 :   d952:   cmp    %r9,%r13
+    0.00 :   d955:   jb     c71d <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0xdd>
+    0.00 :   d95b:   jmp    d960 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1320>
+    0.00 :   d95d:   xor    %r11d,%r11d
+    0.00 :   d960:   xor    %edx,%edx
+    0.00 :   d962:   mov    %r11,%rax
+    0.00 :   d965:   add    $0x128,%rsp
+    0.00 :   d96c:   pop    %rbx
+    0.00 :   d96d:   pop    %r12
+    0.00 :   d96f:   pop    %r13
+    0.00 :   d971:   pop    %r14
+    0.00 :   d973:   pop    %r15
+    0.00 :   d975:   pop    %rbp
+    0.00 :   d976:   vzeroupper
+    0.00 :   d979:   ret
+    0.00 :   d97a:   cmpb   $0x1,-0x10c(%rbp)
+    0.00 :   d981:   jne    d9b1 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1371>
+    0.00 :   d983:   test   %r14,%r14
+    0.00 :   d986:   je     d9b1 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1371>
+    0.00 :   d988:   xor    %r11d,%r11d
+    0.00 :   d98b:   mov    $0x0,%edx
+    0.00 :   d990:   cmp    $0x5,%r12
+    0.00 :   d994:   jb     d962 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1322>
+    0.00 :   d996:   cmp    $0xb,%r12
+    0.00 :   d99a:   ja     d9b1 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1371>
+    0.00 :   d99c:   mov    $0xc,%eax
+    0.00 :   d9a1:   sub    %r12,%rax
+    0.00 :   d9a4:   xor    %r11d,%r11d
+    0.00 :   d9a7:   mov    $0x0,%edx
+    0.00 :   d9ac:   cmp    %rax,%r14
+    0.00 :   d9af:   jb     d962 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1322>
+    0.00 :   d9b1:   mov    $0x1,%r11d
+    0.00 :   d9b7:   mov    %rbx,%rdx
+    0.00 :   d9ba:   jmp    d962 <blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1+0x1322>
+    0.00 :   d9bc:   lea    -0xa27b(%rip),%rdi        # 3748 <.lsite_66e0c9b41c5dd93278d777409a14440e>
+    0.00 :   d9c3:   vzeroupper
+    0.00 :   d9c6:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   d9cb:   lea    -0xa2ea(%rip),%rdi        # 36e8 <.lsite_4dba0136700d9d2e11846dab12af4bcc>
+    0.00 :   d9d2:   vzeroupper
+    0.00 :   d9d5:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   d9da:   lea    -0xa2c9(%rip),%rdi        # 3718 <.lsite_56ce76685aef0fa43025b0c4f6e52e18>
+    0.00 :   d9e1:   vzeroupper
+    0.00 :   d9e4:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   d9e9:   lea    -0xa2d8(%rip),%rdi        # 3718 <.lsite_56ce76685aef0fa43025b0c4f6e52e18>
+    0.00 :   d9f0:   mov    %r10,%rdx
+    0.00 :   d9f3:   vzeroupper
+    0.00 :   d9f6:   call   9990 <__blood_trap_bounds>
+    0.00 :   d9fb:   lea    -0xa2ea(%rip),%rdi        # 3718 <.lsite_56ce76685aef0fa43025b0c4f6e52e18>
+    0.00 :   da02:   mov    %rbx,%rsi
+    0.00 :   da05:   mov    %r10,%rdx
+    0.00 :   da08:   vzeroupper
+    0.00 :   da0b:   call   9990 <__blood_trap_bounds>
+    0.00 :   da10:   lea    -0xa26f(%rip),%rdi        # 37a8 <.lsite_90ae2a31e22b3609cb40f7de1217de37>
+    0.00 :   da17:   vzeroupper
+    0.00 :   da1a:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   da1f:   lea    -0xa27e(%rip),%rdi        # 37a8 <.lsite_90ae2a31e22b3609cb40f7de1217de37>
+    0.00 :   da26:   vzeroupper
+    0.00 :   da29:   call   9740 <__blood_trap_bounds_check>
+    0.00 :   da2e:   lea    -0xa305(%rip),%rdi        # 3730 <.lsite_5fa6563b17109d08d58fdb9ae880850d>
+    0.00 :   da35:   vzeroupper
+    0.00 :   da38:   call   9740 <__blood_trap_bounds_check>
+    0.00 :   da3d:   lea    -0xa350(%rip),%rdi        # 36f4 <.lsite_50304bf0a3cd93f613aba3de51aeca16>
+    0.00 :   da44:   vzeroupper
+    0.00 :   da47:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   da4c:   lea    -0xa2cf(%rip),%rdi        # 3784 <.lsite_8538274a194bb8cb8c211c7b1200a9c2>
+    0.00 :   da53:   vzeroupper
+    0.00 :   da56:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   da5b:   lea    -0xa2c6(%rip),%rdi        # 379c <.lsite_8e965b6c485999c792c2d97ecf500496>
+    0.00 :   da62:   vzeroupper
+    0.00 :   da65:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   da6a:   lea    -0xa34d(%rip),%rdi        # 3724 <.lsite_5f4c66ac82b224bc9a385f3af46262ba>
+    0.00 :   da71:   vzeroupper
+    0.00 :   da74:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   da79:   lea    -0xa2a8(%rip),%rdi        # 37d8 <.lsite_af8438d4ad3d380c8bd48e034df1bd6c>
+    0.00 :   da80:   vzeroupper
+    0.00 :   da83:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   da88:   lea    -0xa2ff(%rip),%rdi        # 3790 <.lsite_8e1cab1debc85029534f9ebcf2224194>
+    0.00 :   da8f:   vzeroupper
+    0.00 :   da92:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   da97:   lea    -0xa2ea(%rip),%rdi        # 37b4 <.lsite_9cd2957fa12caf48fb13e699aabb2016>
+    0.00 :   da9e:   vzeroupper
+    0.00 :   daa1:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   daa6:   lea    -0xa3d1(%rip),%rdi        # 36dc <.lsite_3335904cd58e589443cc07d63f538bbb>
+    0.00 :   daad:   vzeroupper
+    0.00 :   dab0:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   dab5:   lea    -0xa434(%rip),%rdi        # 3688 <.lsite_006d1f6019afbd086c862033b91c6634>
+    0.00 :   dabc:   vzeroupper
+    0.00 :   dabf:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   dac4:   lea    -0xa2db(%rip),%rdi        # 37f0 <.lsite_b828e04de9548174315c68cd0e8f530a>
+    0.00 :   dacb:   vzeroupper
+    0.00 :   dace:   call   96e0 <__blood_trap_integer_overflow>
+    0.00 :   dad3:   lea    -0xa2ea(%rip),%rdi        # 37f0 <.lsite_b828e04de9548174315c68cd0e8f530a>
+    0.00 :   dada:   mov    %r10,%rdx
+    0.00 :   dadd:   vzeroupper
+    0.00 :   dae0:   call   9990 <__blood_trap_bounds>
+    0.00 :   dae5:   lea    -0xa3e0(%rip),%rdi        # 370c <.lsite_5695054dc4d87d2c1241f7517d403bc2>
+    0.00 :   daec:   vzeroupper
+    0.00 :   daef:   call   9740 <__blood_trap_bounds_check>
+    0.00 :   daf4:   lea    -0xa3bf(%rip),%rdi        # 373c <.lsite_662d68b81b00c3dcebc52429d257ad11>
+    0.00 :   dafb:   vzeroupper
+    0.00 :   dafe:   call   9740 <__blood_trap_bounds_check>
+    0.00 :   db03:   lea    -0xa326(%rip),%rdi        # 37e4 <.lsite_b0140c591fd950a1daadd38e808df686>
+    0.00 :   db0a:   vzeroupper
+    0.00 :   db0d:   call   9740 <__blood_trap_bounds_check>
+    0.00 :   db12:   lea    -0xa3c5(%rip),%rdi        # 3754 <.lsite_6b4d5f7b2fbeddfc119c8bffb6c4853c>
+    0.00 :   db19:   vzeroupper
+    0.00 :   db1c:   call   9740 <__blood_trap_bounds_check>
+    0.00 :   db21:   lea    -0xa368(%rip),%rdi        # 37c0 <.lsite_abb479910b01bcfc0c02892673fe6f21>
+    0.00 :   db28:   mov    %r9,%rsi
+    0.00 :   db2b:   mov    %r9,%rdx
+    0.00 :   db2e:   vzeroupper
+    0.00 :   db31:   call   9990 <__blood_trap_bounds>
+    0.00 :   db36:   lea    -0xc1d2(%rip),%rdi        # 196b <.blame_caller>
+    0.00 :   db3d:   lea    -0x9391(%rip),%rsi        # 47b3 <.fn_606c2ffbfcc68a8e9a7d82e24c1cf5c7>
+    0.00 :   db44:   mov    $0x2e,%edx
+    0.00 :   db49:   vzeroupper
+    0.00 :   db4c:   call   9270 <__blood_blame>
+    0.00 :   db51:   lea    -0xa338(%rip),%rdi        # 3820 <.lsite_ed9cc7e21023b64b164a691842d2cbd6>
+    0.00 :   db58:   call   9760 <__blood_trap_requires_violation>

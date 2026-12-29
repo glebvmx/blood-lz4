@@ -1,0 +1,6 @@
+_start;[unknown] 1
+_table_21 1
+alloc::alloc::take;[unknown];[unknown];[unknown];[unknown];[unknown] 1
+heap::alloc::impl-Heaps::map;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+lz4::decode_into 877
+lz4::decode_into;[unknown];[unknown];[unknown];[unknown];[unknown] 1

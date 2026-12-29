@@ -70,14 +70,47 @@ test "short snapshots commit only the dictionary prefix" {
     let src = [227u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8,
                7u8, 0u8, 80u8, 0u8, 1u8, 2u8, 3u8, 4u8]
     let exact = [0u8; 26]
-    let wide = [165u8; 48]
+    let wide = [165u8; 80]
     assert (decode_into(src, mut exact, .Strict) ?? 0) == 26
-    assert (decode_into(src, mut wide[1..47], .Strict) ?? 0) == 26
+    assert (decode_into(src, mut wide[1..79], .Strict) ?? 0) == 26
     assert std.bytes.cmp(exact, wide[1..27]) is .Equal
-    assert wide[0] == 165 && wide[47] == 165
+    assert wide[0] == 165 && wide[79] == 165
     assert wide[15] == 8 && wide[21] == 14
     src[0] = 226u8
-    assert decode_into(src, mut wide[1..47], .Strict) is .None
-    assert (decode_into(src, mut wide[1..47], .Normal) ?? 0) == 25
-    assert wide[0] == 165 && wide[47] == 165
+    assert decode_into(src, mut wide[1..79], .Strict) is .None
+    assert (decode_into(src, mut wide[1..79], .Normal) ?? 0) == 25
+    assert wide[0] == 165 && wide[79] == 165
+}
+
+test "one and two snapshots agree with forward expansion and exact capacities" {
+    // 64 literals, four repeated bytes, a variable match, then 15 literals.
+    let packed = [0u8; 89]
+    packed[0] = 240
+    packed[1] = 49
+    for i in 0..64u64 { packed[i + 2] = i.to_u8() }
+    packed[66] = 64
+    packed[68] = 15
+    packed[72] = 240
+    let expected = [0u8; 160]
+    for i in 0..68u64 { expected[i] = (i % 64).to_u8() }
+    for run in [31u64, 32u64, 33u64, 63u64, 64u64, 65u64] {
+        packed[71] = (run - 19).to_u8()
+        for d in [run - 1, run, run + 1, 68u64] {
+            packed[69] = d.to_u8()
+            for i in 68u64..68 + run { expected[i] = expected[i - d] }
+            for i in 68 + run..83 + run { expected[i] = 0 }
+            let n = 83 + run
+            for cap in [n - 1, n, 145u64, 146u64, 160u64] {
+                let dst = [165u8; 162]
+                let written = decode_into(packed, mut dst[1..cap + 1], .Strict)
+                if cap < n {
+                    assert written is .None
+                } else {
+                    assert (written ?? 0) == n
+                    assert std.bytes.cmp(expected[0..n], dst[1..n + 1]) is .Equal
+                }
+                assert dst[0] == 165 && dst[cap + 1] == 165
+            }
+        }
+    }
 }

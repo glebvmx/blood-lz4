@@ -1,0 +1,1209 @@
+.work/pe/controls/blood:	file format elf64-x86-64
+Disassembly of section .text:
+0000000000006640 <.text>:
+    9b00: 55                           	push	rbp
+    9b01: 48 89 e5                     	mov	rbp, rsp
+    9b04: 41 57                        	push	r15
+    9b06: 41 56                        	push	r14
+    9b08: 41 55                        	push	r13
+    9b0a: 41 54                        	push	r12
+    9b0c: 53                           	push	rbx
+    9b0d: 48 81 ec 28 01 00 00         	sub	rsp, 0x128
+    9b14: 48 85 f6                     	test	rsi, rsi
+    9b17: 0f 84 00 13 00 00            	je	0xae1d <.text+0x47dd>
+    9b1d: 49 89 ca                     	mov	r10, rcx
+    9b20: 49 89 f1                     	mov	r9, rsi
+    9b23: 44 89 85 f4 fe ff ff         	mov	dword ptr [rbp - 0x10c], r8d
+    9b2a: 48 8d 46 fe                  	lea	rax, [rsi - 0x2]
+    9b2e: 48 89 85 e0 fe ff ff         	mov	qword ptr [rbp - 0x120], rax
+    9b35: 48 8d 42 01                  	lea	rax, [rdx + 0x1]
+    9b39: 48 89 85 00 ff ff ff         	mov	qword ptr [rbp - 0x100], rax
+    9b40: 48 8d 42 02                  	lea	rax, [rdx + 0x2]
+    9b44: 48 89 85 20 ff ff ff         	mov	qword ptr [rbp - 0xe0], rax
+    9b4b: 48 8d 42 03                  	lea	rax, [rdx + 0x3]
+    9b4f: 48 89 85 18 ff ff ff         	mov	qword ptr [rbp - 0xe8], rax
+    9b56: 48 8d 42 04                  	lea	rax, [rdx + 0x4]
+    9b5a: 48 89 85 c8 fe ff ff         	mov	qword ptr [rbp - 0x138], rax
+    9b61: 48 8d 42 ff                  	lea	rax, [rdx - 0x1]
+    9b65: 48 89 85 38 ff ff ff         	mov	qword ptr [rbp - 0xc8], rax
+    9b6c: 48 8d 42 fe                  	lea	rax, [rdx - 0x2]
+    9b70: 48 89 85 08 ff ff ff         	mov	qword ptr [rbp - 0xf8], rax
+    9b77: 48 8d 42 fd                  	lea	rax, [rdx - 0x3]
+    9b7b: 48 89 85 10 ff ff ff         	mov	qword ptr [rbp - 0xf0], rax
+    9b82: 48 8d 42 fc                  	lea	rax, [rdx - 0x4]
+    9b86: 48 89 85 28 ff ff ff         	mov	qword ptr [rbp - 0xd8], rax
+    9b8d: 48 8d 42 c0                  	lea	rax, [rdx - 0x40]
+    9b91: 48 89 85 d8 fe ff ff         	mov	qword ptr [rbp - 0x128], rax
+    9b98: 48 8d 42 e0                  	lea	rax, [rdx - 0x20]
+    9b9c: 48 89 85 c0 fe ff ff         	mov	qword ptr [rbp - 0x140], rax
+    9ba3: 48 8d 42 f0                  	lea	rax, [rdx - 0x10]
+    9ba7: 48 89 85 b8 fe ff ff         	mov	qword ptr [rbp - 0x148], rax
+    9bae: 48 8d 42 60                  	lea	rax, [rdx + 0x60]
+    9bb2: 48 89 85 d0 fe ff ff         	mov	qword ptr [rbp - 0x130], rax
+    9bb9: 45 31 db                     	xor	r11d, r11d
+    9bbc: 31 db                        	xor	ebx, ebx
+    9bbe: 45 31 f6                     	xor	r14d, r14d
+    9bc1: 45 31 ed                     	xor	r13d, r13d
+    9bc4: 48 89 8d 40 ff ff ff         	mov	qword ptr [rbp - 0xc0], rcx
+    9bcb: 48 89 b5 50 ff ff ff         	mov	qword ptr [rbp - 0xb0], rsi
+    9bd2: 48 89 bd f8 fe ff ff         	mov	qword ptr [rbp - 0x108], rdi
+    9bd9: 48 89 55 d0                  	mov	qword ptr [rbp - 0x30], rdx
+    9bdd: 46 0f b6 04 2f               	movzx	r8d, byte ptr [rdi + r13]
+    9be2: 4d 89 ef                     	mov	r15, r13
+    9be5: 49 ff c7                     	inc	r15
+    9be8: 45 89 c4                     	mov	r12d, r8d
+    9beb: 41 c1 ec 04                  	shr	r12d, 0x4
+    9bef: 41 83 fc 0f                  	cmp	r12d, 0xf
+    9bf3: 0f 95 c0                     	setne	al
+    9bf6: 4c 89 c9                     	mov	rcx, r9
+    9bf9: 4c 29 f9                     	sub	rcx, r15
+    9bfc: 48 83 f9 11                  	cmp	rcx, 0x11
+    9c00: 0f 93 c1                     	setae	cl
+    9c03: 20 c1                        	and	cl, al
+    9c05: 80 f9 01                     	cmp	cl, 0x1
+    9c08: 75 66                        	jne	0x9c70 <.text+0x3630>
+    9c0a: 4c 89 d0                     	mov	rax, r10
+    9c0d: 48 29 d8                     	sub	rax, rbx
+    9c10: 0f 82 23 13 00 00            	jb	0xaf39 <.text+0x48f9>
+    9c16: 48 83 f8 2e                  	cmp	rax, 0x2e
+    9c1a: 0f 82 40 01 00 00            	jb	0x9d60 <.text+0x3720>
+    9c20: 49 83 f9 01                  	cmp	r9, 0x1
+    9c24: 0f 84 b7 13 00 00            	je	0xafe1 <.text+0x49a1>
+    9c2a: 4b 8d 04 3c                  	lea	rax, [r12 + r15]
+    9c2e: 48 39 85 e0 fe ff ff         	cmp	qword ptr [rbp - 0x120], rax
+    9c35: 0f 82 a6 13 00 00            	jb	0xafe1 <.text+0x49a1>
+    9c3b: 4c 89 f6                     	mov	rsi, r14
+    9c3e: 45 89 c6                     	mov	r14d, r8d
+    9c41: 41 83 e6 0f                  	and	r14d, 0xf
+    9c45: 49 83 c6 04                  	add	r14, 0x4
+    9c49: 49 83 fe 13                  	cmp	r14, 0x13
+    9c4d: 0f 85 84 00 00 00            	jne	0x9cd7 <.text+0x3697>
+    9c53: 44 0f b6 74 07 02            	movzx	r14d, byte ptr [rdi + rax + 0x2]
+    9c59: 49 83 c6 13                  	add	r14, 0x13
+    9c5d: 4c 8d 68 03                  	lea	r13, [rax + 0x3]
+    9c61: 41 83 fe 20                  	cmp	r14d, 0x20
+    9c65: 76 7a                        	jbe	0x9ce1 <.text+0x36a1>
+    9c67: e9 e6 00 00 00               	jmp	0x9d52 <.text+0x3712>
+    9c6c: 0f 1f 40 00                  	nop	dword ptr [rax]
+    9c70: 41 83 fc 0f                  	cmp	r12d, 0xf
+    9c74: 0f 85 e6 00 00 00            	jne	0x9d60 <.text+0x3720>
+    9c7a: 4c 89 d0                     	mov	rax, r10
+    9c7d: 48 29 d8                     	sub	rax, rbx
+    9c80: 0f 82 ef 12 00 00            	jb	0xaf75 <.text+0x4935>
+    9c86: 48 83 f8 0f                  	cmp	rax, 0xf
+    9c8a: 0f 82 90 11 00 00            	jb	0xae20 <.text+0x47e0>
+    9c90: 41 bc 0f 00 00 00            	mov	r12d, 0xf
+    9c96: 66 2e 0f 1f 84 00 00 00 00 00	nop	word ptr cs:[rax + rax]
+    9ca0: 4d 39 cf                     	cmp	r15, r9
+    9ca3: 0f 83 77 11 00 00            	jae	0xae20 <.text+0x47e0>
+    9ca9: 48 89 c2                     	mov	rdx, rax
+    9cac: 4c 29 e2                     	sub	rdx, r12
+    9caf: 0f 82 d6 11 00 00            	jb	0xae8b <.text+0x484b>
+    9cb5: 42 0f b6 0c 3f               	movzx	ecx, byte ptr [rdi + r15]
+    9cba: 48 39 ca                     	cmp	rdx, rcx
+    9cbd: 0f 82 5d 11 00 00            	jb	0xae20 <.text+0x47e0>
+    9cc3: 49 01 cc                     	add	r12, rcx
+    9cc6: 49 ff c7                     	inc	r15
+    9cc9: 48 81 f9 ff 00 00 00         	cmp	rcx, 0xff
+    9cd0: 74 ce                        	je	0x9ca0 <.text+0x3660>
+    9cd2: e9 89 00 00 00               	jmp	0x9d60 <.text+0x3720>
+    9cd7: 4c 8d 68 02                  	lea	r13, [rax + 0x2]
+    9cdb: 41 83 fe 20                  	cmp	r14d, 0x20
+    9cdf: 77 71                        	ja	0x9d52 <.text+0x3712>
+    9ce1: 0f b7 0c 07                  	movzx	ecx, word ptr [rdi + rax]
+    9ce5: 41 39 ce                     	cmp	r14d, ecx
+    9ce8: 77 68                        	ja	0x9d52 <.text+0x3712>
+    9cea: 49 8d 04 1c                  	lea	rax, [r12 + rbx]
+    9cee: 48 89 c2                     	mov	rdx, rax
+    9cf1: 48 29 c8                     	sub	rax, rcx
+    9cf4: 72 5c                        	jb	0x9d52 <.text+0x3712>
+    9cf6: 4c 39 d3                     	cmp	rbx, r10
+    9cf9: 0f 87 b5 12 00 00            	ja	0xafb4 <.text+0x4974>
+    9cff: c4 a1 78 10 04 3f            	vmovups	xmm0, xmmword ptr [rdi + r15]
+    9d05: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    9d09: c4 c1 78 11 04 1f            	vmovups	xmmword ptr [r15 + rbx], xmm0
+    9d0f: 4c 89 d1                     	mov	rcx, r10
+    9d12: 48 29 c1                     	sub	rcx, rax
+    9d15: 0f 82 a8 12 00 00            	jb	0xafc3 <.text+0x4983>
+    9d1b: 48 83 f9 1f                  	cmp	rcx, 0x1f
+    9d1f: 0f 86 9e 12 00 00            	jbe	0xafc3 <.text+0x4983>
+    9d25: 49 89 d4                     	mov	r12, rdx
+    9d28: 4c 89 d1                     	mov	rcx, r10
+    9d2b: 48 29 d1                     	sub	rcx, rdx
+    9d2e: 0f 82 9e 12 00 00            	jb	0xafd2 <.text+0x4992>
+    9d34: 48 83 f9 1f                  	cmp	rcx, 0x1f
+    9d38: 0f 86 94 12 00 00            	jbe	0xafd2 <.text+0x4992>
+    9d3e: c4 c1 7c 10 04 07            	vmovups	ymm0, ymmword ptr [r15 + rax]
+    9d44: c4 81 7c 11 04 27            	vmovups	ymmword ptr [r15 + r12], ymm0
+    9d4a: 4d 01 f4                     	add	r12, r14
+    9d4d: e9 bd 10 00 00               	jmp	0xae0f <.text+0x47cf>
+    9d52: 49 89 f6                     	mov	r14, rsi
+    9d55: 66 66 2e 0f 1f 84 00 00 00 00 00     	nop	word ptr cs:[rax + rax]
+    9d60: 4c 89 c8                     	mov	rax, r9
+    9d63: 4c 29 f8                     	sub	rax, r15
+    9d66: 0f 82 91 11 00 00            	jb	0xaefd <.text+0x48bd>
+    9d6c: 49 39 c4                     	cmp	r12, rax
+    9d6f: 0f 87 ab 10 00 00            	ja	0xae20 <.text+0x47e0>
+    9d75: 4c 89 d0                     	mov	rax, r10
+    9d78: 48 29 d8                     	sub	rax, rbx
+    9d7b: 0f 82 7c 11 00 00            	jb	0xaefd <.text+0x48bd>
+    9d81: 49 39 c4                     	cmp	r12, rax
+    9d84: 0f 87 96 10 00 00            	ja	0xae20 <.text+0x47e0>
+    9d8a: 4d 85 e4                     	test	r12, r12
+    9d8d: 74 35                        	je	0x9dc4 <.text+0x3784>
+    9d8f: 4a 8d 34 3f                  	lea	rsi, [rdi + r15]
+    9d93: 48 8b 45 d0                  	mov	rax, qword ptr [rbp - 0x30]
+    9d97: 48 8d 3c 18                  	lea	rdi, [rax + rbx]
+    9d9b: 4c 89 e2                     	mov	rdx, r12
+    9d9e: 4d 89 c5                     	mov	r13, r8
+    9da1: c5 f8 77                     	vzeroupper
+    9da4: e8 67 69 02 00               	call	0x30710 <memcpy@plt>
+    9da9: 4d 89 e8                     	mov	r8, r13
+    9dac: 48 8b bd f8 fe ff ff         	mov	rdi, qword ptr [rbp - 0x108]
+    9db3: 4c 8b 8d 50 ff ff ff         	mov	r9, qword ptr [rbp - 0xb0]
+    9dba: 4c 8b 95 40 ff ff ff         	mov	r10, qword ptr [rbp - 0xc0]
+    9dc1: 45 31 db                     	xor	r11d, r11d
+    9dc4: 4d 01 e7                     	add	r15, r12
+    9dc7: 4c 01 e3                     	add	rbx, r12
+    9dca: 4c 89 c8                     	mov	rax, r9
+    9dcd: 4c 29 f8                     	sub	rax, r15
+    9dd0: 0f 84 64 10 00 00            	je	0xae3a <.text+0x47fa>
+    9dd6: 48 83 f8 02                  	cmp	rax, 0x2
+    9dda: 0f 82 40 10 00 00            	jb	0xae20 <.text+0x47e0>
+    9de0: 4c 39 bd e0 fe ff ff         	cmp	qword ptr [rbp - 0x120], r15
+    9de7: 0f 82 f4 11 00 00            	jb	0xafe1 <.text+0x49a1>
+    9ded: 4d 89 fd                     	mov	r13, r15
+    9df0: 49 83 c5 02                  	add	r13, 0x2
+    9df4: 0f 82 30 11 00 00            	jb	0xaf2a <.text+0x48ea>
+    9dfa: 42 0f b7 04 3f               	movzx	eax, word ptr [rdi + r15]
+    9dff: 66 85 c0                     	test	ax, ax
+    9e02: 0f 84 18 10 00 00            	je	0xae20 <.text+0x47e0>
+    9e08: ba 00 00 00 00               	mov	edx, 0x0
+    9e0d: 48 39 c3                     	cmp	rbx, rax
+    9e10: 0f 82 0c 10 00 00            	jb	0xae22 <.text+0x47e2>
+    9e16: 41 83 e0 0f                  	and	r8d, 0xf
+    9e1a: 4d 89 c6                     	mov	r14, r8
+    9e1d: 49 83 c6 04                  	add	r14, 0x4
+    9e21: 4c 89 d1                     	mov	rcx, r10
+    9e24: 48 29 d9                     	sub	rcx, rbx
+    9e27: 0f 92 c2                     	setb	dl
+    9e2a: 49 83 fe 13                  	cmp	r14, 0x13
+    9e2e: 75 60                        	jne	0x9e90 <.text+0x3850>
+    9e30: 84 d2                        	test	dl, dl
+    9e32: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    9e36: 0f 85 2a 11 00 00            	jne	0xaf66 <.text+0x4926>
+    9e3c: 48 83 f9 13                  	cmp	rcx, 0x13
+    9e40: 0f 82 da 0f 00 00            	jb	0xae20 <.text+0x47e0>
+    9e46: 41 be 13 00 00 00            	mov	r14d, 0x13
+    9e4c: 0f 1f 40 00                  	nop	dword ptr [rax]
+    9e50: 4d 39 cd                     	cmp	r13, r9
+    9e53: 0f 83 c7 0f 00 00            	jae	0xae20 <.text+0x47e0>
+    9e59: 48 89 ce                     	mov	rsi, rcx
+    9e5c: 4c 29 f6                     	sub	rsi, r14
+    9e5f: 0f 82 26 10 00 00            	jb	0xae8b <.text+0x484b>
+    9e65: 42 0f b6 14 2f               	movzx	edx, byte ptr [rdi + r13]
+    9e6a: 48 39 d6                     	cmp	rsi, rdx
+    9e6d: 0f 82 ad 0f 00 00            	jb	0xae20 <.text+0x47e0>
+    9e73: 49 01 d6                     	add	r14, rdx
+    9e76: 49 ff c5                     	inc	r13
+    9e79: 48 81 fa ff 00 00 00         	cmp	rdx, 0xff
+    9e80: 74 ce                        	je	0x9e50 <.text+0x3810>
+    9e82: eb 18                        	jmp	0x9e9c <.text+0x385c>
+    9e84: 66 66 66 2e 0f 1f 84 00 00 00 00 00  	nop	word ptr cs:[rax + rax]
+    9e90: 84 d2                        	test	dl, dl
+    9e92: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    9e96: 0f 85 ac 10 00 00            	jne	0xaf48 <.text+0x4908>
+    9e9c: 49 39 ce                     	cmp	r14, rcx
+    9e9f: 0f 87 7b 0f 00 00            	ja	0xae20 <.text+0x47e0>
+    9ea5: 49 89 dc                     	mov	r12, rbx
+    9ea8: 4d 01 f4                     	add	r12, r14
+    9eab: 0f 82 a6 10 00 00            	jb	0xaf57 <.text+0x4917>
+    9eb1: 66 83 f8 01                  	cmp	ax, 0x1
+    9eb5: 75 5b                        	jne	0x9f12 <.text+0x38d2>
+    9eb7: 48 89 de                     	mov	rsi, rbx
+    9eba: 48 83 ee 01                  	sub	rsi, 0x1
+    9ebe: 0f 82 c0 10 00 00            	jb	0xaf84 <.text+0x4944>
+    9ec4: 4c 39 d6                     	cmp	rsi, r10
+    9ec7: 0f 83 c6 10 00 00            	jae	0xaf93 <.text+0x4953>
+    9ecd: 4d 39 d4                     	cmp	r12, r10
+    9ed0: 0f 87 cf 10 00 00            	ja	0xafa5 <.text+0x4965>
+    9ed6: 4c 89 e2                     	mov	rdx, r12
+    9ed9: 48 29 da                     	sub	rdx, rbx
+    9edc: 0f 84 2d 0f 00 00            	je	0xae0f <.text+0x47cf>
+    9ee2: 4c 01 fb                     	add	rbx, r15
+    9ee5: 41 0f b6 34 37               	movzx	esi, byte ptr [r15 + rsi]
+    9eea: 48 89 df                     	mov	rdi, rbx
+    9eed: c5 f8 77                     	vzeroupper
+    9ef0: e8 2b 68 02 00               	call	0x30720 <memset@plt>
+    9ef5: 48 8b bd f8 fe ff ff         	mov	rdi, qword ptr [rbp - 0x108]
+    9efc: 4c 8b 8d 50 ff ff ff         	mov	r9, qword ptr [rbp - 0xb0]
+    9f03: 4c 8b 95 40 ff ff ff         	mov	r10, qword ptr [rbp - 0xc0]
+    9f0a: 45 31 db                     	xor	r11d, r11d
+    9f0d: e9 fd 0e 00 00               	jmp	0xae0f <.text+0x47cf>
+    9f12: 49 83 fe 20                  	cmp	r14, 0x20
+    9f16: 0f 82 ee 0e 00 00            	jb	0xae0a <.text+0x47ca>
+    9f1c: 66 83 f8 1f                  	cmp	ax, 0x1f
+    9f20: 0f 87 2e 0e 00 00            	ja	0xad54 <.text+0x4714>
+    9f26: 4c 89 a5 e8 fe ff ff         	mov	qword ptr [rbp - 0x118], r12
+    9f2d: eb 1c                        	jmp	0x9f4b <.text+0x390b>
+    9f2f: 90                           	nop
+    9f30: 48 01 c3                     	add	rbx, rax
+    9f33: 48 8d 0c 00                  	lea	rcx, [rax + rax]
+    9f37: 48 83 f8 10                  	cmp	rax, 0x10
+    9f3b: 48 89 c8                     	mov	rax, rcx
+    9f3e: 48 8b bd f8 fe ff ff         	mov	rdi, qword ptr [rbp - 0x108]
+    9f45: 0f 83 0c 0e 00 00            	jae	0xad57 <.text+0x4717>
+    9f4b: 4c 89 e1                     	mov	rcx, r12
+    9f4e: 48 29 d9                     	sub	rcx, rbx
+    9f51: 0f 82 b5 0f 00 00            	jb	0xaf0c <.text+0x48cc>
+    9f57: 48 39 c1                     	cmp	rcx, rax
+    9f5a: 0f 82 f4 0d 00 00            	jb	0xad54 <.text+0x4714>
+    9f60: 48 89 d9                     	mov	rcx, rbx
+    9f63: 48 29 c1                     	sub	rcx, rax
+    9f66: 0f 82 af 0f 00 00            	jb	0xaf1b <.text+0x48db>
+    9f6c: 4c 89 d2                     	mov	rdx, r10
+    9f6f: 48 29 ca                     	sub	rdx, rcx
+    9f72: 40 0f 92 c6                  	setb	sil
+    9f76: 4c 89 d7                     	mov	rdi, r10
+    9f79: 48 29 df                     	sub	rdi, rbx
+    9f7c: 0f 82 74 10 00 00            	jb	0xaff6 <.text+0x49b6>
+    9f82: 48 39 c7                     	cmp	rdi, rax
+    9f85: 0f 82 6b 10 00 00            	jb	0xaff6 <.text+0x49b6>
+    9f8b: 40 84 f6                     	test	sil, sil
+    9f8e: 0f 85 62 10 00 00            	jne	0xaff6 <.text+0x49b6>
+    9f94: 48 39 c2                     	cmp	rdx, rax
+    9f97: 0f 82 59 10 00 00            	jb	0xaff6 <.text+0x49b6>
+    9f9d: 48 85 c0                     	test	rax, rax
+    9fa0: 74 8e                        	je	0x9f30 <.text+0x38f0>
+    9fa2: 48 39 cb                     	cmp	rbx, rcx
+    9fa5: 74 89                        	je	0x9f30 <.text+0x38f0>
+    9fa7: 73 77                        	jae	0xa020 <.text+0x39e0>
+    9fa9: 48 83 f8 04                  	cmp	rax, 0x4
+    9fad: 0f 82 fd 00 00 00            	jb	0xa0b0 <.text+0x3a70>
+    9fb3: 48 8d 50 fc                  	lea	rdx, [rax - 0x4]
+    9fb7: 48 81 fa 7c 01 00 00         	cmp	rdx, 0x17c
+    9fbe: 0f 83 3c 01 00 00            	jae	0xa100 <.text+0x3ac0>
+    9fc4: 45 31 c0                     	xor	r8d, r8d
+    9fc7: 48 8d 4b 03                  	lea	rcx, [rbx + 0x3]
+    9fcb: 49 8d 34 1f                  	lea	rsi, [r15 + rbx]
+    9fcf: 48 83 c6 03                  	add	rsi, 0x3
+    9fd3: 48 29 c1                     	sub	rcx, rax
+    9fd6: 4c 01 f9                     	add	rcx, r15
+    9fd9: 0f 1f 80 00 00 00 00         	nop	dword ptr [rax]
+    9fe0: 42 0f b6 7c 01 fd            	movzx	edi, byte ptr [rcx + r8 - 0x3]
+    9fe6: 42 88 7c 06 fd               	mov	byte ptr [rsi + r8 - 0x3], dil
+    9feb: 42 0f b6 7c 01 fe            	movzx	edi, byte ptr [rcx + r8 - 0x2]
+    9ff1: 42 88 7c 06 fe               	mov	byte ptr [rsi + r8 - 0x2], dil
+    9ff6: 42 0f b6 7c 01 ff            	movzx	edi, byte ptr [rcx + r8 - 0x1]
+    9ffc: 42 88 7c 06 ff               	mov	byte ptr [rsi + r8 - 0x1], dil
+    a001: 42 0f b6 3c 01               	movzx	edi, byte ptr [rcx + r8]
+    a006: 42 88 3c 06                  	mov	byte ptr [rsi + r8], dil
+    a00a: 49 83 c0 04                  	add	r8, 0x4
+    a00e: 49 39 d0                     	cmp	r8, rdx
+    a011: 76 cd                        	jbe	0x9fe0 <.text+0x39a0>
+    a013: e9 9b 00 00 00               	jmp	0xa0b3 <.text+0x3a73>
+    a018: 0f 1f 84 00 00 00 00 00      	nop	dword ptr [rax + rax]
+    a020: 49 89 c0                     	mov	r8, rax
+    a023: 48 83 f8 04                  	cmp	rax, 0x4
+    a027: 72 79                        	jb	0xa0a2 <.text+0x3a62>
+    a029: 49 8d 14 1f                  	lea	rdx, [r15 + rbx]
+    a02d: 48 8d 70 fc                  	lea	rsi, [rax - 0x4]
+    a031: 49 89 c0                     	mov	r8, rax
+    a034: 48 89 75 88                  	mov	qword ptr [rbp - 0x78], rsi
+    a038: 48 81 fe 7b 01 00 00         	cmp	rsi, 0x17b
+    a03f: 0f 87 4c 05 00 00            	ja	0xa591 <.text+0x3f51>
+    a045: 4c 01 f9                     	add	rcx, r15
+    a048: 4c 89 c6                     	mov	rsi, r8
+    a04b: 0f 1f 44 00 00               	nop	dword ptr [rax + rax]
+    a050: 4c 8d 46 fc                  	lea	r8, [rsi - 0x4]
+    a054: 0f b6 7c 31 ff               	movzx	edi, byte ptr [rcx + rsi - 0x1]
+    a059: 40 88 7c 32 ff               	mov	byte ptr [rdx + rsi - 0x1], dil
+    a05e: 0f b6 7c 31 fe               	movzx	edi, byte ptr [rcx + rsi - 0x2]
+    a063: 40 88 7c 32 fe               	mov	byte ptr [rdx + rsi - 0x2], dil
+    a068: 0f b6 7c 31 fd               	movzx	edi, byte ptr [rcx + rsi - 0x3]
+    a06d: 40 88 7c 32 fd               	mov	byte ptr [rdx + rsi - 0x3], dil
+    a072: 0f b6 7c 31 fc               	movzx	edi, byte ptr [rcx + rsi - 0x4]
+    a077: 40 88 7c 32 fc               	mov	byte ptr [rdx + rsi - 0x4], dil
+    a07c: 4c 89 c6                     	mov	rsi, r8
+    a07f: 49 83 f8 03                  	cmp	r8, 0x3
+    a083: 77 cb                        	ja	0xa050 <.text+0x3a10>
+    a085: 4d 85 c0                     	test	r8, r8
+    a088: 41 bb 00 00 00 00            	mov	r11d, 0x0
+    a08e: 4c 8b 95 40 ff ff ff         	mov	r10, qword ptr [rbp - 0xc0]
+    a095: 4c 8b 8d 50 ff ff ff         	mov	r9, qword ptr [rbp - 0xb0]
+    a09c: 0f 84 8e fe ff ff            	je	0x9f30 <.text+0x38f0>
+    a0a2: 49 83 f8 10                  	cmp	r8, 0x10
+    a0a6: 73 44                        	jae	0xa0ec <.text+0x3aac>
+    a0a8: 4c 89 c2                     	mov	rdx, r8
+    a0ab: e9 4c 0b 00 00               	jmp	0xabfc <.text+0x45bc>
+    a0b0: 45 31 c0                     	xor	r8d, r8d
+    a0b3: 48 89 c1                     	mov	rcx, rax
+    a0b6: 4c 29 c1                     	sub	rcx, r8
+    a0b9: 41 bb 00 00 00 00            	mov	r11d, 0x0
+    a0bf: 4c 8b 95 40 ff ff ff         	mov	r10, qword ptr [rbp - 0xc0]
+    a0c6: 4c 8b 8d 50 ff ff ff         	mov	r9, qword ptr [rbp - 0xb0]
+    a0cd: 4c 8b a5 e8 fe ff ff         	mov	r12, qword ptr [rbp - 0x118]
+    a0d4: 0f 86 56 fe ff ff            	jbe	0x9f30 <.text+0x38f0>
+    a0da: 48 83 f9 10                  	cmp	rcx, 0x10
+    a0de: 0f 83 1e 0a 00 00            	jae	0xab02 <.text+0x44c2>
+    a0e4: 4c 89 c2                     	mov	rdx, r8
+    a0e7: e9 20 0c 00 00               	jmp	0xad0c <.text+0x46cc>
+    a0ec: 49 81 f8 80 00 00 00         	cmp	r8, 0x80
+    a0f3: 0f 83 1d 0a 00 00            	jae	0xab16 <.text+0x44d6>
+    a0f9: 31 c9                        	xor	ecx, ecx
+    a0fb: e9 99 0a 00 00               	jmp	0xab99 <.text+0x4559>
+    a100: 49 8d 34 1f                  	lea	rsi, [r15 + rbx]
+    a104: 49 89 d1                     	mov	r9, rdx
+    a107: 49 83 e1 fc                  	and	r9, -0x4
+    a10b: 4a 8d 3c 0e                  	lea	rdi, [rsi + r9]
+    a10f: 48 39 f7                     	cmp	rdi, rsi
+    a112: 0f 82 ac fe ff ff            	jb	0x9fc4 <.text+0x3984>
+    a118: 48 8b bd 00 ff ff ff         	mov	rdi, qword ptr [rbp - 0x100]
+    a11f: 4c 8d 24 1f                  	lea	r12, [rdi + rbx]
+    a123: 4b 8d 3c 0c                  	lea	rdi, [r12 + r9]
+    a127: 4c 39 e7                     	cmp	rdi, r12
+    a12a: 0f 82 94 fe ff ff            	jb	0x9fc4 <.text+0x3984>
+    a130: 48 8b bd 20 ff ff ff         	mov	rdi, qword ptr [rbp - 0xe0]
+    a137: 4c 8d 1c 1f                  	lea	r11, [rdi + rbx]
+    a13b: 4b 8d 3c 0b                  	lea	rdi, [r11 + r9]
+    a13f: 4c 39 df                     	cmp	rdi, r11
+    a142: 0f 82 7c fe ff ff            	jb	0x9fc4 <.text+0x3984>
+    a148: 48 8b bd 18 ff ff ff         	mov	rdi, qword ptr [rbp - 0xe8]
+    a14f: 4c 8d 14 1f                  	lea	r10, [rdi + rbx]
+    a153: 4b 8d 3c 0a                  	lea	rdi, [r10 + r9]
+    a157: 4c 39 d7                     	cmp	rdi, r10
+    a15a: 0f 82 64 fe ff ff            	jb	0x9fc4 <.text+0x3984>
+    a160: 49 8d 3c 0f                  	lea	rdi, [r15 + rcx]
+    a164: 4e 8d 04 0f                  	lea	r8, [rdi + r9]
+    a168: 49 39 f8                     	cmp	r8, rdi
+    a16b: 0f 82 53 fe ff ff            	jb	0x9fc4 <.text+0x3984>
+    a171: 4c 89 a5 68 ff ff ff         	mov	qword ptr [rbp - 0x98], r12
+    a178: 4c 8b 85 00 ff ff ff         	mov	r8, qword ptr [rbp - 0x100]
+    a17f: 4d 8d 24 08                  	lea	r12, [r8 + rcx]
+    a183: 4f 8d 04 0c                  	lea	r8, [r12 + r9]
+    a187: 4c 89 65 90                  	mov	qword ptr [rbp - 0x70], r12
+    a18b: 4d 39 e0                     	cmp	r8, r12
+    a18e: 0f 82 30 fe ff ff            	jb	0x9fc4 <.text+0x3984>
+    a194: 4c 8b 85 20 ff ff ff         	mov	r8, qword ptr [rbp - 0xe0]
+    a19b: 4d 8d 24 08                  	lea	r12, [r8 + rcx]
+    a19f: 4f 8d 04 0c                  	lea	r8, [r12 + r9]
+    a1a3: 4c 89 65 88                  	mov	qword ptr [rbp - 0x78], r12
+    a1a7: 4d 39 e0                     	cmp	r8, r12
+    a1aa: 0f 82 14 fe ff ff            	jb	0x9fc4 <.text+0x3984>
+    a1b0: 48 03 8d 18 ff ff ff         	add	rcx, qword ptr [rbp - 0xe8]
+    a1b7: 4e 8d 3c 09                  	lea	r15, [rcx + r9]
+    a1bb: 41 b8 00 00 00 00            	mov	r8d, 0x0
+    a1c1: 49 39 cf                     	cmp	r15, rcx
+    a1c4: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    a1c8: 0f 82 f9 fd ff ff            	jb	0x9fc7 <.text+0x3987>
+    a1ce: 49 01 d9                     	add	r9, rbx
+    a1d1: 4c 89 95 58 ff ff ff         	mov	qword ptr [rbp - 0xa8], r10
+    a1d8: 4c 8b a5 00 ff ff ff         	mov	r12, qword ptr [rbp - 0x100]
+    a1df: 4f 8d 14 0c                  	lea	r10, [r12 + r9]
+    a1e3: 4c 89 5d 80                  	mov	qword ptr [rbp - 0x80], r11
+    a1e7: 4c 8b 85 20 ff ff ff         	mov	r8, qword ptr [rbp - 0xe0]
+    a1ee: 4d 01 c8                     	add	r8, r9
+    a1f1: 4c 89 85 60 ff ff ff         	mov	qword ptr [rbp - 0xa0], r8
+    a1f8: 4c 8b bd 18 ff ff ff         	mov	r15, qword ptr [rbp - 0xe8]
+    a1ff: 4f 8d 04 0f                  	lea	r8, [r15 + r9]
+    a203: 4c 89 85 48 ff ff ff         	mov	qword ptr [rbp - 0xb8], r8
+    a20a: 4c 8b 9d c8 fe ff ff         	mov	r11, qword ptr [rbp - 0x138]
+    a211: 4f 8d 04 0b                  	lea	r8, [r11 + r9]
+    a215: 4c 89 85 70 ff ff ff         	mov	qword ptr [rbp - 0x90], r8
+    a21c: 49 29 c1                     	sub	r9, rax
+    a21f: 4f 8d 04 0c                  	lea	r8, [r12 + r9]
+    a223: 4c 89 45 98                  	mov	qword ptr [rbp - 0x68], r8
+    a227: 4c 8b 85 20 ff ff ff         	mov	r8, qword ptr [rbp - 0xe0]
+    a22e: 4d 01 c8                     	add	r8, r9
+    a231: 4c 89 45 a0                  	mov	qword ptr [rbp - 0x60], r8
+    a235: 4f 8d 04 0f                  	lea	r8, [r15 + r9]
+    a239: 4c 89 85 78 ff ff ff         	mov	qword ptr [rbp - 0x88], r8
+    a240: 4d 01 d9                     	add	r9, r11
+    a243: 48 3b b5 60 ff ff ff         	cmp	rsi, qword ptr [rbp - 0xa0]
+    a24a: 0f 92 85 30 ff ff ff         	setb	byte ptr [rbp - 0xd0]
+    a251: 4c 8b 9d 68 ff ff ff         	mov	r11, qword ptr [rbp - 0x98]
+    a258: 4d 39 d3                     	cmp	r11, r10
+    a25b: 0f 92 45 b0                  	setb	byte ptr [rbp - 0x50]
+    a25f: 4c 8b bd 48 ff ff ff         	mov	r15, qword ptr [rbp - 0xb8]
+    a266: 4c 39 fe                     	cmp	rsi, r15
+    a269: 0f 92 45 b1                  	setb	byte ptr [rbp - 0x4f]
+    a26d: 4c 39 55 80                  	cmp	qword ptr [rbp - 0x80], r10
+    a271: 0f 92 45 b2                  	setb	byte ptr [rbp - 0x4e]
+    a275: 48 3b b5 70 ff ff ff         	cmp	rsi, qword ptr [rbp - 0x90]
+    a27c: 0f 92 45 b3                  	setb	byte ptr [rbp - 0x4d]
+    a280: 4c 39 95 58 ff ff ff         	cmp	qword ptr [rbp - 0xa8], r10
+    a287: 0f 92 45 b4                  	setb	byte ptr [rbp - 0x4c]
+    a28b: 48 3b 75 98                  	cmp	rsi, qword ptr [rbp - 0x68]
+    a28f: 0f 92 45 b5                  	setb	byte ptr [rbp - 0x4b]
+    a293: 4c 39 d7                     	cmp	rdi, r10
+    a296: 0f 92 45 b6                  	setb	byte ptr [rbp - 0x4a]
+    a29a: 48 3b 75 a0                  	cmp	rsi, qword ptr [rbp - 0x60]
+    a29e: 0f 92 45 b7                  	setb	byte ptr [rbp - 0x49]
+    a2a2: 4c 39 55 90                  	cmp	qword ptr [rbp - 0x70], r10
+    a2a6: 0f 92 45 b8                  	setb	byte ptr [rbp - 0x48]
+    a2aa: 48 3b b5 78 ff ff ff         	cmp	rsi, qword ptr [rbp - 0x88]
+    a2b1: 0f 92 45 b9                  	setb	byte ptr [rbp - 0x47]
+    a2b5: 4c 39 55 88                  	cmp	qword ptr [rbp - 0x78], r10
+    a2b9: 0f 92 45 ba                  	setb	byte ptr [rbp - 0x46]
+    a2bd: 4c 39 ce                     	cmp	rsi, r9
+    a2c0: 0f 92 45 bb                  	setb	byte ptr [rbp - 0x45]
+    a2c4: 4c 39 d1                     	cmp	rcx, r10
+    a2c7: 0f 92 45 bc                  	setb	byte ptr [rbp - 0x44]
+    a2cb: 4d 39 fb                     	cmp	r11, r15
+    a2ce: 0f 92 45 bd                  	setb	byte ptr [rbp - 0x43]
+    a2d2: 4c 8b 45 80                  	mov	r8, qword ptr [rbp - 0x80]
+    a2d6: 4c 8b a5 60 ff ff ff         	mov	r12, qword ptr [rbp - 0xa0]
+    a2dd: 4d 39 e0                     	cmp	r8, r12
+    a2e0: 0f 92 45 be                  	setb	byte ptr [rbp - 0x42]
+    a2e4: 4c 3b 9d 70 ff ff ff         	cmp	r11, qword ptr [rbp - 0x90]
+    a2eb: 0f 92 45 bf                  	setb	byte ptr [rbp - 0x41]
+    a2ef: 4c 8b bd 58 ff ff ff         	mov	r15, qword ptr [rbp - 0xa8]
+    a2f6: 4d 39 e7                     	cmp	r15, r12
+    a2f9: 0f 92 45 c0                  	setb	byte ptr [rbp - 0x40]
+    a2fd: 4c 3b 5d 98                  	cmp	r11, qword ptr [rbp - 0x68]
+    a301: 0f 92 45 c1                  	setb	byte ptr [rbp - 0x3f]
+    a305: 4c 39 e7                     	cmp	rdi, r12
+    a308: 0f 92 45 c2                  	setb	byte ptr [rbp - 0x3e]
+    a30c: 4c 3b 5d a0                  	cmp	r11, qword ptr [rbp - 0x60]
+    a310: 0f 92 45 c3                  	setb	byte ptr [rbp - 0x3d]
+    a314: 4c 8b 55 90                  	mov	r10, qword ptr [rbp - 0x70]
+    a318: 4d 39 e2                     	cmp	r10, r12
+    a31b: 0f 92 45 c4                  	setb	byte ptr [rbp - 0x3c]
+    a31f: 4c 3b 9d 78 ff ff ff         	cmp	r11, qword ptr [rbp - 0x88]
+    a326: 0f 92 45 c5                  	setb	byte ptr [rbp - 0x3b]
+    a32a: 4c 39 65 88                  	cmp	qword ptr [rbp - 0x78], r12
+    a32e: 0f 92 45 c6                  	setb	byte ptr [rbp - 0x3a]
+    a332: 4d 39 cb                     	cmp	r11, r9
+    a335: 0f 92 85 68 ff ff ff         	setb	byte ptr [rbp - 0x98]
+    a33c: 4c 39 e1                     	cmp	rcx, r12
+    a33f: 0f 92 85 60 ff ff ff         	setb	byte ptr [rbp - 0xa0]
+    a346: 4c 8b 9d 70 ff ff ff         	mov	r11, qword ptr [rbp - 0x90]
+    a34d: 4d 39 d8                     	cmp	r8, r11
+    a350: 0f 92 45 c7                  	setb	byte ptr [rbp - 0x39]
+    a354: 4c 8b a5 48 ff ff ff         	mov	r12, qword ptr [rbp - 0xb8]
+    a35b: 4d 39 e7                     	cmp	r15, r12
+    a35e: 0f 92 45 c8                  	setb	byte ptr [rbp - 0x38]
+    a362: 4c 3b 45 98                  	cmp	r8, qword ptr [rbp - 0x68]
+    a366: 0f 92 45 c9                  	setb	byte ptr [rbp - 0x37]
+    a36a: 4c 39 e7                     	cmp	rdi, r12
+    a36d: 0f 92 45 ca                  	setb	byte ptr [rbp - 0x36]
+    a371: 4c 3b 45 a0                  	cmp	r8, qword ptr [rbp - 0x60]
+    a375: 0f 92 45 cb                  	setb	byte ptr [rbp - 0x35]
+    a379: 4d 39 e2                     	cmp	r10, r12
+    a37c: 0f 92 45 cc                  	setb	byte ptr [rbp - 0x34]
+    a380: 4c 8b 95 78 ff ff ff         	mov	r10, qword ptr [rbp - 0x88]
+    a387: 4d 39 d0                     	cmp	r8, r10
+    a38a: 0f 92 45 cd                  	setb	byte ptr [rbp - 0x33]
+    a38e: 4c 39 65 88                  	cmp	qword ptr [rbp - 0x78], r12
+    a392: 0f 92 45 ce                  	setb	byte ptr [rbp - 0x32]
+    a396: 4d 39 c8                     	cmp	r8, r9
+    a399: 0f 92 45 80                  	setb	byte ptr [rbp - 0x80]
+    a39d: 4c 39 e1                     	cmp	rcx, r12
+    a3a0: 0f 92 85 48 ff ff ff         	setb	byte ptr [rbp - 0xb8]
+    a3a7: 4c 3b 7d 98                  	cmp	r15, qword ptr [rbp - 0x68]
+    a3ab: 0f 92 45 98                  	setb	byte ptr [rbp - 0x68]
+    a3af: 4c 39 df                     	cmp	rdi, r11
+    a3b2: 0f 92 45 cf                  	setb	byte ptr [rbp - 0x31]
+    a3b6: 4c 3b 7d a0                  	cmp	r15, qword ptr [rbp - 0x60]
+    a3ba: 0f 92 45 a0                  	setb	byte ptr [rbp - 0x60]
+    a3be: 4c 39 5d 90                  	cmp	qword ptr [rbp - 0x70], r11
+    a3c2: 0f 92 45 90                  	setb	byte ptr [rbp - 0x70]
+    a3c6: 4d 39 d7                     	cmp	r15, r10
+    a3c9: 4d 89 fa                     	mov	r10, r15
+    a3cc: 41 0f 92 c7                  	setb	r15b
+    a3d0: 4c 39 5d 88                  	cmp	qword ptr [rbp - 0x78], r11
+    a3d4: 0f 92 45 88                  	setb	byte ptr [rbp - 0x78]
+    a3d8: 4d 39 ca                     	cmp	r10, r9
+    a3db: 41 0f 92 c1                  	setb	r9b
+    a3df: 4c 39 d9                     	cmp	rcx, r11
+    a3e2: 0f 92 c1                     	setb	cl
+    a3e5: 44 0f b6 45 b0               	movzx	r8d, byte ptr [rbp - 0x50]
+    a3ea: 44 84 85 30 ff ff ff         	test	byte ptr [rbp - 0xd0], r8b
+    a3f1: 0f 85 49 09 00 00            	jne	0xad40 <.text+0x4700>
+    a3f7: 44 0f b6 45 b2               	movzx	r8d, byte ptr [rbp - 0x4e]
+    a3fc: 44 20 45 b1                  	and	byte ptr [rbp - 0x4f], r8b
+    a400: 0f 85 3a 09 00 00            	jne	0xad40 <.text+0x4700>
+    a406: 44 0f b6 45 b4               	movzx	r8d, byte ptr [rbp - 0x4c]
+    a40b: 44 20 45 b3                  	and	byte ptr [rbp - 0x4d], r8b
+    a40f: 0f 85 2b 09 00 00            	jne	0xad40 <.text+0x4700>
+    a415: 44 0f b6 45 b6               	movzx	r8d, byte ptr [rbp - 0x4a]
+    a41a: 44 20 45 b5                  	and	byte ptr [rbp - 0x4b], r8b
+    a41e: 0f 85 1c 09 00 00            	jne	0xad40 <.text+0x4700>
+    a424: 44 0f b6 45 b8               	movzx	r8d, byte ptr [rbp - 0x48]
+    a429: 44 20 45 b7                  	and	byte ptr [rbp - 0x49], r8b
+    a42d: 0f 85 0d 09 00 00            	jne	0xad40 <.text+0x4700>
+    a433: 44 0f b6 45 ba               	movzx	r8d, byte ptr [rbp - 0x46]
+    a438: 44 20 45 b9                  	and	byte ptr [rbp - 0x47], r8b
+    a43c: 0f 85 fe 08 00 00            	jne	0xad40 <.text+0x4700>
+    a442: 44 0f b6 45 bc               	movzx	r8d, byte ptr [rbp - 0x44]
+    a447: 44 20 45 bb                  	and	byte ptr [rbp - 0x45], r8b
+    a44b: 0f 85 ef 08 00 00            	jne	0xad40 <.text+0x4700>
+    a451: 44 0f b6 45 be               	movzx	r8d, byte ptr [rbp - 0x42]
+    a456: 44 20 45 bd                  	and	byte ptr [rbp - 0x43], r8b
+    a45a: 0f 85 e0 08 00 00            	jne	0xad40 <.text+0x4700>
+    a460: 44 0f b6 45 c0               	movzx	r8d, byte ptr [rbp - 0x40]
+    a465: 44 20 45 bf                  	and	byte ptr [rbp - 0x41], r8b
+    a469: 0f 85 d1 08 00 00            	jne	0xad40 <.text+0x4700>
+    a46f: 44 0f b6 45 c2               	movzx	r8d, byte ptr [rbp - 0x3e]
+    a474: 44 20 45 c1                  	and	byte ptr [rbp - 0x3f], r8b
+    a478: 0f 85 c2 08 00 00            	jne	0xad40 <.text+0x4700>
+    a47e: 44 0f b6 45 c4               	movzx	r8d, byte ptr [rbp - 0x3c]
+    a483: 44 20 45 c3                  	and	byte ptr [rbp - 0x3d], r8b
+    a487: 0f 85 b3 08 00 00            	jne	0xad40 <.text+0x4700>
+    a48d: 44 0f b6 45 c6               	movzx	r8d, byte ptr [rbp - 0x3a]
+    a492: 44 20 45 c5                  	and	byte ptr [rbp - 0x3b], r8b
+    a496: 0f 85 a4 08 00 00            	jne	0xad40 <.text+0x4700>
+    a49c: 44 0f b6 85 68 ff ff ff      	movzx	r8d, byte ptr [rbp - 0x98]
+    a4a4: 44 22 85 60 ff ff ff         	and	r8b, byte ptr [rbp - 0xa0]
+    a4ab: 0f 85 8f 08 00 00            	jne	0xad40 <.text+0x4700>
+    a4b1: 44 0f b6 45 c8               	movzx	r8d, byte ptr [rbp - 0x38]
+    a4b6: 44 20 45 c7                  	and	byte ptr [rbp - 0x39], r8b
+    a4ba: 0f 85 80 08 00 00            	jne	0xad40 <.text+0x4700>
+    a4c0: 44 0f b6 45 ca               	movzx	r8d, byte ptr [rbp - 0x36]
+    a4c5: 44 20 45 c9                  	and	byte ptr [rbp - 0x37], r8b
+    a4c9: 0f 85 71 08 00 00            	jne	0xad40 <.text+0x4700>
+    a4cf: 44 0f b6 45 cc               	movzx	r8d, byte ptr [rbp - 0x34]
+    a4d4: 44 20 45 cb                  	and	byte ptr [rbp - 0x35], r8b
+    a4d8: 0f 85 62 08 00 00            	jne	0xad40 <.text+0x4700>
+    a4de: 44 0f b6 45 ce               	movzx	r8d, byte ptr [rbp - 0x32]
+    a4e3: 44 20 45 cd                  	and	byte ptr [rbp - 0x33], r8b
+    a4e7: 0f 85 53 08 00 00            	jne	0xad40 <.text+0x4700>
+    a4ed: 44 0f b6 85 48 ff ff ff      	movzx	r8d, byte ptr [rbp - 0xb8]
+    a4f5: 44 20 45 80                  	and	byte ptr [rbp - 0x80], r8b
+    a4f9: 0f 85 41 08 00 00            	jne	0xad40 <.text+0x4700>
+    a4ff: 44 0f b6 45 cf               	movzx	r8d, byte ptr [rbp - 0x31]
+    a504: 44 20 45 98                  	and	byte ptr [rbp - 0x68], r8b
+    a508: 0f 85 32 08 00 00            	jne	0xad40 <.text+0x4700>
+    a50e: 44 0f b6 45 90               	movzx	r8d, byte ptr [rbp - 0x70]
+    a513: 44 20 45 a0                  	and	byte ptr [rbp - 0x60], r8b
+    a517: 0f 85 23 08 00 00            	jne	0xad40 <.text+0x4700>
+    a51d: 44 22 7d 88                  	and	r15b, byte ptr [rbp - 0x78]
+    a521: 0f 85 19 08 00 00            	jne	0xad40 <.text+0x4700>
+    a527: 41 b8 00 00 00 00            	mov	r8d, 0x0
+    a52d: 41 20 c9                     	and	r9b, cl
+    a530: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    a534: 0f 85 8d fa ff ff            	jne	0x9fc7 <.text+0x3987>
+    a53a: 48 89 d1                     	mov	rcx, rdx
+    a53d: 48 c1 e9 02                  	shr	rcx, 0x2
+    a541: 48 ff c1                     	inc	rcx
+    a544: 49 89 c9                     	mov	r9, rcx
+    a547: 49 83 e1 f0                  	and	r9, -0x10
+    a54b: 4e 8d 04 8d 00 00 00 00      	lea	r8, [4*r9]
+    a553: 45 31 d2                     	xor	r10d, r10d
+    a556: 66 2e 0f 1f 84 00 00 00 00 00	nop	word ptr cs:[rax + rax]
+    a560: c4 a1 7c 10 04 97            	vmovups	ymm0, ymmword ptr [rdi + 4*r10]
+    a566: c4 a1 7c 10 4c 97 20         	vmovups	ymm1, ymmword ptr [rdi + 4*r10 + 0x20]
+    a56d: c4 a1 7c 11 4c 96 20         	vmovups	ymmword ptr [rsi + 4*r10 + 0x20], ymm1
+    a574: c4 a1 7c 11 04 96            	vmovups	ymmword ptr [rsi + 4*r10], ymm0
+    a57a: 49 83 c2 10                  	add	r10, 0x10
+    a57e: 4d 39 d1                     	cmp	r9, r10
+    a581: 75 dd                        	jne	0xa560 <.text+0x3f20>
+    a583: 4c 39 c9                     	cmp	rcx, r9
+    a586: 0f 85 3b fa ff ff            	jne	0x9fc7 <.text+0x3987>
+    a58c: e9 22 fb ff ff               	jmp	0xa0b3 <.text+0x3a73>
+    a591: 48 8b 75 88                  	mov	rsi, qword ptr [rbp - 0x78]
+    a595: 48 83 e6 fc                  	and	rsi, -0x4
+    a599: 48 8d 3c 18                  	lea	rdi, [rax + rbx]
+    a59d: 4c 8b 85 38 ff ff ff         	mov	r8, qword ptr [rbp - 0xc8]
+    a5a4: 4d 8d 14 38                  	lea	r10, [r8 + rdi]
+    a5a8: 4d 89 d1                     	mov	r9, r10
+    a5ab: 49 29 f1                     	sub	r9, rsi
+    a5ae: 49 89 c0                     	mov	r8, rax
+    a5b1: 4c 89 95 60 ff ff ff         	mov	qword ptr [rbp - 0xa0], r10
+    a5b8: 4d 39 d1                     	cmp	r9, r10
+    a5bb: 0f 87 84 fa ff ff            	ja	0xa045 <.text+0x3a05>
+    a5c1: 4c 8b 85 08 ff ff ff         	mov	r8, qword ptr [rbp - 0xf8]
+    a5c8: 4d 8d 14 38                  	lea	r10, [r8 + rdi]
+    a5cc: 4d 89 d1                     	mov	r9, r10
+    a5cf: 49 29 f1                     	sub	r9, rsi
+    a5d2: 49 89 c0                     	mov	r8, rax
+    a5d5: 4c 89 55 98                  	mov	qword ptr [rbp - 0x68], r10
+    a5d9: 4d 39 d1                     	cmp	r9, r10
+    a5dc: 0f 87 63 fa ff ff            	ja	0xa045 <.text+0x3a05>
+    a5e2: 4c 8b 85 10 ff ff ff         	mov	r8, qword ptr [rbp - 0xf0]
+    a5e9: 4d 8d 14 38                  	lea	r10, [r8 + rdi]
+    a5ed: 4d 89 d1                     	mov	r9, r10
+    a5f0: 49 29 f1                     	sub	r9, rsi
+    a5f3: 49 89 c0                     	mov	r8, rax
+    a5f6: 4c 89 95 48 ff ff ff         	mov	qword ptr [rbp - 0xb8], r10
+    a5fd: 4d 39 d1                     	cmp	r9, r10
+    a600: 0f 87 3f fa ff ff            	ja	0xa045 <.text+0x3a05>
+    a606: 4c 8b 85 28 ff ff ff         	mov	r8, qword ptr [rbp - 0xd8]
+    a60d: 4d 8d 0c 38                  	lea	r9, [r8 + rdi]
+    a611: 4d 89 cf                     	mov	r15, r9
+    a614: 49 29 f7                     	sub	r15, rsi
+    a617: 49 89 c0                     	mov	r8, rax
+    a61a: 4d 39 cf                     	cmp	r15, r9
+    a61d: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    a621: 0f 87 1e fa ff ff            	ja	0xa045 <.text+0x3a05>
+    a627: 4c 8b 85 38 ff ff ff         	mov	r8, qword ptr [rbp - 0xc8]
+    a62e: 4d 8d 1c 18                  	lea	r11, [r8 + rbx]
+    a632: 4d 89 d9                     	mov	r9, r11
+    a635: 49 29 f1                     	sub	r9, rsi
+    a638: 49 89 c0                     	mov	r8, rax
+    a63b: 4c 89 5d 90                  	mov	qword ptr [rbp - 0x70], r11
+    a63f: 4d 39 d9                     	cmp	r9, r11
+    a642: 0f 87 fd f9 ff ff            	ja	0xa045 <.text+0x3a05>
+    a648: 4c 8b 85 08 ff ff ff         	mov	r8, qword ptr [rbp - 0xf8]
+    a64f: 4d 8d 1c 18                  	lea	r11, [r8 + rbx]
+    a653: 4d 89 d9                     	mov	r9, r11
+    a656: 49 29 f1                     	sub	r9, rsi
+    a659: 49 89 c0                     	mov	r8, rax
+    a65c: 4d 39 d9                     	cmp	r9, r11
+    a65f: 0f 87 e0 f9 ff ff            	ja	0xa045 <.text+0x3a05>
+    a665: 4c 8b 85 10 ff ff ff         	mov	r8, qword ptr [rbp - 0xf0]
+    a66c: 4d 8d 14 18                  	lea	r10, [r8 + rbx]
+    a670: 4d 89 d1                     	mov	r9, r10
+    a673: 49 29 f1                     	sub	r9, rsi
+    a676: 49 89 c0                     	mov	r8, rax
+    a679: 4c 89 95 70 ff ff ff         	mov	qword ptr [rbp - 0x90], r10
+    a680: 4d 39 d1                     	cmp	r9, r10
+    a683: 0f 87 bc f9 ff ff            	ja	0xa045 <.text+0x3a05>
+    a689: 4c 8b 85 28 ff ff ff         	mov	r8, qword ptr [rbp - 0xd8]
+    a690: 4d 8d 0c 18                  	lea	r9, [r8 + rbx]
+    a694: 4d 89 cf                     	mov	r15, r9
+    a697: 49 29 f7                     	sub	r15, rsi
+    a69a: 49 89 c0                     	mov	r8, rax
+    a69d: 4d 39 cf                     	cmp	r15, r9
+    a6a0: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    a6a4: 0f 87 9b f9 ff ff            	ja	0xa045 <.text+0x3a05>
+    a6aa: 48 be f0 ff ff ff ff ff ff 7f	movabs	rsi, 0x7ffffffffffffff0
+    a6b4: 4c 8d 56 0c                  	lea	r10, [rsi + 0xc]
+    a6b8: 49 21 c2                     	and	r10, rax
+    a6bb: 49 83 c2 fc                  	add	r10, -0x4
+    a6bf: 49 89 f8                     	mov	r8, rdi
+    a6c2: 4d 29 d0                     	sub	r8, r10
+    a6c5: 48 8b b5 38 ff ff ff         	mov	rsi, qword ptr [rbp - 0xc8]
+    a6cc: 4e 8d 0c 06                  	lea	r9, [rsi + r8]
+    a6d0: 4c 89 9d 58 ff ff ff         	mov	qword ptr [rbp - 0xa8], r11
+    a6d7: 4c 8b 9d 08 ff ff ff         	mov	r11, qword ptr [rbp - 0xf8]
+    a6de: 4f 8d 3c 03                  	lea	r15, [r11 + r8]
+    a6e2: 48 8b b5 10 ff ff ff         	mov	rsi, qword ptr [rbp - 0xf0]
+    a6e9: 4e 8d 24 06                  	lea	r12, [rsi + r8]
+    a6ed: 4c 89 a5 78 ff ff ff         	mov	qword ptr [rbp - 0x88], r12
+    a6f4: 4c 03 85 28 ff ff ff         	add	r8, qword ptr [rbp - 0xd8]
+    a6fb: 49 89 dc                     	mov	r12, rbx
+    a6fe: 4d 29 d4                     	sub	r12, r10
+    a701: 4c 8b 95 38 ff ff ff         	mov	r10, qword ptr [rbp - 0xc8]
+    a708: 4d 01 e2                     	add	r10, r12
+    a70b: 4c 89 55 a0                  	mov	qword ptr [rbp - 0x60], r10
+    a70f: 4d 01 e3                     	add	r11, r12
+    a712: 4c 01 e6                     	add	rsi, r12
+    a715: 48 89 75 80                  	mov	qword ptr [rbp - 0x80], rsi
+    a719: 4c 03 a5 28 ff ff ff         	add	r12, qword ptr [rbp - 0xd8]
+    a720: 4c 89 a5 30 ff ff ff         	mov	qword ptr [rbp - 0xd0], r12
+    a727: 4c 8b a5 60 ff ff ff         	mov	r12, qword ptr [rbp - 0xa0]
+    a72e: 4d 39 e1                     	cmp	r9, r12
+    a731: 0f 92 45 b0                  	setb	byte ptr [rbp - 0x50]
+    a735: 4c 8b 55 d0                  	mov	r10, qword ptr [rbp - 0x30]
+    a739: 49 01 fa                     	add	r10, rdi
+    a73c: 4d 39 d7                     	cmp	r15, r10
+    a73f: 0f 92 45 b1                  	setb	byte ptr [rbp - 0x4f]
+    a743: 4c 3b 4d 98                  	cmp	r9, qword ptr [rbp - 0x68]
+    a747: 0f 92 45 b2                  	setb	byte ptr [rbp - 0x4e]
+    a74b: 4c 39 95 78 ff ff ff         	cmp	qword ptr [rbp - 0x88], r10
+    a752: 0f 92 45 b3                  	setb	byte ptr [rbp - 0x4d]
+    a756: 4c 3b 8d 48 ff ff ff         	cmp	r9, qword ptr [rbp - 0xb8]
+    a75d: 0f 92 45 b4                  	setb	byte ptr [rbp - 0x4c]
+    a761: 4d 39 d0                     	cmp	r8, r10
+    a764: 0f 92 45 b5                  	setb	byte ptr [rbp - 0x4b]
+    a768: 49 39 d1                     	cmp	r9, rdx
+    a76b: 0f 92 45 b6                  	setb	byte ptr [rbp - 0x4a]
+    a76f: 4c 39 55 a0                  	cmp	qword ptr [rbp - 0x60], r10
+    a773: 0f 92 45 b7                  	setb	byte ptr [rbp - 0x49]
+    a777: 4c 3b 4d 90                  	cmp	r9, qword ptr [rbp - 0x70]
+    a77b: 0f 92 45 b8                  	setb	byte ptr [rbp - 0x48]
+    a77f: 4c 89 9d 68 ff ff ff         	mov	qword ptr [rbp - 0x98], r11
+    a786: 4d 39 d3                     	cmp	r11, r10
+    a789: 0f 92 45 b9                  	setb	byte ptr [rbp - 0x47]
+    a78d: 4c 3b 8d 58 ff ff ff         	cmp	r9, qword ptr [rbp - 0xa8]
+    a794: 0f 92 45 ba                  	setb	byte ptr [rbp - 0x46]
+    a798: 4c 39 d6                     	cmp	rsi, r10
+    a79b: 0f 92 45 bb                  	setb	byte ptr [rbp - 0x45]
+    a79f: 4c 3b 8d 70 ff ff ff         	cmp	r9, qword ptr [rbp - 0x90]
+    a7a6: 0f 92 45 bc                  	setb	byte ptr [rbp - 0x44]
+    a7aa: 48 8b b5 30 ff ff ff         	mov	rsi, qword ptr [rbp - 0xd0]
+    a7b1: 4c 39 d6                     	cmp	rsi, r10
+    a7b4: 0f 92 45 bd                  	setb	byte ptr [rbp - 0x43]
+    a7b8: 4c 3b 7d 98                  	cmp	r15, qword ptr [rbp - 0x68]
+    a7bc: 0f 92 45 be                  	setb	byte ptr [rbp - 0x42]
+    a7c0: 4c 39 a5 78 ff ff ff         	cmp	qword ptr [rbp - 0x88], r12
+    a7c7: 0f 92 45 bf                  	setb	byte ptr [rbp - 0x41]
+    a7cb: 4c 8b 8d 48 ff ff ff         	mov	r9, qword ptr [rbp - 0xb8]
+    a7d2: 4d 39 cf                     	cmp	r15, r9
+    a7d5: 0f 92 45 c0                  	setb	byte ptr [rbp - 0x40]
+    a7d9: 4d 39 e0                     	cmp	r8, r12
+    a7dc: 0f 92 45 c1                  	setb	byte ptr [rbp - 0x3f]
+    a7e0: 49 39 d7                     	cmp	r15, rdx
+    a7e3: 0f 92 45 c2                  	setb	byte ptr [rbp - 0x3e]
+    a7e7: 4c 39 65 a0                  	cmp	qword ptr [rbp - 0x60], r12
+    a7eb: 0f 92 45 c3                  	setb	byte ptr [rbp - 0x3d]
+    a7ef: 4c 3b 7d 90                  	cmp	r15, qword ptr [rbp - 0x70]
+    a7f3: 0f 92 45 c4                  	setb	byte ptr [rbp - 0x3c]
+    a7f7: 4d 39 e3                     	cmp	r11, r12
+    a7fa: 0f 92 45 c5                  	setb	byte ptr [rbp - 0x3b]
+    a7fe: 4c 8b 95 58 ff ff ff         	mov	r10, qword ptr [rbp - 0xa8]
+    a805: 4d 39 d7                     	cmp	r15, r10
+    a808: 0f 92 45 c6                  	setb	byte ptr [rbp - 0x3a]
+    a80c: 4c 39 65 80                  	cmp	qword ptr [rbp - 0x80], r12
+    a810: 0f 92 45 c7                  	setb	byte ptr [rbp - 0x39]
+    a814: 4c 3b bd 70 ff ff ff         	cmp	r15, qword ptr [rbp - 0x90]
+    a81b: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    a81f: 0f 92 45 c8                  	setb	byte ptr [rbp - 0x38]
+    a823: 4c 39 e6                     	cmp	rsi, r12
+    a826: 0f 92 85 60 ff ff ff         	setb	byte ptr [rbp - 0xa0]
+    a82d: 48 8b b5 78 ff ff ff         	mov	rsi, qword ptr [rbp - 0x88]
+    a834: 4c 39 ce                     	cmp	rsi, r9
+    a837: 0f 92 45 ca                  	setb	byte ptr [rbp - 0x36]
+    a83b: 4c 8b 5d 98                  	mov	r11, qword ptr [rbp - 0x68]
+    a83f: 4d 39 d8                     	cmp	r8, r11
+    a842: 0f 92 45 c9                  	setb	byte ptr [rbp - 0x37]
+    a846: 48 39 d6                     	cmp	rsi, rdx
+    a849: 0f 92 45 cb                  	setb	byte ptr [rbp - 0x35]
+    a84d: 4c 39 5d a0                  	cmp	qword ptr [rbp - 0x60], r11
+    a851: 0f 92 45 cc                  	setb	byte ptr [rbp - 0x34]
+    a855: 4c 8b 65 90                  	mov	r12, qword ptr [rbp - 0x70]
+    a859: 4c 39 e6                     	cmp	rsi, r12
+    a85c: 0f 92 45 cd                  	setb	byte ptr [rbp - 0x33]
+    a860: 4c 39 9d 68 ff ff ff         	cmp	qword ptr [rbp - 0x98], r11
+    a867: 0f 92 45 ce                  	setb	byte ptr [rbp - 0x32]
+    a86b: 4c 39 d6                     	cmp	rsi, r10
+    a86e: 49 89 f2                     	mov	r10, rsi
+    a871: 0f 92 45 cf                  	setb	byte ptr [rbp - 0x31]
+    a875: 4c 39 5d 80                  	cmp	qword ptr [rbp - 0x80], r11
+    a879: 0f 92 45 ae                  	setb	byte ptr [rbp - 0x52]
+    a87d: 48 8b b5 70 ff ff ff         	mov	rsi, qword ptr [rbp - 0x90]
+    a884: 49 39 f2                     	cmp	r10, rsi
+    a887: 0f 92 85 78 ff ff ff         	setb	byte ptr [rbp - 0x88]
+    a88e: 4c 8b 95 30 ff ff ff         	mov	r10, qword ptr [rbp - 0xd0]
+    a895: 4d 39 da                     	cmp	r10, r11
+    a898: 0f 92 45 98                  	setb	byte ptr [rbp - 0x68]
+    a89c: 49 39 d0                     	cmp	r8, rdx
+    a89f: 0f 92 45 af                  	setb	byte ptr [rbp - 0x51]
+    a8a3: 4c 39 4d a0                  	cmp	qword ptr [rbp - 0x60], r9
+    a8a7: 0f 92 45 a0                  	setb	byte ptr [rbp - 0x60]
+    a8ab: 4d 39 e0                     	cmp	r8, r12
+    a8ae: 0f 92 45 90                  	setb	byte ptr [rbp - 0x70]
+    a8b2: 4c 39 8d 68 ff ff ff         	cmp	qword ptr [rbp - 0x98], r9
+    a8b9: 0f 92 85 68 ff ff ff         	setb	byte ptr [rbp - 0x98]
+    a8c0: 4c 3b 85 58 ff ff ff         	cmp	r8, qword ptr [rbp - 0xa8]
+    a8c7: 0f 92 85 58 ff ff ff         	setb	byte ptr [rbp - 0xa8]
+    a8ce: 4c 39 4d 80                  	cmp	qword ptr [rbp - 0x80], r9
+    a8d2: 0f 92 45 80                  	setb	byte ptr [rbp - 0x80]
+    a8d6: 49 39 f0                     	cmp	r8, rsi
+    a8d9: 40 0f 92 c6                  	setb	sil
+    a8dd: 4d 39 ca                     	cmp	r10, r9
+    a8e0: 4c 8b a5 e8 fe ff ff         	mov	r12, qword ptr [rbp - 0x118]
+    a8e7: 49 89 c0                     	mov	r8, rax
+    a8ea: 0f 92 85 70 ff ff ff         	setb	byte ptr [rbp - 0x90]
+    a8f1: 44 0f b6 55 b1               	movzx	r10d, byte ptr [rbp - 0x4f]
+    a8f6: 44 84 55 b0                  	test	byte ptr [rbp - 0x50], r10b
+    a8fa: 0f 85 45 f7 ff ff            	jne	0xa045 <.text+0x3a05>
+    a900: 49 89 c0                     	mov	r8, rax
+    a903: 44 0f b6 55 b3               	movzx	r10d, byte ptr [rbp - 0x4d]
+    a908: 44 20 55 b2                  	and	byte ptr [rbp - 0x4e], r10b
+    a90c: 0f 85 33 f7 ff ff            	jne	0xa045 <.text+0x3a05>
+    a912: 49 89 c0                     	mov	r8, rax
+    a915: 44 0f b6 5d b5               	movzx	r11d, byte ptr [rbp - 0x4b]
+    a91a: 44 20 5d b4                  	and	byte ptr [rbp - 0x4c], r11b
+    a91e: 0f 85 21 f7 ff ff            	jne	0xa045 <.text+0x3a05>
+    a924: 49 89 c0                     	mov	r8, rax
+    a927: 44 0f b6 5d b7               	movzx	r11d, byte ptr [rbp - 0x49]
+    a92c: 44 20 5d b6                  	and	byte ptr [rbp - 0x4a], r11b
+    a930: 0f 85 0f f7 ff ff            	jne	0xa045 <.text+0x3a05>
+    a936: 49 89 c0                     	mov	r8, rax
+    a939: 44 0f b6 5d b9               	movzx	r11d, byte ptr [rbp - 0x47]
+    a93e: 44 20 5d b8                  	and	byte ptr [rbp - 0x48], r11b
+    a942: 0f 85 fd f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a948: 49 89 c0                     	mov	r8, rax
+    a94b: 44 0f b6 5d bb               	movzx	r11d, byte ptr [rbp - 0x45]
+    a950: 44 20 5d ba                  	and	byte ptr [rbp - 0x46], r11b
+    a954: 0f 85 eb f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a95a: 49 89 c0                     	mov	r8, rax
+    a95d: 44 0f b6 5d bd               	movzx	r11d, byte ptr [rbp - 0x43]
+    a962: 44 20 5d bc                  	and	byte ptr [rbp - 0x44], r11b
+    a966: 0f 85 d9 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a96c: 49 89 c0                     	mov	r8, rax
+    a96f: 44 0f b6 5d bf               	movzx	r11d, byte ptr [rbp - 0x41]
+    a974: 44 20 5d be                  	and	byte ptr [rbp - 0x42], r11b
+    a978: 0f 85 c7 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a97e: 49 89 c0                     	mov	r8, rax
+    a981: 44 0f b6 5d c1               	movzx	r11d, byte ptr [rbp - 0x3f]
+    a986: 44 20 5d c0                  	and	byte ptr [rbp - 0x40], r11b
+    a98a: 0f 85 b5 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a990: 49 89 c0                     	mov	r8, rax
+    a993: 44 0f b6 5d c3               	movzx	r11d, byte ptr [rbp - 0x3d]
+    a998: 44 20 5d c2                  	and	byte ptr [rbp - 0x3e], r11b
+    a99c: 0f 85 a3 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a9a2: 49 89 c0                     	mov	r8, rax
+    a9a5: 44 0f b6 5d c5               	movzx	r11d, byte ptr [rbp - 0x3b]
+    a9aa: 44 20 5d c4                  	and	byte ptr [rbp - 0x3c], r11b
+    a9ae: 0f 85 91 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a9b4: 49 89 c0                     	mov	r8, rax
+    a9b7: 44 0f b6 5d c7               	movzx	r11d, byte ptr [rbp - 0x39]
+    a9bc: 44 20 5d c6                  	and	byte ptr [rbp - 0x3a], r11b
+    a9c0: 0f 85 7f f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a9c6: 49 89 c0                     	mov	r8, rax
+    a9c9: 44 0f b6 9d 60 ff ff ff      	movzx	r11d, byte ptr [rbp - 0xa0]
+    a9d1: 44 20 5d c8                  	and	byte ptr [rbp - 0x38], r11b
+    a9d5: 0f 85 6a f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a9db: 49 89 c0                     	mov	r8, rax
+    a9de: 44 0f b6 4d ca               	movzx	r9d, byte ptr [rbp - 0x36]
+    a9e3: 44 22 4d c9                  	and	r9b, byte ptr [rbp - 0x37]
+    a9e7: 0f 85 58 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a9ed: 49 89 c0                     	mov	r8, rax
+    a9f0: 44 0f b6 4d cc               	movzx	r9d, byte ptr [rbp - 0x34]
+    a9f5: 44 20 4d cb                  	and	byte ptr [rbp - 0x35], r9b
+    a9f9: 0f 85 46 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    a9ff: 49 89 c0                     	mov	r8, rax
+    aa02: 44 0f b6 4d ce               	movzx	r9d, byte ptr [rbp - 0x32]
+    aa07: 44 20 4d cd                  	and	byte ptr [rbp - 0x33], r9b
+    aa0b: 0f 85 34 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    aa11: 49 89 c0                     	mov	r8, rax
+    aa14: 44 0f b6 5d ae               	movzx	r11d, byte ptr [rbp - 0x52]
+    aa19: 44 20 5d cf                  	and	byte ptr [rbp - 0x31], r11b
+    aa1d: 0f 85 22 f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    aa23: 49 89 c0                     	mov	r8, rax
+    aa26: 44 0f b6 5d 98               	movzx	r11d, byte ptr [rbp - 0x68]
+    aa2b: 44 20 9d 78 ff ff ff         	and	byte ptr [rbp - 0x88], r11b
+    aa32: 0f 85 0d f6 ff ff            	jne	0xa045 <.text+0x3a05>
+    aa38: 49 89 c0                     	mov	r8, rax
+    aa3b: 44 0f b6 4d af               	movzx	r9d, byte ptr [rbp - 0x51]
+    aa40: 44 22 4d a0                  	and	r9b, byte ptr [rbp - 0x60]
+    aa44: 0f 85 fb f5 ff ff            	jne	0xa045 <.text+0x3a05>
+    aa4a: 49 89 c0                     	mov	r8, rax
+    aa4d: 44 0f b6 95 68 ff ff ff      	movzx	r10d, byte ptr [rbp - 0x98]
+    aa55: 44 20 55 90                  	and	byte ptr [rbp - 0x70], r10b
+    aa59: 0f 85 e6 f5 ff ff            	jne	0xa045 <.text+0x3a05>
+    aa5f: 49 89 c0                     	mov	r8, rax
+    aa62: 44 0f b6 55 80               	movzx	r10d, byte ptr [rbp - 0x80]
+    aa67: 44 20 95 58 ff ff ff         	and	byte ptr [rbp - 0xa8], r10b
+    aa6e: 0f 85 d1 f5 ff ff            	jne	0xa045 <.text+0x3a05>
+    aa74: 49 89 c0                     	mov	r8, rax
+    aa77: 40 22 b5 70 ff ff ff         	and	sil, byte ptr [rbp - 0x90]
+    aa7e: 0f 85 c1 f5 ff ff            	jne	0xa045 <.text+0x3a05>
+    aa84: 4c 8b 55 88                  	mov	r10, qword ptr [rbp - 0x78]
+    aa88: 49 c1 ea 02                  	shr	r10, 0x2
+    aa8c: 49 ff c2                     	inc	r10
+    aa8f: 4c 89 d6                     	mov	rsi, r10
+    aa92: 49 b8 f0 ff ff ff ff ff ff 7f	movabs	r8, 0x7ffffffffffffff0
+    aa9c: 4c 21 c6                     	and	rsi, r8
+    aa9f: 4c 8d 0c b5 00 00 00 00      	lea	r9, [4*rsi]
+    aaa7: 49 89 c0                     	mov	r8, rax
+    aaaa: 4d 29 c8                     	sub	r8, r9
+    aaad: 4c 8b 8d d8 fe ff ff         	mov	r9, qword ptr [rbp - 0x128]
+    aab4: 4c 01 cf                     	add	rdi, r9
+    aab7: 49 01 d9                     	add	r9, rbx
+    aaba: 4c 89 55 88                  	mov	qword ptr [rbp - 0x78], r10
+    aabe: 49 83 e2 f0                  	and	r10, -0x10
+    aac2: 49 f7 da                     	neg	r10
+    aac5: 45 31 db                     	xor	r11d, r11d
+    aac8: 0f 1f 84 00 00 00 00 00      	nop	dword ptr [rax + rax]
+    aad0: c4 81 7c 10 04 99            	vmovups	ymm0, ymmword ptr [r9 + 4*r11]
+    aad6: c4 81 7c 10 4c 99 20         	vmovups	ymm1, ymmword ptr [r9 + 4*r11 + 0x20]
+    aadd: c4 a1 7c 11 4c 9f 20         	vmovups	ymmword ptr [rdi + 4*r11 + 0x20], ymm1
+    aae4: c4 a1 7c 11 04 9f            	vmovups	ymmword ptr [rdi + 4*r11], ymm0
+    aaea: 49 83 c3 f0                  	add	r11, -0x10
+    aaee: 4d 39 da                     	cmp	r10, r11
+    aaf1: 75 dd                        	jne	0xaad0 <.text+0x4490>
+    aaf3: 48 39 75 88                  	cmp	qword ptr [rbp - 0x78], rsi
+    aaf7: 0f 85 48 f5 ff ff            	jne	0xa045 <.text+0x3a05>
+    aafd: e9 83 f5 ff ff               	jmp	0xa085 <.text+0x3a45>
+    ab02: 48 81 f9 80 00 00 00         	cmp	rcx, 0x80
+    ab09: 0f 83 25 01 00 00            	jae	0xac34 <.text+0x45f4>
+    ab0f: 31 f6                        	xor	esi, esi
+    ab11: e9 a2 01 00 00               	jmp	0xacb8 <.text+0x4678>
+    ab16: 4c 89 c1                     	mov	rcx, r8
+    ab19: 48 83 e1 80                  	and	rcx, -0x80
+    ab1d: 49 8d 14 18                  	lea	rdx, [r8 + rbx]
+    ab21: 48 8b bd c0 fe ff ff         	mov	rdi, qword ptr [rbp - 0x140]
+    ab28: 48 8d 34 17                  	lea	rsi, [rdi + rdx]
+    ab2c: 48 29 c2                     	sub	rdx, rax
+    ab2f: 48 01 fa                     	add	rdx, rdi
+    ab32: 48 89 cf                     	mov	rdi, rcx
+    ab35: 48 f7 df                     	neg	rdi
+    ab38: 45 31 c9                     	xor	r9d, r9d
+    ab3b: 0f 1f 44 00 00               	nop	dword ptr [rax + rax]
+    ab40: c4 a1 7c 10 44 0a a0         	vmovups	ymm0, ymmword ptr [rdx + r9 - 0x60]
+    ab47: c4 a1 7c 10 4c 0a c0         	vmovups	ymm1, ymmword ptr [rdx + r9 - 0x40]
+    ab4e: c4 a1 7c 10 54 0a e0         	vmovups	ymm2, ymmword ptr [rdx + r9 - 0x20]
+    ab55: c4 a1 7c 10 1c 0a            	vmovups	ymm3, ymmword ptr [rdx + r9]
+    ab5b: c4 a1 7c 11 1c 0e            	vmovups	ymmword ptr [rsi + r9], ymm3
+    ab61: c4 a1 7c 11 54 0e e0         	vmovups	ymmword ptr [rsi + r9 - 0x20], ymm2
+    ab68: c4 a1 7c 11 4c 0e c0         	vmovups	ymmword ptr [rsi + r9 - 0x40], ymm1
+    ab6f: c4 a1 7c 11 44 0e a0         	vmovups	ymmword ptr [rsi + r9 - 0x60], ymm0
+    ab76: 49 83 c1 80                  	add	r9, -0x80
+    ab7a: 4c 39 cf                     	cmp	rdi, r9
+    ab7d: 75 c1                        	jne	0xab40 <.text+0x4500>
+    ab7f: 49 39 c8                     	cmp	r8, rcx
+    ab82: 4c 8b 8d 50 ff ff ff         	mov	r9, qword ptr [rbp - 0xb0]
+    ab89: 0f 84 a1 f3 ff ff            	je	0x9f30 <.text+0x38f0>
+    ab8f: 41 f6 c0 70                  	test	r8b, 0x70
+    ab93: 0f 84 9e 01 00 00            	je	0xad37 <.text+0x46f7>
+    ab99: 4c 89 c6                     	mov	rsi, r8
+    ab9c: 48 83 e6 f0                  	and	rsi, -0x10
+    aba0: 44 89 c2                     	mov	edx, r8d
+    aba3: 83 e2 0f                     	and	edx, 0xf
+    aba6: 49 8d 3c 18                  	lea	rdi, [r8 + rbx]
+    abaa: 48 29 cf                     	sub	rdi, rcx
+    abad: 4c 8b 95 b8 fe ff ff         	mov	r10, qword ptr [rbp - 0x148]
+    abb4: 4d 8d 0c 3a                  	lea	r9, [r10 + rdi]
+    abb8: 48 29 c7                     	sub	rdi, rax
+    abbb: 4c 01 d7                     	add	rdi, r10
+    abbe: 48 29 f1                     	sub	rcx, rsi
+    abc1: 45 31 d2                     	xor	r10d, r10d
+    abc4: 66 66 66 2e 0f 1f 84 00 00 00 00 00  	nop	word ptr cs:[rax + rax]
+    abd0: c4 a1 78 10 04 17            	vmovups	xmm0, xmmword ptr [rdi + r10]
+    abd6: c4 81 78 11 04 11            	vmovups	xmmword ptr [r9 + r10], xmm0
+    abdc: 49 83 c2 f0                  	add	r10, -0x10
+    abe0: 4c 39 d1                     	cmp	rcx, r10
+    abe3: 75 eb                        	jne	0xabd0 <.text+0x4590>
+    abe5: 49 39 f0                     	cmp	r8, rsi
+    abe8: 4c 8b 95 40 ff ff ff         	mov	r10, qword ptr [rbp - 0xc0]
+    abef: 4c 8b 8d 50 ff ff ff         	mov	r9, qword ptr [rbp - 0xb0]
+    abf6: 0f 84 34 f3 ff ff            	je	0x9f30 <.text+0x38f0>
+    abfc: 48 89 d1                     	mov	rcx, rdx
+    abff: 48 f7 d9                     	neg	rcx
+    ac02: 48 01 da                     	add	rdx, rbx
+    ac05: 48 03 95 38 ff ff ff         	add	rdx, qword ptr [rbp - 0xc8]
+    ac0c: 48 89 c6                     	mov	rsi, rax
+    ac0f: 48 f7 de                     	neg	rsi
+    ac12: 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00    	nop	word ptr cs:[rax + rax]
+    ac20: 0f b6 3c 32                  	movzx	edi, byte ptr [rdx + rsi]
+    ac24: 40 88 3a                     	mov	byte ptr [rdx], dil
+    ac27: 48 ff ca                     	dec	rdx
+    ac2a: 48 ff c1                     	inc	rcx
+    ac2d: 75 f1                        	jne	0xac20 <.text+0x45e0>
+    ac2f: e9 fc f2 ff ff               	jmp	0x9f30 <.text+0x38f0>
+    ac34: 48 89 ce                     	mov	rsi, rcx
+    ac37: 48 83 e6 80                  	and	rsi, -0x80
+    ac3b: 49 8d 14 18                  	lea	rdx, [r8 + rbx]
+    ac3f: 4c 8b 8d d0 fe ff ff         	mov	r9, qword ptr [rbp - 0x130]
+    ac46: 49 8d 3c 11                  	lea	rdi, [r9 + rdx]
+    ac4a: 48 29 c2                     	sub	rdx, rax
+    ac4d: 4c 01 ca                     	add	rdx, r9
+    ac50: 45 31 c9                     	xor	r9d, r9d
+    ac53: 66 66 66 66 2e 0f 1f 84 00 00 00 00 00       	nop	word ptr cs:[rax + rax]
+    ac60: c4 a1 7c 10 44 0a a0         	vmovups	ymm0, ymmword ptr [rdx + r9 - 0x60]
+    ac67: c4 a1 7c 10 4c 0a c0         	vmovups	ymm1, ymmword ptr [rdx + r9 - 0x40]
+    ac6e: c4 a1 7c 10 54 0a e0         	vmovups	ymm2, ymmword ptr [rdx + r9 - 0x20]
+    ac75: c4 a1 7c 10 1c 0a            	vmovups	ymm3, ymmword ptr [rdx + r9]
+    ac7b: c4 a1 7c 11 44 0f a0         	vmovups	ymmword ptr [rdi + r9 - 0x60], ymm0
+    ac82: c4 a1 7c 11 4c 0f c0         	vmovups	ymmword ptr [rdi + r9 - 0x40], ymm1
+    ac89: c4 a1 7c 11 54 0f e0         	vmovups	ymmword ptr [rdi + r9 - 0x20], ymm2
+    ac90: c4 a1 7c 11 1c 0f            	vmovups	ymmword ptr [rdi + r9], ymm3
+    ac96: 49 83 e9 80                  	sub	r9, -0x80
+    ac9a: 4c 39 ce                     	cmp	rsi, r9
+    ac9d: 75 c1                        	jne	0xac60 <.text+0x4620>
+    ac9f: 48 39 f1                     	cmp	rcx, rsi
+    aca2: 4c 8b 8d 50 ff ff ff         	mov	r9, qword ptr [rbp - 0xb0]
+    aca9: 0f 84 81 f2 ff ff            	je	0x9f30 <.text+0x38f0>
+    acaf: f6 c1 70                     	test	cl, 0x70
+    acb2: 0f 84 94 00 00 00            	je	0xad4c <.text+0x470c>
+    acb8: 48 89 cf                     	mov	rdi, rcx
+    acbb: 48 83 e7 f0                  	and	rdi, -0x10
+    acbf: 49 8d 14 38                  	lea	rdx, [r8 + rdi]
+    acc3: 49 01 f0                     	add	r8, rsi
+    acc6: 49 01 d8                     	add	r8, rbx
+    acc9: 4f 8d 0c 07                  	lea	r9, [r15 + r8]
+    accd: 49 29 c0                     	sub	r8, rax
+    acd0: 4d 01 f8                     	add	r8, r15
+    acd3: 49 89 fa                     	mov	r10, rdi
+    acd6: 49 29 f2                     	sub	r10, rsi
+    acd9: 31 f6                        	xor	esi, esi
+    acdb: 0f 1f 44 00 00               	nop	dword ptr [rax + rax]
+    ace0: c4 c1 78 10 04 30            	vmovups	xmm0, xmmword ptr [r8 + rsi]
+    ace6: c4 c1 78 11 04 31            	vmovups	xmmword ptr [r9 + rsi], xmm0
+    acec: 48 83 c6 10                  	add	rsi, 0x10
+    acf0: 49 39 f2                     	cmp	r10, rsi
+    acf3: 75 eb                        	jne	0xace0 <.text+0x46a0>
+    acf5: 48 39 f9                     	cmp	rcx, rdi
+    acf8: 4c 8b 95 40 ff ff ff         	mov	r10, qword ptr [rbp - 0xc0]
+    acff: 4c 8b 8d 50 ff ff ff         	mov	r9, qword ptr [rbp - 0xb0]
+    ad06: 0f 84 24 f2 ff ff            	je	0x9f30 <.text+0x38f0>
+    ad0c: 48 89 c1                     	mov	rcx, rax
+    ad0f: 48 f7 d9                     	neg	rcx
+    ad12: 48 89 d6                     	mov	rsi, rdx
+    ad15: 48 f7 de                     	neg	rsi
+    ad18: 48 01 da                     	add	rdx, rbx
+    ad1b: 4c 01 fa                     	add	rdx, r15
+    ad1e: 66 90                        	nop
+    ad20: 0f b6 3c 0a                  	movzx	edi, byte ptr [rdx + rcx]
+    ad24: 40 88 3a                     	mov	byte ptr [rdx], dil
+    ad27: 48 ff ce                     	dec	rsi
+    ad2a: 48 ff c2                     	inc	rdx
+    ad2d: 48 39 f1                     	cmp	rcx, rsi
+    ad30: 75 ee                        	jne	0xad20 <.text+0x46e0>
+    ad32: e9 f9 f1 ff ff               	jmp	0x9f30 <.text+0x38f0>
+    ad37: 41 83 e0 7f                  	and	r8d, 0x7f
+    ad3b: e9 68 f3 ff ff               	jmp	0xa0a8 <.text+0x3a68>
+    ad40: 45 31 c0                     	xor	r8d, r8d
+    ad43: 4c 8b 7d d0                  	mov	r15, qword ptr [rbp - 0x30]
+    ad47: e9 7b f2 ff ff               	jmp	0x9fc7 <.text+0x3987>
+    ad4c: 49 01 f0                     	add	r8, rsi
+    ad4f: e9 90 f3 ff ff               	jmp	0xa0e4 <.text+0x3aa4>
+    ad54: 48 89 c1                     	mov	rcx, rax
+    ad57: 4c 89 e2                     	mov	rdx, r12
+    ad5a: 48 29 da                     	sub	rdx, rbx
+    ad5d: 0f 82 19 01 00 00            	jb	0xae7c <.text+0x483c>
+    ad63: 4c 89 d0                     	mov	rax, r10
+    ad66: 48 29 d8                     	sub	rax, rbx
+    ad69: 0f 1f 80 00 00 00 00         	nop	dword ptr [rax]
+    ad70: 48 83 fa 20                  	cmp	rdx, 0x20
+    ad74: 72 59                        	jb	0xadcf <.text+0x478f>
+    ad76: 48 89 da                     	mov	rdx, rbx
+    ad79: 48 29 ca                     	sub	rdx, rcx
+    ad7c: 0f 82 4e 01 00 00            	jb	0xaed0 <.text+0x4890>
+    ad82: 4c 89 d6                     	mov	rsi, r10
+    ad85: 48 29 d6                     	sub	rsi, rdx
+    ad88: 0f 82 51 01 00 00            	jb	0xaedf <.text+0x489f>
+    ad8e: 48 83 fe 1f                  	cmp	rsi, 0x1f
+    ad92: 0f 86 47 01 00 00            	jbe	0xaedf <.text+0x489f>
+    ad98: 48 83 e8 20                  	sub	rax, 0x20
+    ad9c: 40 0f 92 c6                  	setb	sil
+    ada0: 4c 39 d3                     	cmp	rbx, r10
+    ada3: 0f 87 45 01 00 00            	ja	0xaeee <.text+0x48ae>
+    ada9: 40 84 f6                     	test	sil, sil
+    adac: 0f 85 3c 01 00 00            	jne	0xaeee <.text+0x48ae>
+    adb2: c4 c1 7c 10 04 17            	vmovups	ymm0, ymmword ptr [r15 + rdx]
+    adb8: c4 c1 7c 11 04 1f            	vmovups	ymmword ptr [r15 + rbx], ymm0
+    adbe: 48 83 c3 20                  	add	rbx, 0x20
+    adc2: 4c 89 e2                     	mov	rdx, r12
+    adc5: 48 29 da                     	sub	rdx, rbx
+    adc8: 73 a6                        	jae	0xad70 <.text+0x4730>
+    adca: e9 ad 00 00 00               	jmp	0xae7c <.text+0x483c>
+    adcf: 48 89 c8                     	mov	rax, rcx
+    add2: eb 36                        	jmp	0xae0a <.text+0x47ca>
+    add4: 66 66 66 2e 0f 1f 84 00 00 00 00 00  	nop	word ptr cs:[rax + rax]
+    ade0: 48 89 de                     	mov	rsi, rbx
+    ade3: 48 29 c6                     	sub	rsi, rax
+    ade6: 0f 82 ae 00 00 00            	jb	0xae9a <.text+0x485a>
+    adec: 4c 39 d6                     	cmp	rsi, r10
+    adef: 0f 83 b4 00 00 00            	jae	0xaea9 <.text+0x4869>
+    adf5: 4c 39 d3                     	cmp	rbx, r10
+    adf8: 0f 83 bd 00 00 00            	jae	0xaebb <.text+0x487b>
+    adfe: 41 0f b6 0c 37               	movzx	ecx, byte ptr [r15 + rsi]
+    ae03: 41 88 0c 1f                  	mov	byte ptr [r15 + rbx], cl
+    ae07: 48 ff c3                     	inc	rbx
+    ae0a: 4c 39 e3                     	cmp	rbx, r12
+    ae0d: 72 d1                        	jb	0xade0 <.text+0x47a0>
+    ae0f: 4c 89 e3                     	mov	rbx, r12
+    ae12: 4d 39 cd                     	cmp	r13, r9
+    ae15: 0f 82 c2 ed ff ff            	jb	0x9bdd <.text+0x359d>
+    ae1b: eb 03                        	jmp	0xae20 <.text+0x47e0>
+    ae1d: 45 31 db                     	xor	r11d, r11d
+    ae20: 31 d2                        	xor	edx, edx
+    ae22: 4c 89 d8                     	mov	rax, r11
+    ae25: 48 81 c4 28 01 00 00         	add	rsp, 0x128
+    ae2c: 5b                           	pop	rbx
+    ae2d: 41 5c                        	pop	r12
+    ae2f: 41 5d                        	pop	r13
+    ae31: 41 5e                        	pop	r14
+    ae33: 41 5f                        	pop	r15
+    ae35: 5d                           	pop	rbp
+    ae36: c5 f8 77                     	vzeroupper
+    ae39: c3                           	ret
+    ae3a: 80 bd f4 fe ff ff 01         	cmp	byte ptr [rbp - 0x10c], 0x1
+    ae41: 75 2e                        	jne	0xae71 <.text+0x4831>
+    ae43: 4d 85 f6                     	test	r14, r14
+    ae46: 74 29                        	je	0xae71 <.text+0x4831>
+    ae48: 45 31 db                     	xor	r11d, r11d
+    ae4b: ba 00 00 00 00               	mov	edx, 0x0
+    ae50: 49 83 fc 05                  	cmp	r12, 0x5
+    ae54: 72 cc                        	jb	0xae22 <.text+0x47e2>
+    ae56: 49 83 fc 0b                  	cmp	r12, 0xb
+    ae5a: 77 15                        	ja	0xae71 <.text+0x4831>
+    ae5c: b8 0c 00 00 00               	mov	eax, 0xc
+    ae61: 4c 29 e0                     	sub	rax, r12
+    ae64: 45 31 db                     	xor	r11d, r11d
+    ae67: ba 00 00 00 00               	mov	edx, 0x0
+    ae6c: 49 39 c6                     	cmp	r14, rax
+    ae6f: 72 b1                        	jb	0xae22 <.text+0x47e2>
+    ae71: 41 bb 01 00 00 00            	mov	r11d, 0x1
+    ae77: 48 89 da                     	mov	rdx, rbx
+    ae7a: eb a6                        	jmp	0xae22 <.text+0x47e2>
+    ae7c: 48 8d 3d bd 8d ff ff         	lea	rdi, [rip - 0x7243]     # 0x3c40
+    ae83: c5 f8 77                     	vzeroupper
+    ae86: e8 15 bd ff ff               	call	0x6ba0 <.text+0x560>
+    ae8b: 48 8d 3d 5a 8d ff ff         	lea	rdi, [rip - 0x72a6]     # 0x3bec
+    ae92: c5 f8 77                     	vzeroupper
+    ae95: e8 06 bd ff ff               	call	0x6ba0 <.text+0x560>
+    ae9a: 48 8d 3d 6f 8d ff ff         	lea	rdi, [rip - 0x7291]     # 0x3c10
+    aea1: c5 f8 77                     	vzeroupper
+    aea4: e8 f7 bc ff ff               	call	0x6ba0 <.text+0x560>
+    aea9: 48 8d 3d 60 8d ff ff         	lea	rdi, [rip - 0x72a0]     # 0x3c10
+    aeb0: 4c 89 d2                     	mov	rdx, r10
+    aeb3: c5 f8 77                     	vzeroupper
+    aeb6: e8 85 bf ff ff               	call	0x6e40 <.text+0x800>
+    aebb: 48 8d 3d 4e 8d ff ff         	lea	rdi, [rip - 0x72b2]     # 0x3c10
+    aec2: 48 89 de                     	mov	rsi, rbx
+    aec5: 4c 89 d2                     	mov	rdx, r10
+    aec8: c5 f8 77                     	vzeroupper
+    aecb: e8 70 bf ff ff               	call	0x6e40 <.text+0x800>
+    aed0: 48 8d 3d bd 8d ff ff         	lea	rdi, [rip - 0x7243]     # 0x3c94
+    aed7: c5 f8 77                     	vzeroupper
+    aeda: e8 c1 bc ff ff               	call	0x6ba0 <.text+0x560>
+    aedf: 48 8d 3d ae 8d ff ff         	lea	rdi, [rip - 0x7252]     # 0x3c94
+    aee6: c5 f8 77                     	vzeroupper
+    aee9: e8 12 bd ff ff               	call	0x6c00 <.text+0x5c0>
+    aeee: 48 8d 3d 33 8d ff ff         	lea	rdi, [rip - 0x72cd]     # 0x3c28
+    aef5: c5 f8 77                     	vzeroupper
+    aef8: e8 03 bd ff ff               	call	0x6c00 <.text+0x5c0>
+    aefd: 48 8d 3d f4 8c ff ff         	lea	rdi, [rip - 0x730c]     # 0x3bf8
+    af04: c5 f8 77                     	vzeroupper
+    af07: e8 94 bc ff ff               	call	0x6ba0 <.text+0x560>
+    af0c: 48 8d 3d 5d 8d ff ff         	lea	rdi, [rip - 0x72a3]     # 0x3c70
+    af13: c5 f8 77                     	vzeroupper
+    af16: e8 85 bc ff ff               	call	0x6ba0 <.text+0x560>
+    af1b: 48 8d 3d 66 8d ff ff         	lea	rdi, [rip - 0x729a]     # 0x3c88
+    af22: c5 f8 77                     	vzeroupper
+    af25: e8 76 bc ff ff               	call	0x6ba0 <.text+0x560>
+    af2a: 48 8d 3d eb 8c ff ff         	lea	rdi, [rip - 0x7315]     # 0x3c1c
+    af31: c5 f8 77                     	vzeroupper
+    af34: e8 67 bc ff ff               	call	0x6ba0 <.text+0x560>
+    af39: 48 8d 3d 84 8d ff ff         	lea	rdi, [rip - 0x727c]     # 0x3cc4
+    af40: c5 f8 77                     	vzeroupper
+    af43: e8 58 bc ff ff               	call	0x6ba0 <.text+0x560>
+    af48: 48 8d 3d 2d 8d ff ff         	lea	rdi, [rip - 0x72d3]     # 0x3c7c
+    af4f: c5 f8 77                     	vzeroupper
+    af52: e8 49 bc ff ff               	call	0x6ba0 <.text+0x560>
+    af57: 48 8d 3d 42 8d ff ff         	lea	rdi, [rip - 0x72be]     # 0x3ca0
+    af5e: c5 f8 77                     	vzeroupper
+    af61: e8 3a bc ff ff               	call	0x6ba0 <.text+0x560>
+    af66: 48 8d 3d 73 8c ff ff         	lea	rdi, [rip - 0x738d]     # 0x3be0
+    af6d: c5 f8 77                     	vzeroupper
+    af70: e8 2b bc ff ff               	call	0x6ba0 <.text+0x560>
+    af75: 48 8d 3d 28 8c ff ff         	lea	rdi, [rip - 0x73d8]     # 0x3ba4
+    af7c: c5 f8 77                     	vzeroupper
+    af7f: e8 1c bc ff ff               	call	0x6ba0 <.text+0x560>
+    af84: 48 8d 3d 51 8d ff ff         	lea	rdi, [rip - 0x72af]     # 0x3cdc
+    af8b: c5 f8 77                     	vzeroupper
+    af8e: e8 0d bc ff ff               	call	0x6ba0 <.text+0x560>
+    af93: 48 8d 3d 42 8d ff ff         	lea	rdi, [rip - 0x72be]     # 0x3cdc
+    af9a: 4c 89 d2                     	mov	rdx, r10
+    af9d: c5 f8 77                     	vzeroupper
+    afa0: e8 9b be ff ff               	call	0x6e40 <.text+0x800>
+    afa5: 48 8d 3d 58 8c ff ff         	lea	rdi, [rip - 0x73a8]     # 0x3c04
+    afac: c5 f8 77                     	vzeroupper
+    afaf: e8 4c bc ff ff               	call	0x6c00 <.text+0x5c0>
+    afb4: 48 8d 3d 79 8c ff ff         	lea	rdi, [rip - 0x7387]     # 0x3c34
+    afbb: c5 f8 77                     	vzeroupper
+    afbe: e8 3d bc ff ff               	call	0x6c00 <.text+0x5c0>
+    afc3: 48 8d 3d 06 8d ff ff         	lea	rdi, [rip - 0x72fa]     # 0x3cd0
+    afca: c5 f8 77                     	vzeroupper
+    afcd: e8 2e bc ff ff               	call	0x6c00 <.text+0x5c0>
+    afd2: 48 8d 3d 73 8c ff ff         	lea	rdi, [rip - 0x738d]     # 0x3c4c
+    afd9: c5 f8 77                     	vzeroupper
+    afdc: e8 1f bc ff ff               	call	0x6c00 <.text+0x5c0>
+    afe1: 48 8d 3d c4 8c ff ff         	lea	rdi, [rip - 0x733c]     # 0x3cac
+    afe8: 4c 89 ce                     	mov	rsi, r9
+    afeb: 4c 89 ca                     	mov	rdx, r9
+    afee: c5 f8 77                     	vzeroupper
+    aff1: e8 4a be ff ff               	call	0x6e40 <.text+0x800>
+    aff6: 48 8d 3d 02 6c ff ff         	lea	rdi, [rip - 0x93fe]     # 0x1bff
+    affd: 48 8d 35 45 93 ff ff         	lea	rsi, [rip - 0x6cbb]     # 0x4349
+    b004: ba 2e 00 00 00               	mov	edx, 0x2e
+    b009: c5 f8 77                     	vzeroupper
+    b00c: e8 1f b7 ff ff               	call	0x6730 <.text+0xf0>
+    b011: 48 8d 3d e8 8c ff ff         	lea	rdi, [rip - 0x7318]     # 0x3d00
+    b018: e8 03 bc ff ff               	call	0x6c20 <.text+0x5e0>

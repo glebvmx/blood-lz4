@@ -1,0 +1,13 @@
+[unknown];[unknown];runtime.mstart.abi0;runtime.mstart0;runtime.mstart1;runtime.sysmon;runtime.usleep.abi0;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+[unknown];[unknown];runtime.newstack;runtime.mstart.abi0;runtime.mstart0;runtime.mstart1;runtime.sysmon 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlockGo 567
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlockGo.func1 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;runtime.memmove 261
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;runtime.memmove;[unknown];[unknown] 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;runtime.sigreturn__sigaction.abi0;runtime.sigtramp.abi0;runtime.sigtrampgo;runtime.sighandler;runtime.doSigPreempt;runtime.isAsyncSafePoint;runtime.(*moduledata).funcName;indexbytebody 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;os.ReadFile;os.readFileContents;os.(*File).Read-fm;os.(*File).Read;poll.(*fdMutex).rwlock 1
+runtime.goexit.abi0;runtime.main;runtime.doInit1 1
+runtime.rt0_go.abi0;runtime.schedinit;cpu.Initialize;cpu.doinit;runtime.newobject;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.rt0_go.abi0;runtime.schedinit;runtime.mcommoninit;runtime.malg;runtime.stackalloc 1
+runtime.rt0_go.abi0;runtime.schedinit;runtime.moduledataverify1 1
+runtime.rt0_go.abi0;runtime.testAtomic64;[unknown];[unknown];[unknown];[unknown];[unknown] 1

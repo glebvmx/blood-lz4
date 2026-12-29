@@ -1,0 +1,10 @@
+_rt0_amd64 1
+_rt0_amd64_linux;[unknown] 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlockGo 95
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlockGo.func1 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;runtime.memmove 964
+runtime.rt0_go.abi0 1
+runtime.rt0_go.abi0;[unknown];[unknown] 1
+runtime.rt0_go.abi0;[unknown];[unknown];[unknown];[unknown] 1
+runtime.rt0_go.abi0;runtime.randinit 1
+runtime.rt0_go.abi0;runtime.testAtomic64;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1

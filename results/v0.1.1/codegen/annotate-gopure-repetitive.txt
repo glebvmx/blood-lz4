@@ -1,0 +1,378 @@
+ Percent |	Source code & Disassembly of gopure for cycles:u (964 samples, percent: local period)
+-----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000475f60 <runtime.memmove>:
+    0.00 :   475f60: mov    %rax,%rdi
+    0.10 :   475f63: mov    %rbx,%rsi
+    0.00 :   475f66: mov    %rcx,%rbx
+    0.00 :   475f69: test   %rbx,%rbx
+    0.00 :   475f6c: je     47608d <runtime.memmove+0x12d>
+    0.00 :   475f72: cmp    $0x2,%rbx
+    0.00 :   475f76: jbe    476080 <runtime.memmove+0x120>
+    0.00 :   475f7c: cmp    $0x4,%rbx
+    0.00 :   475f80: jb     476093 <runtime.memmove+0x133>
+    0.00 :   475f86: jbe    47608e <runtime.memmove+0x12e>
+    0.00 :   475f8c: cmp    $0x8,%rbx
+    0.00 :   475f90: jb     4760a0 <runtime.memmove+0x140>
+    0.00 :   475f96: je     4760ad <runtime.memmove+0x14d>
+    0.00 :   475f9c: cmp    $0x10,%rbx
+    0.00 :   475fa0: jbe    4760b4 <runtime.memmove+0x154>
+    0.00 :   475fa6: cmp    $0x20,%rbx
+    0.00 :   475faa: jbe    4760c5 <runtime.memmove+0x165>
+    0.00 :   475fb0: cmp    $0x40,%rbx
+    0.00 :   475fb4: jbe    4760da <runtime.memmove+0x17a>
+    0.00 :   475fba: cmp    $0x80,%rbx
+    0.00 :   475fc1: jbe    476105 <runtime.memmove+0x1a5>
+    0.00 :   475fc7: cmp    $0x100,%rbx
+    0.00 :   475fce: jbe    47615c <runtime.memmove+0x1fc>
+    0.00 :   475fd4: mov    0x13ddd6(%rip),%al        # 5b3db0 <runtime.memmoveBits>
+    0.21 :   475fda: cmp    $0x1,%al
+    0.00 :   475fdc: je     47632a <runtime.memmove+0x3ca>
+    0.00 :   475fe2: cmp    %rdi,%rsi
+    0.00 :   475fe5: jbe    47603c <runtime.memmove+0xdc>
+    0.00 :   475fe7: cmp    $0x800,%rbx
+    0.00 :   475fee: jl     475ffd <runtime.memmove+0x9d>
+    0.00 :   475ff0: test   $0xf,%rdi
+    0.00 :   475ff7: jne    475ffd <runtime.memmove+0x9d>
+    0.00 :   475ff9: test   $0x2,%al
+    0.00 :   475ffb: jne    476023 <runtime.memmove+0xc3>
+    0.00 :   475ffd: test   $0x1,%al
+    0.00 :   475fff: jne    47632a <runtime.memmove+0x3ca>
+    0.00 :   476005: cmp    $0x800,%rbx
+    0.00 :   47600c: jbe    476220 <runtime.memmove+0x2c0>
+    0.00 :   476012: mov    %esi,%eax
+    0.00 :   476014: or     %edi,%eax
+    0.00 :   476016: test   $0x7,%eax
+    0.00 :   47601b: je     476023 <runtime.memmove+0xc3>
+    0.00 :   47601d: mov    %rbx,%rcx
+    0.00 :   476020: rep movsb %ds:(%rsi),%es:(%rdi)
+    0.00 :   476022: ret
+    0.00 :   476023: mov    -0x8(%rsi,%rbx,1),%rax
+    0.00 :   476028: lea    -0x8(%rdi,%rbx,1),%rdx
+    0.00 :   47602d: lea    -0x1(%rbx),%rcx
+    0.00 :   476031: shr    $0x3,%rcx
+    0.00 :   476035: rep movsq %ds:(%rsi),%es:(%rdi)
+    0.00 :   476038: mov    %rax,(%rdx)
+    0.00 :   47603b: ret
+    0.00 :   47603c: mov    %rsi,%rcx
+    0.00 :   47603f: add    %rbx,%rcx
+    0.00 :   476042: cmp    %rdi,%rcx
+    0.00 :   476045: jbe    475fe7 <runtime.memmove+0x87>
+    0.00 :   476047: test   $0x1,%al
+    0.00 :   476049: jne    47632a <runtime.memmove+0x3ca>
+    0.00 :   47604f: add    %rbx,%rdi
+    0.00 :   476052: add    %rbx,%rsi
+    0.00 :   476055: std
+    0.00 :   476056: mov    %rbx,%rcx
+    0.00 :   476059: shr    $0x3,%rcx
+    0.00 :   47605d: and    $0x7,%rbx
+    0.00 :   476061: sub    $0x8,%rdi
+    0.00 :   476065: sub    $0x8,%rsi
+    0.00 :   476069: rep movsq %ds:(%rsi),%es:(%rdi)
+    0.00 :   47606c: cld
+    0.00 :   47606d: add    $0x8,%rdi
+    0.00 :   476071: add    $0x8,%rsi
+    0.00 :   476075: sub    %rbx,%rdi
+    0.00 :   476078: sub    %rbx,%rsi
+    0.00 :   47607b: jmp    475f69 <runtime.memmove+0x9>
+    0.00 :   476080: mov    (%rsi),%al
+    0.00 :   476082: mov    -0x1(%rsi,%rbx,1),%cl
+    0.00 :   476086: mov    %al,(%rdi)
+    0.00 :   476088: mov    %cl,-0x1(%rdi,%rbx,1)
+    0.00 :   47608c: ret
+    0.00 :   47608d: ret
+    0.00 :   47608e: mov    (%rsi),%eax
+    0.00 :   476090: mov    %eax,(%rdi)
+    0.00 :   476092: ret
+    0.00 :   476093: mov    (%rsi),%ax
+    0.00 :   476096: mov    0x2(%rsi),%cl
+    0.00 :   476099: mov    %ax,(%rdi)
+    0.00 :   47609c: mov    %cl,0x2(%rdi)
+    0.00 :   47609f: ret
+    0.00 :   4760a0: mov    (%rsi),%eax
+    0.00 :   4760a2: mov    -0x4(%rsi,%rbx,1),%ecx
+    0.00 :   4760a6: mov    %eax,(%rdi)
+    0.00 :   4760a8: mov    %ecx,-0x4(%rdi,%rbx,1)
+    0.00 :   4760ac: ret
+    0.00 :   4760ad: mov    (%rsi),%rax
+    0.00 :   4760b0: mov    %rax,(%rdi)
+    0.00 :   4760b3: ret
+    0.00 :   4760b4: mov    (%rsi),%rax
+    0.21 :   4760b7: mov    -0x8(%rsi,%rbx,1),%rcx
+    0.00 :   4760bc: mov    %rax,(%rdi)
+    0.00 :   4760bf: mov    %rcx,-0x8(%rdi,%rbx,1)
+    0.00 :   4760c4: ret
+    0.00 :   4760c5: movdqu (%rsi),%xmm0
+    0.10 :   4760c9: movdqu -0x10(%rsi,%rbx,1),%xmm1
+    0.00 :   4760cf: movdqu %xmm0,(%rdi)
+    0.00 :   4760d3: movdqu %xmm1,-0x10(%rdi,%rbx,1)
+    0.00 :   4760d9: ret
+    0.00 :   4760da: movdqu (%rsi),%xmm0
+    0.00 :   4760de: movdqu 0x10(%rsi),%xmm1
+    0.00 :   4760e3: movdqu -0x20(%rsi,%rbx,1),%xmm2
+    0.00 :   4760e9: movdqu -0x10(%rsi,%rbx,1),%xmm3
+    0.00 :   4760ef: movdqu %xmm0,(%rdi)
+    0.00 :   4760f3: movdqu %xmm1,0x10(%rdi)
+    0.00 :   4760f8: movdqu %xmm2,-0x20(%rdi,%rbx,1)
+    0.00 :   4760fe: movdqu %xmm3,-0x10(%rdi,%rbx,1)
+    0.00 :   476104: ret
+    0.00 :   476105: movdqu (%rsi),%xmm0
+    0.00 :   476109: movdqu 0x10(%rsi),%xmm1
+    0.00 :   47610e: movdqu 0x20(%rsi),%xmm2
+    0.00 :   476113: movdqu 0x30(%rsi),%xmm3
+    0.00 :   476118: movdqu -0x40(%rsi,%rbx,1),%xmm4
+    0.00 :   47611e: movdqu -0x30(%rsi,%rbx,1),%xmm5
+    0.00 :   476124: movdqu -0x20(%rsi,%rbx,1),%xmm6
+    0.00 :   47612a: movdqu -0x10(%rsi,%rbx,1),%xmm7
+    0.00 :   476130: movdqu %xmm0,(%rdi)
+    0.00 :   476134: movdqu %xmm1,0x10(%rdi)
+    0.00 :   476139: movdqu %xmm2,0x20(%rdi)
+    0.00 :   47613e: movdqu %xmm3,0x30(%rdi)
+    0.00 :   476143: movdqu %xmm4,-0x40(%rdi,%rbx,1)
+    0.00 :   476149: movdqu %xmm5,-0x30(%rdi,%rbx,1)
+    0.00 :   47614f: movdqu %xmm6,-0x20(%rdi,%rbx,1)
+    0.00 :   476155: movdqu %xmm7,-0x10(%rdi,%rbx,1)
+    0.00 :   47615b: ret
+    0.00 :   47615c: movdqu (%rsi),%xmm0
+    0.00 :   476160: movdqu 0x10(%rsi),%xmm1
+    0.00 :   476165: movdqu 0x20(%rsi),%xmm2
+    0.00 :   47616a: movdqu 0x30(%rsi),%xmm3
+    0.00 :   47616f: movdqu 0x40(%rsi),%xmm4
+    0.00 :   476174: movdqu 0x50(%rsi),%xmm5
+    0.00 :   476179: movdqu 0x60(%rsi),%xmm6
+    0.00 :   47617e: movdqu 0x70(%rsi),%xmm7
+    0.10 :   476183: movdqu -0x80(%rsi,%rbx,1),%xmm8
+    0.00 :   47618a: movdqu -0x70(%rsi,%rbx,1),%xmm9
+    0.00 :   476191: movdqu -0x60(%rsi,%rbx,1),%xmm10
+    0.00 :   476198: movdqu -0x50(%rsi,%rbx,1),%xmm11
+    0.00 :   47619f: movdqu -0x40(%rsi,%rbx,1),%xmm12
+    0.00 :   4761a6: movdqu -0x30(%rsi,%rbx,1),%xmm13
+    0.00 :   4761ad: movdqu -0x20(%rsi,%rbx,1),%xmm14
+    0.00 :   4761b4: movdqu -0x10(%rsi,%rbx,1),%xmm15
+    0.00 :   4761bb: movdqu %xmm0,(%rdi)
+    0.00 :   4761bf: movdqu %xmm1,0x10(%rdi)
+    0.00 :   4761c4: movdqu %xmm2,0x20(%rdi)
+    0.00 :   4761c9: movdqu %xmm3,0x30(%rdi)
+    0.00 :   4761ce: movdqu %xmm4,0x40(%rdi)
+    0.00 :   4761d3: movdqu %xmm5,0x50(%rdi)
+    0.00 :   4761d8: movdqu %xmm6,0x60(%rdi)
+    0.00 :   4761dd: movdqu %xmm7,0x70(%rdi)
+    0.00 :   4761e2: movdqu %xmm8,-0x80(%rdi,%rbx,1)
+    0.00 :   4761e9: movdqu %xmm9,-0x70(%rdi,%rbx,1)
+    0.00 :   4761f0: movdqu %xmm10,-0x60(%rdi,%rbx,1)
+    0.00 :   4761f7: movdqu %xmm11,-0x50(%rdi,%rbx,1)
+    0.00 :   4761fe: movdqu %xmm12,-0x40(%rdi,%rbx,1)
+    0.00 :   476205: movdqu %xmm13,-0x30(%rdi,%rbx,1)
+    0.00 :   47620c: movdqu %xmm14,-0x20(%rdi,%rbx,1)
+    0.00 :   476213: movdqu %xmm15,-0x10(%rdi,%rbx,1)
+    0.00 :   47621a: pxor   %xmm15,%xmm15
+    0.00 :   47621f: ret
+    0.00 :   476220: sub    $0x100,%rbx
+    0.00 :   476227: movdqu (%rsi),%xmm0
+    0.00 :   47622b: movdqu 0x10(%rsi),%xmm1
+    0.00 :   476230: movdqu 0x20(%rsi),%xmm2
+    0.00 :   476235: movdqu 0x30(%rsi),%xmm3
+    0.00 :   47623a: movdqu 0x40(%rsi),%xmm4
+    0.00 :   47623f: movdqu 0x50(%rsi),%xmm5
+    0.00 :   476244: movdqu 0x60(%rsi),%xmm6
+    0.00 :   476249: movdqu 0x70(%rsi),%xmm7
+    0.00 :   47624e: movdqu 0x80(%rsi),%xmm8
+    0.00 :   476257: movdqu 0x90(%rsi),%xmm9
+    0.00 :   476260: movdqu 0xa0(%rsi),%xmm10
+    0.00 :   476269: movdqu 0xb0(%rsi),%xmm11
+    0.00 :   476272: movdqu 0xc0(%rsi),%xmm12
+    0.00 :   47627b: movdqu 0xd0(%rsi),%xmm13
+    0.00 :   476284: movdqu 0xe0(%rsi),%xmm14
+    0.00 :   47628d: movdqu 0xf0(%rsi),%xmm15
+    0.00 :   476296: movdqu %xmm0,(%rdi)
+    0.00 :   47629a: movdqu %xmm1,0x10(%rdi)
+    0.00 :   47629f: movdqu %xmm2,0x20(%rdi)
+    0.00 :   4762a4: movdqu %xmm3,0x30(%rdi)
+    0.00 :   4762a9: movdqu %xmm4,0x40(%rdi)
+    0.00 :   4762ae: movdqu %xmm5,0x50(%rdi)
+    0.00 :   4762b3: movdqu %xmm6,0x60(%rdi)
+    0.00 :   4762b8: movdqu %xmm7,0x70(%rdi)
+    0.00 :   4762bd: movdqu %xmm8,0x80(%rdi)
+    0.00 :   4762c6: movdqu %xmm9,0x90(%rdi)
+    0.00 :   4762cf: movdqu %xmm10,0xa0(%rdi)
+    0.00 :   4762d8: movdqu %xmm11,0xb0(%rdi)
+    0.00 :   4762e1: movdqu %xmm12,0xc0(%rdi)
+    0.00 :   4762ea: movdqu %xmm13,0xd0(%rdi)
+    0.00 :   4762f3: movdqu %xmm14,0xe0(%rdi)
+    0.00 :   4762fc: movdqu %xmm15,0xf0(%rdi)
+    0.00 :   476305: cmp    $0x100,%rbx
+    0.00 :   47630c: lea    0x100(%rsi),%rsi
+    0.00 :   476313: lea    0x100(%rdi),%rdi
+    0.00 :   47631a: jge    476220 <runtime.memmove+0x2c0>
+    0.00 :   476320: pxor   %xmm15,%xmm15
+    0.00 :   476325: jmp    475f69 <runtime.memmove+0x9>
+    0.00 :   47632a: mov    %rdi,%rcx
+    0.00 :   47632d: sub    %rsi,%rcx
+    0.00 :   476330: cmp    %rbx,%rcx
+    0.00 :   476333: jb     4764e5 <runtime.memmove+0x585>
+    0.00 :   476339: cmp    $0x100000,%rbx
+    0.00 :   476340: jae    476409 <runtime.memmove+0x4a9>
+    0.00 :   476346: lea    (%rsi,%rbx,1),%rcx
+    0.00 :   47634a: mov    %rdi,%r10
+    0.00 :   47634d: movdqu -0x80(%rcx),%xmm5
+    0.00 :   476352: movdqu -0x70(%rcx),%xmm6
+    0.00 :   476357: mov    $0x80,%rax
+    0.00 :   47635e: and    $0xffffffffffffffe0,%rdi
+    0.00 :   476362: add    $0x20,%rdi
+    0.00 :   476366: movdqu -0x60(%rcx),%xmm7
+    0.00 :   47636b: movdqu -0x50(%rcx),%xmm8
+    0.00 :   476371: mov    %rdi,%r11
+    0.00 :   476374: sub    %r10,%r11
+    0.00 :   476377: movdqu -0x40(%rcx),%xmm9
+    0.21 :   47637d: movdqu -0x30(%rcx),%xmm10
+    0.00 :   476383: sub    %r11,%rbx
+    0.00 :   476386: movdqu -0x20(%rcx),%xmm11
+    0.00 :   47638c: movdqu -0x10(%rcx),%xmm12
+    0.00 :   476392: vmovdqu (%rsi),%ymm4
+    0.00 :   476396: add    %r11,%rsi
+    0.00 :   476399: sub    %rax,%rbx
+    0.00 :   47639c: vmovdqu (%rsi),%ymm0
+    1.44 :   4763a0: vmovdqu 0x20(%rsi),%ymm1
+   15.50 :   4763a5: vmovdqu 0x40(%rsi),%ymm2
+    2.81 :   4763aa: vmovdqu 0x60(%rsi),%ymm3
+   23.58 :   4763af: add    %rax,%rsi
+    1.46 :   4763b2: vmovdqa %ymm0,(%rdi)
+    4.73 :   4763b6: vmovdqa %ymm1,0x20(%rdi)
+   16.07 :   4763bb: vmovdqa %ymm2,0x40(%rdi)
+    5.99 :   4763c0: vmovdqa %ymm3,0x60(%rdi)
+   26.96 :   4763c5: add    %rax,%rdi
+    0.09 :   4763c8: sub    %rax,%rbx
+    0.10 :   4763cb: ja     47639c <runtime.memmove+0x43c>
+    0.00 :   4763cd: add    %rax,%rbx
+    0.00 :   4763d0: add    %rdi,%rbx
+    0.00 :   4763d3: vmovdqu %ymm4,(%r10)
+    0.00 :   4763d8: vzeroupper
+    0.00 :   4763db: movdqu %xmm5,-0x80(%rbx)
+    0.00 :   4763e0: movdqu %xmm6,-0x70(%rbx)
+    0.00 :   4763e5: movdqu %xmm7,-0x60(%rbx)
+    0.00 :   4763ea: movdqu %xmm8,-0x50(%rbx)
+    0.00 :   4763f0: movdqu %xmm9,-0x40(%rbx)
+    0.00 :   4763f6: movdqu %xmm10,-0x30(%rbx)
+    0.00 :   4763fc: movdqu %xmm11,-0x20(%rbx)
+    0.21 :   476402: movdqu %xmm12,-0x10(%rbx)
+    0.10 :   476408: ret
+    0.00 :   476409: lea    (%rsi,%rbx,1),%rcx
+    0.00 :   47640d: movdqu -0x80(%rsi,%rbx,1),%xmm5
+    0.00 :   476413: movdqu -0x70(%rcx),%xmm6
+    0.00 :   476418: movdqu -0x60(%rcx),%xmm7
+    0.00 :   47641d: movdqu -0x50(%rcx),%xmm8
+    0.00 :   476423: movdqu -0x40(%rcx),%xmm9
+    0.00 :   476429: movdqu -0x30(%rcx),%xmm10
+    0.00 :   47642f: movdqu -0x20(%rcx),%xmm11
+    0.00 :   476435: movdqu -0x10(%rcx),%xmm12
+    0.00 :   47643b: vmovdqu (%rsi),%ymm4
+    0.00 :   47643f: mov    %rdi,%r8
+    0.00 :   476442: and    $0xffffffffffffffe0,%rdi
+    0.00 :   476446: add    $0x20,%rdi
+    0.00 :   47644a: mov    %rdi,%r10
+    0.00 :   47644d: sub    %r8,%r10
+    0.00 :   476450: sub    %r10,%rbx
+    0.00 :   476453: add    %r10,%rsi
+    0.00 :   476456: lea    (%rdi,%rbx,1),%rcx
+    0.00 :   47645a: sub    $0x80,%rbx
+    0.00 :   476461: prefetchnta 0x1c0(%rsi)
+    0.00 :   476468: prefetchnta 0x280(%rsi)
+    0.00 :   47646f: vmovdqu (%rsi),%ymm0
+    0.00 :   476473: vmovdqu 0x20(%rsi),%ymm1
+    0.00 :   476478: vmovdqu 0x40(%rsi),%ymm2
+    0.00 :   47647d: vmovdqu 0x60(%rsi),%ymm3
+    0.00 :   476482: add    $0x80,%rsi
+    0.00 :   476489: vmovntdq %ymm0,(%rdi)
+    0.00 :   47648d: vmovntdq %ymm1,0x20(%rdi)
+    0.00 :   476492: vmovntdq %ymm2,0x40(%rdi)
+    0.00 :   476497: vmovntdq %ymm3,0x60(%rdi)
+    0.00 :   47649c: add    $0x80,%rdi
+    0.00 :   4764a3: sub    $0x80,%rbx
+    0.00 :   4764aa: ja     476461 <runtime.memmove+0x501>
+    0.00 :   4764ac: sfence
+    0.00 :   4764af: vmovdqu %ymm4,(%r8)
+    0.00 :   4764b4: vzeroupper
+    0.00 :   4764b7: movdqu %xmm5,-0x80(%rcx)
+    0.00 :   4764bc: movdqu %xmm6,-0x70(%rcx)
+    0.00 :   4764c1: movdqu %xmm7,-0x60(%rcx)
+    0.00 :   4764c6: movdqu %xmm8,-0x50(%rcx)
+    0.00 :   4764cc: movdqu %xmm9,-0x40(%rcx)
+    0.00 :   4764d2: movdqu %xmm10,-0x30(%rcx)
+    0.00 :   4764d8: movdqu %xmm11,-0x20(%rcx)
+    0.00 :   4764de: movdqu %xmm12,-0x10(%rcx)
+    0.00 :   4764e4: ret
+    0.00 :   4764e5: mov    %rdi,%rax
+    0.00 :   4764e8: movdqu (%rsi),%xmm5
+    0.00 :   4764ec: movdqu 0x10(%rsi),%xmm6
+    0.00 :   4764f1: add    %rbx,%rdi
+    0.00 :   4764f4: movdqu 0x20(%rsi),%xmm7
+    0.00 :   4764f9: movdqu 0x30(%rsi),%xmm8
+    0.00 :   4764ff: lea    -0x20(%rdi),%r10
+    0.00 :   476503: mov    %rdi,%r11
+    0.00 :   476506: movdqu 0x40(%rsi),%xmm9
+    0.00 :   47650c: movdqu 0x50(%rsi),%xmm10
+    0.00 :   476512: and    $0x1f,%r11
+    0.00 :   476516: movdqu 0x60(%rsi),%xmm11
+    0.00 :   47651c: movdqu 0x70(%rsi),%xmm12
+    0.00 :   476522: xor    %r11,%rdi
+    0.00 :   476525: add    %rbx,%rsi
+    0.00 :   476528: vmovdqu -0x20(%rsi),%ymm4
+    0.00 :   47652d: sub    %r11,%rsi
+    0.00 :   476530: sub    %r11,%rbx
+    0.00 :   476533: cmp    $0x100000,%rbx
+    0.00 :   47653a: ja     4765b7 <runtime.memmove+0x657>
+    0.00 :   47653c: sub    $0x80,%rbx
+    0.00 :   476543: vmovdqu -0x20(%rsi),%ymm0
+    0.00 :   476548: vmovdqu -0x40(%rsi),%ymm1
+    0.00 :   47654d: vmovdqu -0x60(%rsi),%ymm2
+    0.00 :   476552: vmovdqu -0x80(%rsi),%ymm3
+    0.00 :   476557: sub    $0x80,%rsi
+    0.00 :   47655e: vmovdqa %ymm0,-0x20(%rdi)
+    0.00 :   476563: vmovdqa %ymm1,-0x40(%rdi)
+    0.00 :   476568: vmovdqa %ymm2,-0x60(%rdi)
+    0.00 :   47656d: vmovdqa %ymm3,-0x80(%rdi)
+    0.00 :   476572: sub    $0x80,%rdi
+    0.00 :   476579: sub    $0x80,%rbx
+    0.00 :   476580: ja     476543 <runtime.memmove+0x5e3>
+    0.00 :   476582: vmovdqu %ymm4,(%r10)
+    0.00 :   476587: vzeroupper
+    0.00 :   47658a: movdqu %xmm5,(%rax)
+    0.00 :   47658e: movdqu %xmm6,0x10(%rax)
+    0.00 :   476593: movdqu %xmm7,0x20(%rax)
+    0.00 :   476598: movdqu %xmm8,0x30(%rax)
+    0.00 :   47659e: movdqu %xmm9,0x40(%rax)
+    0.00 :   4765a4: movdqu %xmm10,0x50(%rax)
+    0.00 :   4765aa: movdqu %xmm11,0x60(%rax)
+    0.00 :   4765b0: movdqu %xmm12,0x70(%rax)
+    0.00 :   4765b6: ret
+    0.00 :   4765b7: sub    $0x80,%rbx
+    0.00 :   4765be: prefetchnta -0x1c0(%rsi)
+    0.00 :   4765c5: prefetchnta -0x280(%rsi)
+    0.00 :   4765cc: vmovdqu -0x20(%rsi),%ymm0
+    0.00 :   4765d1: vmovdqu -0x40(%rsi),%ymm1
+    0.00 :   4765d6: vmovdqu -0x60(%rsi),%ymm2
+    0.00 :   4765db: vmovdqu -0x80(%rsi),%ymm3
+    0.00 :   4765e0: sub    $0x80,%rsi
+    0.00 :   4765e7: vmovntdq %ymm0,-0x20(%rdi)
+    0.00 :   4765ec: vmovntdq %ymm1,-0x40(%rdi)
+    0.00 :   4765f1: vmovntdq %ymm2,-0x60(%rdi)
+    0.00 :   4765f6: vmovntdq %ymm3,-0x80(%rdi)
+    0.00 :   4765fb: sub    $0x80,%rdi
+    0.00 :   476602: sub    $0x80,%rbx
+    0.00 :   476609: ja     4765be <runtime.memmove+0x65e>
+    0.00 :   47660b: sfence
+    0.00 :   47660e: vmovdqu %ymm4,(%r10)
+    0.00 :   476613: vzeroupper
+    0.00 :   476616: movdqu %xmm5,(%rax)
+    0.00 :   47661a: movdqu %xmm6,0x10(%rax)
+    0.00 :   47661f: movdqu %xmm7,0x20(%rax)
+    0.00 :   476624: movdqu %xmm8,0x30(%rax)
+    0.00 :   47662a: movdqu %xmm9,0x40(%rax)
+    0.00 :   476630: movdqu %xmm10,0x50(%rax)
+    0.00 :   476636: movdqu %xmm11,0x60(%rax)
+    0.00 :   47663c: movdqu %xmm12,0x70(%rax)
+    0.00 :   476642: ret

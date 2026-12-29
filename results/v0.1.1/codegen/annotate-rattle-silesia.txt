@@ -1,0 +1,742 @@
+ Percent |	Source code & Disassembly of rattle for cycles:u (822 samples, percent: local period)
+-----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3     Disassembly of section .text:
+         :
+         : 5     00000000000156f0 <lz4::decode_into>:
+    0.00 :   156f0:  lea    -0x90(%rsp),%rax
+    0.00 :   156f8:  cmp    %r15,%rax
+    0.00 :   156fb:  jl     1ad30 <_overflow>
+    0.00 :   15701:  push   %rbx
+    0.00 :   15702:  push   %rbp
+    0.00 :   15703:  push   %r12
+    0.00 :   15705:  push   %r13
+    0.00 :   15707:  lea    -0x68(%rsp),%rsp
+    0.00 :   1570c:  mov    %rdx,%r12
+    0.00 :   1570f:  test   %rsi,%rsi
+    0.00 :   15712:  jne    1571d <lz4::decode_into+0x2d>
+    0.00 :   15714:  xor    %edx,%edx
+    0.00 :   15716:  xor    %eax,%eax
+    0.00 :   15718:  jmp    15a9e <lz4::decode_into+0x3ae>
+    0.00 :   1571d:  xor    %eax,%eax
+    0.00 :   1571f:  lea    0x1(%rdi),%rbx
+    0.00 :   15723:  dec    %rsi
+    0.00 :   15726:  cmp    $0x23,%rsi
+    0.00 :   1572a:  jb     1605a <lz4::decode_into+0x96a>
+    0.00 :   15730:  mov    0x10(%r12),%rcx
+    0.86 :   15735:  sub    %rax,%rcx
+    0.73 :   15738:  cmp    $0x9c,%rcx
+    0.37 :   1573f:  jb     1605a <lz4::decode_into+0x96a>
+    0.00 :   15745:  cmp    $0xffffffffffffff31,%rax
+    0.49 :   1574c:  ja     1605a <lz4::decode_into+0x96a>
+    0.00 :   15752:  movzbl (%rdi),%r13d
+    0.98 :   15756:  mov    %r13,%rbp
+    0.00 :   15759:  shr    $0x4,%rbp
+    0.24 :   1575d:  cmp    $0xf,%rbp
+    0.11 :   15761:  jb     1578e <lz4::decode_into+0x9e>
+    0.00 :   15763:  mov    $0xf,%ebp
+    1.47 :   15768:  test   %rsi,%rsi
+    0.00 :   1576b:  je     15714 <lz4::decode_into+0x24>
+    0.00 :   1576d:  dec    %rsi
+    0.00 :   15770:  movzbl (%rbx),%r8d
+    0.61 :   15774:  add    %r8,%rbp
+    0.37 :   15777:  jb     15714 <lz4::decode_into+0x24>
+    0.00 :   15779:  lea    0x1(%rbx),%rbx
+    0.00 :   1577d:  cmp    $0xff,%r8b
+    0.49 :   15781:  je     15768 <lz4::decode_into+0x78>
+    0.00 :   15783:  cmp    %rsi,%rbp
+    0.11 :   15786:  jbe    16078 <lz4::decode_into+0x988>
+    0.00 :   1578c:  jmp    15714 <lz4::decode_into+0x24>
+    0.00 :   1578e:  lea    0x3(%rdi,%rbp,1),%r9
+    1.72 :   15793:  mov    %r13,%r8
+    1.22 :   15796:  and    $0xf,%r8d
+    0.12 :   1579a:  cmp    $0xf,%r8
+    0.61 :   1579e:  jne    157e1 <lz4::decode_into+0xf1>
+    0.00 :   157a0:  lea    0x4(%rdi,%rbp,1),%r9
+    1.35 :   157a5:  movzbl 0x3(%rdi,%rbp,1),%r8d
+    1.42 :   157ab:  cmp    $0xd,%r8b
+    0.37 :   157af:  ja     16078 <lz4::decode_into+0x988>
+    0.00 :   157b5:  mov    %rsi,%rdx
+    0.37 :   157b8:  sub    %rbp,%rdx
+    0.00 :   157bb:  add    $0xfffffffffffffffd,%rdx
+    0.00 :   157bf:  add    $0x13,%r8
+    0.12 :   157c3:  movzwl 0x1(%rdi,%rbp,1),%r11d
+    0.00 :   157c9:  cmp    %r11,%r8
+    0.00 :   157cc:  ja     16078 <lz4::decode_into+0x988>
+    0.00 :   157d2:  lea    (%rax,%rbp,1),%r10
+    0.00 :   157d6:  cmp    %r10,%r11
+    0.25 :   157d9:  ja     16078 <lz4::decode_into+0x988>
+    0.00 :   157df:  jmp    1580b <lz4::decode_into+0x11b>
+    0.00 :   157e1:  mov    %rsi,%rdx
+    0.49 :   157e4:  sub    %rbp,%rdx
+    0.37 :   157e7:  add    $0xfffffffffffffffe,%rdx
+    0.37 :   157eb:  add    $0x4,%r8
+    0.61 :   157ef:  movzwl 0x1(%rdi,%rbp,1),%r11d
+    1.68 :   157f5:  cmp    %r11,%r8
+    1.96 :   157f8:  ja     16078 <lz4::decode_into+0x988>
+    0.00 :   157fe:  lea    (%rax,%rbp,1),%r10
+    0.00 :   15802:  cmp    %r10,%r11
+    0.61 :   15805:  ja     16078 <lz4::decode_into+0x988>
+    0.00 :   1580b:  movzbl (%r9),%ebx
+    1.27 :   1580f:  mov    (%r12),%rcx
+    0.61 :   15813:  vmovups 0x1(%rdi),%xmm0
+    0.98 :   15818:  vmovups %xmm0,(%rax,%rcx,1)
+    3.18 :   1581d:  add    %r10,%r8
+    0.00 :   15820:  mov    %r10,%rax
+    0.49 :   15823:  sub    %r11,%rax
+    0.00 :   15826:  vmovups (%rcx,%rax,1),%xmm1
+    4.90 :   1582b:  vmovups 0x10(%rcx,%rax,1),%xmm0
+    7.11 :   15831:  vmovups %xmm1,(%r10,%rcx,1)
+    2.06 :   15837:  vmovups %xmm0,0x10(%r10,%rcx,1)
+    2.31 :   1583e:  mov    %rbx,%rax
+    0.86 :   15841:  shr    $0x4,%rax
+    0.00 :   15845:  cmp    $0xf,%rax
+    0.37 :   15849:  jb     15865 <lz4::decode_into+0x175>
+    0.00 :   1584b:  mov    %r8,%rbx
+    1.22 :   1584e:  mov    %rdx,%rsi
+    0.00 :   15851:  mov    %r9,%rdi
+    0.00 :   15854:  mov    %rbx,%rax
+    0.00 :   15857:  test   %rsi,%rsi
+    0.00 :   1585a:  jne    16049 <lz4::decode_into+0x959>
+    0.00 :   15860:  jmp    15714 <lz4::decode_into+0x24>
+    0.00 :   15865:  lea    0x3(%r9,%rax,1),%rdi
+    0.37 :   1586a:  and    $0xf,%ebx
+    0.00 :   1586d:  cmp    $0xf,%rbx
+    0.74 :   15871:  jne    158a8 <lz4::decode_into+0x1b8>
+    0.00 :   15873:  lea    0x4(%r9,%rax,1),%rdi
+    1.42 :   15878:  movzbl 0x3(%r9,%rax,1),%ebx
+    1.10 :   1587e:  cmp    $0xd,%bl
+    0.00 :   15881:  ja     1584b <lz4::decode_into+0x15b>
+    0.00 :   15883:  lea    -0x1(%rdx),%rsi
+    0.12 :   15887:  sub    %rax,%rsi
+    0.00 :   1588a:  add    $0xfffffffffffffffd,%rsi
+    0.12 :   1588e:  add    $0x13,%rbx
+    0.12 :   15892:  movzwl 0x1(%r9,%rax,1),%ecx
+    0.00 :   15898:  cmp    %rcx,%rbx
+    0.12 :   1589b:  jbe    158c2 <lz4::decode_into+0x1d2>
+    0.00 :   1589d:  mov    %r8,%rbx
+    0.00 :   158a0:  mov    %rdx,%rsi
+    0.00 :   158a3:  mov    %r9,%rdi
+    0.00 :   158a6:  jmp    158fd <lz4::decode_into+0x20d>
+    0.00 :   158a8:  lea    -0x1(%rdx),%rsi
+    1.10 :   158ac:  sub    %rax,%rsi
+    0.49 :   158af:  add    $0xfffffffffffffffe,%rsi
+    0.24 :   158b3:  add    $0x4,%rbx
+    0.12 :   158b7:  movzwl 0x1(%r9,%rax,1),%ecx
+    0.61 :   158bd:  cmp    %rcx,%rbx
+    0.00 :   158c0:  ja     1584b <lz4::decode_into+0x15b>
+    0.00 :   158c2:  add    %r8,%rax
+    0.12 :   158c5:  cmp    %rax,%rcx
+    0.86 :   158c8:  ja     1584b <lz4::decode_into+0x15b>
+    0.00 :   158ca:  vmovups 0x1(%r9),%xmm0
+    1.43 :   158d0:  mov    (%r12),%r9
+    0.86 :   158d4:  vmovups %xmm0,(%r8,%r9,1)
+    1.47 :   158da:  add    %rax,%rbx
+    0.49 :   158dd:  mov    %rax,%r8
+    0.12 :   158e0:  sub    %rcx,%r8
+    0.24 :   158e3:  vmovups (%r9,%r8,1),%xmm1
+    5.89 :   158e9:  vmovups 0x10(%r9,%r8,1),%xmm0
+    4.29 :   158f0:  vmovups %xmm1,(%r9,%rax,1)
+    1.22 :   158f6:  vmovups %xmm0,0x10(%r9,%rax,1)
+    1.94 :   158fd:  mov    %rbx,%rax
+    0.00 :   15900:  test   %rsi,%rsi
+    0.12 :   15903:  jne    16049 <lz4::decode_into+0x959>
+    0.00 :   15909:  jmp    15714 <lz4::decode_into+0x24>
+    0.00 :   1590e:  test   %rax,%rax
+    0.00 :   15911:  je     15921 <lz4::decode_into+0x231>
+    0.00 :   15913:  cmp    %rax,0x10(%r12)
+    0.00 :   15918:  jbe    1592a <lz4::decode_into+0x23a>
+    0.00 :   1591a:  mov    %rax,0x10(%r12)
+    0.00 :   1591f:  jmp    1592a <lz4::decode_into+0x23a>
+    0.00 :   15921:  movq   $0x0,0x10(%r12)
+    0.00 :   1592a:  mov    %rsi,0x40(%rsp)
+    0.00 :   1592f:  mov    %r12,%rdi
+    0.00 :   15932:  mov    %rbx,%rsi
+    0.00 :   15935:  mov    %rbp,%rdx
+    0.00 :   15938:  vzeroupper
+    0.00 :   1593b:  call   14c40 <alloc::vec::gap::replace_with#8fa56b4559174dfb>
+    0.00 :   15940:  mov    0x10(%r12),%rdx
+    0.00 :   15945:  mov    0x40(%rsp),%rsi
+    0.00 :   1594a:  sub    %rbp,%rsi
+    0.00 :   1594d:  je     15a99 <lz4::decode_into+0x3a9>
+    0.00 :   15953:  lea    -0x1(%rsi),%rax
+    0.12 :   15957:  test   %rax,%rax
+    0.00 :   1595a:  je     15714 <lz4::decode_into+0x24>
+    0.00 :   15960:  lea    0x2(%rbp,%rbx,1),%rdi
+    0.00 :   15965:  add    $0xfffffffffffffffe,%rsi
+    0.00 :   15969:  movzwl 0x0(%rbp,%rbx,1),%r8d
+    0.00 :   1596f:  test   %r8,%r8
+    0.74 :   15972:  je     15714 <lz4::decode_into+0x24>
+    0.00 :   15978:  cmp    %rdx,%r8
+    0.00 :   1597b:  ja     15714 <lz4::decode_into+0x24>
+    0.00 :   15981:  and    $0xf,%r13d
+    0.00 :   15985:  cmp    $0xf,%r13
+    0.00 :   15989:  je     15bf3 <lz4::decode_into+0x503>
+    0.00 :   1598f:  add    $0x4,%r13
+    0.12 :   15993:  mov    %rdx,%rax
+    0.00 :   15996:  add    %r13,%rax
+    0.00 :   15999:  jb     15c26 <lz4::decode_into+0x536>
+    0.00 :   1599f:  cmp    $0xffffffffffffff7f,%rax
+    0.49 :   159a6:  ja     15c26 <lz4::decode_into+0x536>
+    0.00 :   159ac:  mov    0x10(%r12),%r10
+    0.61 :   159b1:  mov    %r10,%r9
+    0.12 :   159b4:  sub    %rdx,%r9
+    0.12 :   159b7:  lea    0x40(%r13),%r11
+    0.00 :   159bb:  cmp    %r11,%r9
+    0.24 :   159be:  jb     16139 <lz4::decode_into+0xa49>
+    0.00 :   159c4:  cmp    $0x20,%r13
+    0.00 :   159c8:  ja     161b8 <lz4::decode_into+0xac8>
+    0.00 :   159ce:  cmp    %r8,%r13
+    0.00 :   159d1:  ja     16206 <lz4::decode_into+0xb16>
+    0.00 :   159d7:  mov    (%r12),%rcx
+    0.00 :   159db:  mov    %rdx,%r9
+    0.00 :   159de:  sub    %r8,%r9
+    0.12 :   159e1:  vmovups (%rcx,%r9,1),%xmm1
+    3.92 :   159e7:  vmovups 0x10(%rcx,%r9,1),%xmm0
+    1.43 :   159ee:  vmovups %xmm1,(%rdx,%rcx,1)
+    0.61 :   159f3:  vmovups %xmm0,0x10(%rdx,%rcx,1)
+    0.85 :   159f9:  test   %rsi,%rsi
+    0.00 :   159fc:  jne    16049 <lz4::decode_into+0x959>
+    0.00 :   15a02:  jmp    15714 <lz4::decode_into+0x24>
+    0.00 :   15a07:  mov    %rax,0x48(%rsp)
+    0.00 :   15a0c:  mov    %rdx,0x60(%rsp)
+    0.00 :   15a11:  mov    %rsi,0x40(%rsp)
+    0.00 :   15a16:  lea    0x80(%rdx),%rsi
+    0.00 :   15a1d:  lea    (%r9,%r9,1),%r8
+    0.00 :   15a21:  movabs $0x7fffffffffffffff,%rcx
+    0.00 :   15a2b:  cmp    %r9,%rcx
+    0.00 :   15a2e:  mov    $0xffffffffffffffff,%rdx
+    0.00 :   15a35:  cmovb  %rdx,%r8
+    0.00 :   15a39:  mov    0x8(%r12),%r9
+    0.00 :   15a3e:  cmp    %r8,%r9
+    0.00 :   15a41:  cmovb  %r9,%r8
+    0.00 :   15a45:  cmp    %r8,%rsi
+    0.00 :   15a48:  cmovb  %r8,%rsi
+    0.00 :   15a4c:  mov    %r12,%rdi
+    0.00 :   15a4f:  xor    %edx,%edx
+    0.00 :   15a51:  vzeroupper
+    0.00 :   15a54:  call   13860 <alloc::vec::editing::impl-Vec-T-A::resize#441b24a55bfa5042>
+    0.00 :   15a59:  mov    0x48(%rsp),%rax
+    0.00 :   15a5e:  mov    0x60(%rsp),%rdx
+    0.00 :   15a63:  mov    0x40(%rsp),%rsi
+    0.00 :   15a68:  cmp    $0x10,%rbp
+    0.00 :   15a6c:  ja     160b3 <lz4::decode_into+0x9c3>
+    0.00 :   15a72:  cmp    $0x10,%rsi
+    1.22 :   15a76:  jb     160b3 <lz4::decode_into+0x9c3>
+    0.00 :   15a7c:  mov    (%rbx),%r10
+    0.25 :   15a7f:  mov    0x8(%rbx),%r9
+    0.12 :   15a83:  mov    (%r12),%r8
+    0.12 :   15a87:  mov    %r10,(%rax,%r8,1)
+    0.86 :   15a8b:  mov    %r9,0x8(%rax,%r8,1)
+    0.86 :   15a90:  sub    %rbp,%rsi
+    0.00 :   15a93:  jne    15953 <lz4::decode_into+0x263>
+    0.00 :   15a99:  mov    $0x1,%eax
+    0.00 :   15a9e:  lea    0x68(%rsp),%rsp
+    0.00 :   15aa3:  pop    %r13
+    0.00 :   15aa5:  pop    %r12
+    0.00 :   15aa7:  pop    %rbp
+    0.00 :   15aa8:  pop    %rbx
+    0.00 :   15aa9:  vzeroupper
+    0.00 :   15aac:  ret
+    0.00 :   15aad:  test   %r9,%r9
+    0.00 :   15ab0:  jbe    1594a <lz4::decode_into+0x25a>
+    0.00 :   15ab6:  cmp    $0x1,%r9
+    0.00 :   15aba:  jbe    15add <lz4::decode_into+0x3ed>
+    0.00 :   15abc:  add    $0xfffffffffffffffe,%r9
+    0.00 :   15ac0:  movzwl (%rbx),%r10d
+    0.00 :   15ac4:  movzwl (%rbx,%r9,1),%eax
+    0.00 :   15ac9:  mov    %r10w,(%r8)
+    0.00 :   15acd:  mov    %ax,(%r8,%r9,1)
+    0.00 :   15ad2:  sub    %rbp,%rsi
+    0.00 :   15ad5:  jne    15953 <lz4::decode_into+0x263>
+    0.00 :   15adb:  jmp    15a99 <lz4::decode_into+0x3a9>
+    0.00 :   15add:  dec    %r9
+    0.00 :   15ae0:  movzbl (%rbx),%r10d
+    0.00 :   15ae4:  movzbl (%rbx,%r9,1),%eax
+    0.00 :   15ae9:  mov    %r10b,(%r8)
+    0.00 :   15aec:  mov    %al,(%r8,%r9,1)
+    0.00 :   15af0:  sub    %rbp,%rsi
+    0.00 :   15af3:  jne    15953 <lz4::decode_into+0x263>
+    0.00 :   15af9:  jmp    15a99 <lz4::decode_into+0x3a9>
+    0.00 :   15afb:  add    $0xfffffffffffffffc,%r9
+    0.00 :   15aff:  mov    (%rbx),%r10d
+    0.00 :   15b02:  mov    (%rbx,%r9,1),%eax
+    0.00 :   15b06:  mov    %r10d,(%r8)
+    0.00 :   15b09:  mov    %eax,(%r8,%r9,1)
+    0.00 :   15b0d:  sub    %rbp,%rsi
+    0.00 :   15b10:  jne    15953 <lz4::decode_into+0x263>
+    0.00 :   15b16:  jmp    15a99 <lz4::decode_into+0x3a9>
+    0.00 :   15b18:  cmp    $0x20,%r9
+    0.25 :   15b1c:  jbe    15ba5 <lz4::decode_into+0x4b5>
+    0.00 :   15b22:  cmp    $0x40,%r9
+    1.35 :   15b26:  jbe    15bcc <lz4::decode_into+0x4dc>
+    0.00 :   15b2c:  lea    -0x40(%r9),%r10
+    0.85 :   15b30:  vmovups (%rbx),%ymm5
+    0.00 :   15b34:  vmovups 0x20(%rbx),%ymm4
+    0.00 :   15b39:  vmovups (%rbx,%r10,1),%ymm3
+    0.12 :   15b3f:  vmovups 0x20(%rbx,%r10,1),%ymm2
+    0.00 :   15b46:  cmp    $0x80,%r9
+    0.00 :   15b4d:  jbe    15b7f <lz4::decode_into+0x48f>
+    0.00 :   15b4f:  mov    %r8,%r9
+    0.00 :   15b52:  and    $0x1f,%r9d
+    0.00 :   15b56:  mov    $0x40,%eax
+    0.00 :   15b5b:  sub    %r9,%rax
+    0.00 :   15b5e:  vmovups (%rbx,%rax,1),%ymm1
+    0.80 :   15b63:  vmovups 0x20(%rbx,%rax,1),%ymm0
+    0.24 :   15b69:  vmovups %ymm1,(%r8,%rax,1)
+    0.37 :   15b6f:  vmovups %ymm0,0x20(%r8,%rax,1)
+    0.12 :   15b76:  add    $0x40,%rax
+    0.00 :   15b7a:  cmp    %r10,%rax
+    0.00 :   15b7d:  jb     15b5e <lz4::decode_into+0x46e>
+    0.00 :   15b7f:  vmovups %ymm5,(%r8)
+    0.12 :   15b84:  vmovups %ymm4,0x20(%r8)
+    0.00 :   15b8a:  vmovups %ymm3,(%r8,%r10,1)
+    0.00 :   15b90:  vmovups %ymm2,0x20(%r8,%r10,1)
+    0.00 :   15b97:  sub    %rbp,%rsi
+    0.00 :   15b9a:  jne    15953 <lz4::decode_into+0x263>
+    0.00 :   15ba0:  jmp    15a99 <lz4::decode_into+0x3a9>
+    0.00 :   15ba5:  add    $0xfffffffffffffff0,%r9
+    0.36 :   15ba9:  vmovups (%rbx),%xmm1
+    0.49 :   15bad:  vmovups (%rbx,%r9,1),%xmm0
+    0.37 :   15bb3:  vmovups %xmm1,(%r8)
+    0.25 :   15bb8:  vmovups %xmm0,(%r8,%r9,1)
+    0.49 :   15bbe:  sub    %rbp,%rsi
+    0.00 :   15bc1:  jne    15953 <lz4::decode_into+0x263>
+    0.00 :   15bc7:  jmp    15a99 <lz4::decode_into+0x3a9>
+    0.00 :   15bcc:  add    $0xffffffffffffffe0,%r9
+    0.24 :   15bd0:  vmovups (%rbx),%ymm1
+    0.00 :   15bd4:  vmovups (%rbx,%r9,1),%ymm0
+    0.25 :   15bda:  vmovups %ymm1,(%r8)
+    0.25 :   15bdf:  vmovups %ymm0,(%r8,%r9,1)
+    0.12 :   15be5:  sub    %rbp,%rsi
+    0.00 :   15be8:  jne    15953 <lz4::decode_into+0x263>
+    0.00 :   15bee:  jmp    15a99 <lz4::decode_into+0x3a9>
+    0.00 :   15bf3:  mov    $0x13,%r13d
+    0.12 :   15bf9:  test   %rsi,%rsi
+    0.00 :   15bfc:  je     15714 <lz4::decode_into+0x24>
+    0.00 :   15c02:  dec    %rsi
+    0.00 :   15c05:  movzbl (%rdi),%eax
+    0.37 :   15c08:  add    %rax,%r13
+    0.24 :   15c0b:  jb     15714 <lz4::decode_into+0x24>
+    0.00 :   15c11:  lea    0x1(%rdi),%rdi
+    0.12 :   15c15:  cmp    $0xff,%al
+    0.00 :   15c18:  je     15bf9 <lz4::decode_into+0x509>
+    0.00 :   15c1a:  mov    %rdx,%rax
+    0.00 :   15c1d:  add    %r13,%rax
+    0.12 :   15c20:  jae    1599f <lz4::decode_into+0x2af>
+    0.00 :   15c26:  cmp    %rdx,0x10(%r12)
+    0.00 :   15c2b:  jbe    15c32 <lz4::decode_into+0x542>
+    0.00 :   15c2d:  mov    %rdx,0x10(%r12)
+    0.00 :   15c32:  test   %r13,%r13
+    0.00 :   15c35:  je     1603b <lz4::decode_into+0x94b>
+    0.00 :   15c3b:  cmp    $0x10,%r13
+    0.00 :   15c3f:  jae    15c8b <lz4::decode_into+0x59b>
+    0.00 :   15c41:  mov    0x10(%r12),%rbx
+    0.00 :   15c46:  mov    %rbx,%rax
+    0.00 :   15c49:  sub    %r8,%rax
+    0.00 :   15c4c:  mov    (%r12),%r9
+    0.00 :   15c50:  movzbl (%rax,%r9,1),%ebp
+    0.00 :   15c55:  dec    %r13
+    0.00 :   15c58:  cmp    0x8(%r12),%rbx
+    0.00 :   15c5d:  je     16294 <lz4::decode_into+0xba4>
+    0.00 :   15c63:  mov    (%r12),%rax
+    0.00 :   15c67:  mov    %bpl,(%rbx,%rax,1)
+    0.00 :   15c6b:  inc    %rbx
+    0.00 :   15c6e:  mov    %rbx,0x10(%r12)
+    0.00 :   15c73:  test   %r13,%r13
+    0.00 :   15c76:  jne    15c46 <lz4::decode_into+0x556>
+    0.00 :   15c78:  mov    0x10(%r12),%rax
+    0.00 :   15c7d:  test   %rsi,%rsi
+    0.00 :   15c80:  jne    16049 <lz4::decode_into+0x959>
+    0.00 :   15c86:  jmp    15714 <lz4::decode_into+0x24>
+    0.00 :   15c8b:  mov    %rsi,0x40(%rsp)
+    0.00 :   15c90:  mov    %rdi,0x50(%rsp)
+    0.00 :   15c95:  mov    0x10(%r12),%rbx
+    0.00 :   15c9a:  mov    %rbx,%rax
+    0.00 :   15c9d:  sub    %r8,%rax
+    0.00 :   15ca0:  mov    (%r12),%rsi
+    0.00 :   15ca4:  movzbl (%rax,%rsi,1),%ebp
+    0.00 :   15ca8:  dec    %r13
+    0.00 :   15cab:  cmp    0x8(%r12),%rbx
+    0.00 :   15cb0:  je     16242 <lz4::decode_into+0xb52>
+    0.00 :   15cb6:  mov    (%r12),%rax
+    0.00 :   15cba:  mov    %bpl,(%rbx,%rax,1)
+    0.00 :   15cbe:  inc    %rbx
+    0.00 :   15cc1:  mov    %rbx,0x10(%r12)
+    0.00 :   15cc6:  neg    %r8
+    0.00 :   15cc9:  lea    0x10(%r12),%rax
+    0.00 :   15cce:  mov    %rax,0x48(%rsp)
+    0.00 :   15cd3:  mov    %r8,0x58(%rsp)
+    0.00 :   15cd8:  jmp    15dd5 <lz4::decode_into+0x6e5>
+    0.00 :   15cdd:  inc    %rbx
+    0.00 :   15ce0:  lea    -0x1(%r10),%r13
+    0.00 :   15ce4:  cmp    $0xf,%r10
+    0.00 :   15ce8:  jbe    15d21 <lz4::decode_into+0x631>
+    0.00 :   15cea:  cmp    $0x20,%r10
+    0.00 :   15cee:  ja     15ed7 <lz4::decode_into+0x7e7>
+    0.00 :   15cf4:  add    $0xfffffffffffffff0,%r10
+    0.00 :   15cf8:  vmovups (%r9),%xmm1
+    0.00 :   15cfd:  vmovups (%r9,%r10,1),%xmm0
+    0.00 :   15d03:  vmovups %xmm1,(%r11)
+    0.00 :   15d08:  vmovups %xmm0,(%r11,%r10,1)
+    0.00 :   15d0e:  sub    %r13,%rdi
+    0.00 :   15d11:  add    %r13,%rbx
+    0.00 :   15d14:  mov    %rdi,%r13
+    0.00 :   15d17:  mov    %rbx,0x10(%r12)
+    0.00 :   15d1c:  jmp    16002 <lz4::decode_into+0x912>
+    0.00 :   15d21:  cmp    $0x7,%r10
+    0.00 :   15d25:  jbe    15d4c <lz4::decode_into+0x65c>
+    0.00 :   15d27:  add    $0xfffffffffffffff8,%r10
+    0.00 :   15d2b:  mov    (%r9),%rbp
+    0.00 :   15d2e:  mov    (%r9,%r10,1),%r9
+    0.00 :   15d32:  mov    %rbp,(%r11)
+    0.00 :   15d35:  mov    %r9,(%r11,%r10,1)
+    0.00 :   15d39:  sub    %r13,%rdi
+    0.00 :   15d3c:  add    %r13,%rbx
+    0.00 :   15d3f:  mov    %rdi,%r13
+    0.00 :   15d42:  mov    %rbx,0x10(%r12)
+    0.00 :   15d47:  jmp    16002 <lz4::decode_into+0x912>
+    0.00 :   15d4c:  add    $0xfffffffffffffffc,%r10
+    0.00 :   15d50:  mov    (%r9),%ebp
+    0.00 :   15d53:  mov    (%r9,%r10,1),%r9d
+    0.00 :   15d57:  mov    %ebp,(%r11)
+    0.00 :   15d5a:  mov    %r9d,(%r11,%r10,1)
+    0.00 :   15d5e:  sub    %r13,%rdi
+    0.00 :   15d61:  add    %r13,%rbx
+    0.00 :   15d64:  mov    %rdi,%r13
+    0.00 :   15d67:  mov    %rbx,0x10(%r12)
+    0.00 :   15d6c:  dec    %r13
+    0.00 :   15d6f:  cmp    %r8,%rbx
+    0.00 :   15d72:  jne    1600e <lz4::decode_into+0x91e>
+    0.00 :   15d78:  lea    (%rbx,%rbx,1),%r9
+    0.00 :   15d7c:  mov    $0x8,%r10d
+    0.00 :   15d82:  cmp    $0x8,%r9
+    0.00 :   15d86:  cmovb  %r10,%r9
+    0.00 :   15d8a:  movzbl (%rax,%rbx,1),%ebp
+    0.00 :   15d8e:  lea    0x10(%rsp),%rdi
+    0.00 :   15d93:  mov    %rbx,%rdx
+    0.00 :   15d96:  mov    %r9,%rcx
+    0.00 :   15d99:  mov    $0x1,%r8d
+    0.00 :   15d9f:  mov    %r9,0x60(%rsp)
+    0.00 :   15da4:  mov    $0x1,%r9d
+    0.00 :   15daa:  vzeroupper
+    0.00 :   15dad:  call   6590 <alloc::vec::buffer::resize_or_abort#860bcf57ce3e7fa5>
+    0.00 :   15db2:  mov    %rax,(%r12)
+    0.00 :   15db6:  mov    0x60(%rsp),%rcx
+    0.00 :   15dbb:  mov    %rcx,0x8(%r12)
+    0.00 :   15dc0:  mov    %bpl,(%rbx,%rax,1)
+    0.00 :   15dc4:  inc    %rbx
+    0.00 :   15dc7:  mov    %rbx,0x10(%r12)
+    0.00 :   15dcc:  test   %r13,%r13
+    0.00 :   15dcf:  je     16031 <lz4::decode_into+0x941>
+    0.00 :   15dd5:  mov    (%r12),%rsi
+    0.00 :   15dd9:  mov    0x8(%r12),%r8
+    0.00 :   15dde:  mov    0x58(%rsp),%rax
+    0.00 :   15de3:  lea    (%rax,%rsi,1),%rax
+    0.00 :   15de7:  mov    %rsi,%rdx
+    0.00 :   15dea:  sub    %r12,%rdx
+    0.00 :   15ded:  lea    -0x1(%r13),%rdi
+    0.00 :   15df1:  cmp    $0x4,%rdi
+    0.00 :   15df5:  jb     16002 <lz4::decode_into+0x912>
+    0.00 :   15dfb:  mov    %r8,%r10
+    0.00 :   15dfe:  sub    %rbx,%r10
+    0.00 :   15e01:  mov    $0x0,%ebp
+    0.00 :   15e06:  cmovbe %rbp,%r10
+    0.00 :   15e0a:  lea    (%rbx,%rdx,1),%r11
+    0.00 :   15e0e:  mov    %r11,%r9
+    0.00 :   15e11:  not    %r9
+    0.00 :   15e14:  inc    %r9
+    0.00 :   15e17:  cmp    $0x10,%r11
+    0.00 :   15e1b:  cmovb  %rbp,%r9
+    0.00 :   15e1f:  cmp    %r10,%r9
+    0.00 :   15e22:  cmovb  %r9,%r10
+    0.00 :   15e26:  cmp    %r10,%rdi
+    0.00 :   15e29:  cmovb  %rdi,%r10
+    0.00 :   15e2d:  test   %r10,%r10
+    0.00 :   15e30:  je     16002 <lz4::decode_into+0x912>
+    0.00 :   15e36:  cmp    $0x4,%r10
+    0.00 :   15e3a:  jb     15fe3 <lz4::decode_into+0x8f3>
+    0.00 :   15e40:  movabs $0x10000000000,%rcx
+    0.00 :   15e4a:  cmp    %rcx,%r10
+    0.00 :   15e4d:  ja     15fe3 <lz4::decode_into+0x8f3>
+    0.00 :   15e53:  mov    0x48(%rsp),%rcx
+    0.00 :   15e58:  lea    (%rbx,%rax,1),%r9
+    0.00 :   15e5c:  mov    %r9,%r11
+    0.00 :   15e5f:  sub    %rcx,%r11
+    0.00 :   15e62:  cmp    $0x8,%r11
+    0.00 :   15e66:  jb     15fe3 <lz4::decode_into+0x8f3>
+    0.00 :   15e6c:  mov    %rcx,%r11
+    0.00 :   15e6f:  sub    %r9,%r11
+    0.00 :   15e72:  cmp    %r10,%r11
+    0.00 :   15e75:  jb     15fe3 <lz4::decode_into+0x8f3>
+    0.00 :   15e7b:  lea    (%rbx,%rsi,1),%r11
+    0.00 :   15e7f:  mov    %r11,%rbp
+    0.00 :   15e82:  sub    %rcx,%rbp
+    0.00 :   15e85:  cmp    $0x8,%rbp
+    0.00 :   15e89:  jb     15fe3 <lz4::decode_into+0x8f3>
+    0.00 :   15e8f:  mov    %rcx,%rbp
+    0.00 :   15e92:  sub    %r11,%rbp
+    0.00 :   15e95:  cmp    %r10,%rbp
+    0.00 :   15e98:  jb     15fe3 <lz4::decode_into+0x8f3>
+    0.00 :   15e9e:  mov    %r11,%rbp
+    0.00 :   15ea1:  sub    %r9,%rbp
+    0.00 :   15ea4:  cmp    %r10,%rbp
+    0.00 :   15ea7:  jae    15cdd <lz4::decode_into+0x5ed>
+    0.00 :   15ead:  movzbl (%rax,%rbx,1),%r9d
+    0.00 :   15eb2:  dec    %r13
+    0.00 :   15eb5:  mov    %r9b,(%rsi,%rbx,1)
+    0.00 :   15eb9:  inc    %rbx
+    0.00 :   15ebc:  dec    %r10
+    0.00 :   15ebf:  jne    15ead <lz4::decode_into+0x7bd>
+    0.00 :   15ec1:  mov    %rbx,0x10(%r12)
+    0.00 :   15ec6:  dec    %r13
+    0.00 :   15ec9:  cmp    %r8,%rbx
+    0.00 :   15ecc:  jne    1600e <lz4::decode_into+0x91e>
+    0.00 :   15ed2:  jmp    15d78 <lz4::decode_into+0x688>
+    0.00 :   15ed7:  cmp    $0x40,%r10
+    0.00 :   15edb:  jbe    15f63 <lz4::decode_into+0x873>
+    0.00 :   15ee1:  lea    -0x40(%r10),%rbp
+    0.00 :   15ee5:  vmovups (%r9),%ymm5
+    0.00 :   15eea:  vmovups 0x20(%r9),%ymm4
+    0.00 :   15ef0:  vmovups (%r9,%rbp,1),%ymm3
+    0.00 :   15ef6:  vmovups 0x20(%r9,%rbp,1),%ymm2
+    0.00 :   15efd:  cmp    $0x80,%r10
+    0.00 :   15f04:  jbe    15f38 <lz4::decode_into+0x848>
+    0.00 :   15f06:  mov    %r11,%r10
+    0.00 :   15f09:  and    $0x1f,%r10d
+    0.00 :   15f0d:  mov    $0x40,%ecx
+    0.00 :   15f12:  sub    %r10,%rcx
+    0.00 :   15f15:  vmovups (%r9,%rcx,1),%ymm1
+    0.00 :   15f1b:  vmovups 0x20(%r9,%rcx,1),%ymm0
+    0.00 :   15f22:  vmovups %ymm1,(%r11,%rcx,1)
+    0.00 :   15f28:  vmovups %ymm0,0x20(%r11,%rcx,1)
+    0.00 :   15f2f:  add    $0x40,%rcx
+    0.00 :   15f33:  cmp    %rbp,%rcx
+    0.00 :   15f36:  jb     15f15 <lz4::decode_into+0x825>
+    0.00 :   15f38:  vmovups %ymm5,(%r11)
+    0.00 :   15f3d:  vmovups %ymm4,0x20(%r11)
+    0.00 :   15f43:  vmovups %ymm3,(%r11,%rbp,1)
+    0.00 :   15f49:  vmovups %ymm2,0x20(%r11,%rbp,1)
+    0.00 :   15f50:  sub    %r13,%rdi
+    0.00 :   15f53:  add    %r13,%rbx
+    0.00 :   15f56:  mov    %rdi,%r13
+    0.00 :   15f59:  mov    %rbx,0x10(%r12)
+    0.00 :   15f5e:  jmp    16002 <lz4::decode_into+0x912>
+    0.00 :   15f63:  add    $0xffffffffffffffe0,%r10
+    0.00 :   15f67:  vmovups (%r9),%ymm1
+    0.00 :   15f6c:  vmovups (%r9,%r10,1),%ymm0
+    0.00 :   15f72:  vmovups %ymm1,(%r11)
+    0.00 :   15f77:  vmovups %ymm0,(%r11,%r10,1)
+    0.00 :   15f7d:  sub    %r13,%rdi
+    0.00 :   15f80:  add    %r13,%rbx
+    0.00 :   15f83:  mov    %rdi,%r13
+    0.00 :   15f86:  mov    %rbx,0x10(%r12)
+    0.00 :   15f8b:  jmp    16002 <lz4::decode_into+0x912>
+    0.00 :   15f8d:  movzbl (%rax,%rbx,1),%r9d
+    0.00 :   15f92:  mov    %r9b,(%rsi,%rbx,1)
+    0.00 :   15f96:  lea    0x1(%rbx),%r9
+    0.00 :   15f9a:  mov    %r9,0x10(%r12)
+    0.00 :   15f9f:  movzbl 0x1(%rax,%rbx,1),%r9d
+    0.00 :   15fa5:  mov    %r9b,0x1(%rsi,%rbx,1)
+    0.00 :   15faa:  lea    0x2(%rbx),%r9
+    0.00 :   15fae:  mov    %r9,0x10(%r12)
+    0.00 :   15fb3:  movzbl 0x2(%rax,%rbx,1),%r9d
+    0.00 :   15fb9:  mov    %r9b,0x2(%rsi,%rbx,1)
+    0.00 :   15fbe:  lea    0x3(%rbx),%r9
+    0.00 :   15fc2:  mov    %r9,0x10(%r12)
+    0.00 :   15fc7:  movzbl 0x3(%rax,%rbx,1),%r9d
+    0.00 :   15fcd:  add    $0xfffffffffffffffc,%r13
+    0.00 :   15fd1:  mov    %r9b,0x3(%rsi,%rbx,1)
+    0.00 :   15fd6:  add    $0x4,%rbx
+    0.00 :   15fda:  mov    %rbx,0x10(%r12)
+    0.00 :   15fdf:  add    $0xfffffffffffffffc,%r10
+    0.00 :   15fe3:  cmp    $0x4,%r10
+    0.00 :   15fe7:  ja     15f8d <lz4::decode_into+0x89d>
+    0.00 :   15fe9:  movzbl (%rax,%rbx,1),%r9d
+    0.00 :   15fee:  dec    %r13
+    0.00 :   15ff1:  mov    %r9b,(%rsi,%rbx,1)
+    0.00 :   15ff5:  inc    %rbx
+    0.00 :   15ff8:  mov    %rbx,0x10(%r12)
+    0.00 :   15ffd:  dec    %r10
+    0.00 :   16000:  jne    15fe9 <lz4::decode_into+0x8f9>
+    0.00 :   16002:  dec    %r13
+    0.00 :   16005:  cmp    %r8,%rbx
+    0.00 :   16008:  je     15d78 <lz4::decode_into+0x688>
+    0.00 :   1600e:  lea    (%rdx,%rbx,1),%r9
+    0.00 :   16012:  cmp    $0x10,%r9
+    0.00 :   16016:  jb     16111 <lz4::decode_into+0xa21>
+    0.00 :   1601c:  movzbl (%rax,%rbx,1),%ebp
+    0.00 :   16020:  mov    %bpl,(%rsi,%rbx,1)
+    0.00 :   16024:  inc    %rbx
+    0.00 :   16027:  mov    %rbx,0x10(%r12)
+    0.00 :   1602c:  test   %r13,%r13
+    0.00 :   1602f:  jne    16002 <lz4::decode_into+0x912>
+    0.00 :   16031:  mov    0x40(%rsp),%rsi
+    0.00 :   16036:  mov    0x50(%rsp),%rdi
+    0.00 :   1603b:  mov    0x10(%r12),%rax
+    0.00 :   16040:  test   %rsi,%rsi
+    0.00 :   16043:  je     15714 <lz4::decode_into+0x24>
+    0.00 :   16049:  lea    0x1(%rdi),%rbx
+    0.25 :   1604d:  dec    %rsi
+    0.12 :   16050:  cmp    $0x23,%rsi
+    0.00 :   16054:  jae    15730 <lz4::decode_into+0x40>
+    0.00 :   1605a:  movzbl (%rdi),%r13d
+    0.00 :   1605e:  mov    %r13,%rbp
+    0.00 :   16061:  shr    $0x4,%rbp
+    0.00 :   16065:  cmp    $0xf,%rbp
+    0.00 :   16069:  je     15763 <lz4::decode_into+0x73>
+    0.00 :   1606f:  cmp    %rsi,%rbp
+    0.00 :   16072:  ja     15714 <lz4::decode_into+0x24>
+    0.00 :   16078:  mov    %rax,%rdx
+    0.73 :   1607b:  add    %rbp,%rdx
+    0.24 :   1607e:  jb     1590e <lz4::decode_into+0x21e>
+    0.00 :   16084:  cmp    $0xffffffffffffff7f,%rdx
+    0.61 :   1608b:  ja     1590e <lz4::decode_into+0x21e>
+    0.00 :   16091:  mov    0x10(%r12),%r9
+    0.86 :   16096:  mov    %r9,%r8
+    0.00 :   16099:  sub    %rax,%r8
+    0.37 :   1609c:  lea    0x40(%rbp),%r10
+    0.00 :   160a0:  cmp    %r10,%r8
+    0.29 :   160a3:  jb     15a07 <lz4::decode_into+0x317>
+    0.00 :   160a9:  cmp    $0x10,%rbp
+    0.00 :   160ad:  jbe    15a72 <lz4::decode_into+0x382>
+    0.00 :   160b3:  mov    %rdx,%r9
+    0.12 :   160b6:  sub    %rax,%r9
+    0.00 :   160b9:  cmp    %rbp,%r9
+    0.00 :   160bc:  jne    162fe <lz4::decode_into+0xc0e>
+    0.00 :   160c2:  test   %rbp,%rbp
+    0.00 :   160c5:  je     1594a <lz4::decode_into+0x25a>
+    0.00 :   160cb:  mov    (%r12),%r8
+    0.49 :   160cf:  lea    (%rax,%r8,1),%r8
+    0.12 :   160d3:  cmp    $0x10,%r9
+    0.00 :   160d7:  ja     15b18 <lz4::decode_into+0x428>
+    0.00 :   160dd:  cmp    $0x3,%r9
+    0.00 :   160e1:  jbe    15aad <lz4::decode_into+0x3bd>
+    0.00 :   160e7:  cmp    $0x7,%r9
+    0.00 :   160eb:  jbe    15afb <lz4::decode_into+0x40b>
+    0.00 :   160f1:  add    $0xfffffffffffffff8,%r9
+    0.00 :   160f5:  mov    (%rbx),%r10
+    0.00 :   160f8:  mov    (%rbx,%r9,1),%rax
+    0.00 :   160fc:  mov    %r10,(%r8)
+    0.00 :   160ff:  mov    %rax,(%r8,%r9,1)
+    0.00 :   16103:  sub    %rbp,%rsi
+    0.00 :   16106:  jne    15953 <lz4::decode_into+0x263>
+    0.00 :   1610c:  jmp    15a99 <lz4::decode_into+0x3a9>
+    0.00 :   16111:  movzbl (%rax,%rbx,1),%ebp
+    0.00 :   16115:  mov    %bpl,(%rsi,%rbx,1)
+    0.00 :   16119:  inc    %rbx
+    0.00 :   1611c:  mov    %rbx,0x10(%r12)
+    0.00 :   16121:  test   %r13,%r13
+    0.00 :   16124:  jne    15dd5 <lz4::decode_into+0x6e5>
+    0.00 :   1612a:  mov    0x40(%rsp),%rsi
+    0.00 :   1612f:  mov    0x50(%rsp),%rdi
+    0.00 :   16134:  jmp    1603b <lz4::decode_into+0x94b>
+    0.00 :   16139:  mov    %r8,0x58(%rsp)
+    0.00 :   1613e:  mov    %rax,0x48(%rsp)
+    0.00 :   16143:  mov    %rdx,0x60(%rsp)
+    0.00 :   16148:  mov    %rsi,0x40(%rsp)
+    0.00 :   1614d:  mov    %rdi,0x50(%rsp)
+    0.00 :   16152:  lea    0x80(%rax),%rsi
+    0.00 :   16159:  lea    (%r10,%r10,1),%r9
+    0.00 :   1615d:  movabs $0x7fffffffffffffff,%rcx
+    0.00 :   16167:  cmp    %r10,%rcx
+    0.00 :   1616a:  mov    $0xffffffffffffffff,%rdx
+    0.00 :   16171:  cmovb  %rdx,%r9
+    0.00 :   16175:  mov    0x8(%r12),%r10
+    0.00 :   1617a:  cmp    %r9,%r10
+    0.00 :   1617d:  cmovb  %r10,%r9
+    0.00 :   16181:  cmp    %r9,%rsi
+    0.00 :   16184:  cmovb  %r9,%rsi
+    0.00 :   16188:  mov    %r12,%rdi
+    0.00 :   1618b:  xor    %edx,%edx
+    0.00 :   1618d:  vzeroupper
+    0.00 :   16190:  call   13860 <alloc::vec::editing::impl-Vec-T-A::resize#441b24a55bfa5042>
+    0.00 :   16195:  mov    0x58(%rsp),%r8
+    0.00 :   1619a:  mov    0x48(%rsp),%rax
+    0.00 :   1619f:  mov    0x60(%rsp),%rdx
+    0.00 :   161a4:  mov    0x40(%rsp),%rsi
+    0.00 :   161a9:  mov    0x50(%rsp),%rdi
+    0.00 :   161ae:  cmp    $0x20,%r13
+    0.00 :   161b2:  jbe    159ce <lz4::decode_into+0x2de>
+    0.00 :   161b8:  mov    (%r12),%r9
+    0.61 :   161bc:  mov    0x10(%r12),%r10
+    0.12 :   161c1:  cmp    $0x20,%r8
+    0.00 :   161c5:  jb     1620f <lz4::decode_into+0xb1f>
+    0.00 :   161c7:  cmp    %rax,%rdx
+    0.00 :   161ca:  jae    16040 <lz4::decode_into+0x950>
+    0.00 :   161d0:  neg    %r8
+    0.00 :   161d3:  lea    (%r9,%r8,1),%rcx
+    0.00 :   161d7:  vmovups (%rcx,%rdx,1),%ymm0
+    1.10 :   161dc:  vmovups %ymm0,(%r9,%rdx,1)
+    0.61 :   161e2:  vmovups 0x20(%rcx,%rdx,1),%ymm0
+    0.74 :   161e8:  vmovups %ymm0,0x20(%r9,%rdx,1)
+    0.12 :   161ef:  add    $0x40,%rdx
+    0.00 :   161f3:  cmp    %rax,%rdx
+    0.00 :   161f6:  jb     161d7 <lz4::decode_into+0xae7>
+    0.00 :   161f8:  test   %rsi,%rsi
+    0.00 :   161fb:  jne    16049 <lz4::decode_into+0x959>
+    0.00 :   16201:  jmp    15714 <lz4::decode_into+0x24>
+    0.00 :   16206:  mov    (%r12),%r9
+    0.00 :   1620a:  mov    0x10(%r12),%r10
+    0.00 :   1620f:  mov    %rsi,0x40(%rsp)
+    0.00 :   16214:  mov    %rdi,0x50(%rsp)
+    0.00 :   16219:  mov    %r9,%rdi
+    0.00 :   1621c:  mov    %r10,%rsi
+    0.00 :   1621f:  mov    %r13,%rcx
+    0.00 :   16222:  vzeroupper
+    0.00 :   16225:  call   15070 <lz4::expand>
+    0.00 :   1622a:  mov    0x40(%rsp),%rsi
+    0.00 :   1622f:  mov    0x50(%rsp),%rdi
+    0.00 :   16234:  test   %rsi,%rsi
+    0.00 :   16237:  jne    16049 <lz4::decode_into+0x959>
+    0.00 :   1623d:  jmp    15714 <lz4::decode_into+0x24>
+    0.00 :   16242:  mov    %r8,0x58(%rsp)
+    0.00 :   16247:  lea    (%rbx,%rbx,1),%rax
+    0.00 :   1624b:  cmp    $0x8,%rax
+    0.00 :   1624f:  mov    $0x8,%ecx
+    0.00 :   16254:  cmovb  %rcx,%rax
+    0.00 :   16258:  lea    0x10(%rsp),%rdi
+    0.00 :   1625d:  mov    %rbx,%rdx
+    0.00 :   16260:  mov    %rax,%rcx
+    0.00 :   16263:  mov    $0x1,%r8d
+    0.00 :   16269:  mov    %rax,0x48(%rsp)
+    0.00 :   1626e:  mov    $0x1,%r9d
+    0.00 :   16274:  vzeroupper
+    0.00 :   16277:  call   6590 <alloc::vec::buffer::resize_or_abort#860bcf57ce3e7fa5>
+    0.00 :   1627c:  mov    %rax,(%r12)
+    0.00 :   16280:  mov    0x48(%rsp),%rax
+    0.00 :   16285:  mov    %rax,0x8(%r12)
+    0.00 :   1628a:  mov    0x58(%rsp),%r8
+    0.00 :   1628f:  jmp    15cb6 <lz4::decode_into+0x5c6>
+    0.00 :   16294:  mov    %r8,0x58(%rsp)
+    0.00 :   16299:  mov    %rsi,0x40(%rsp)
+    0.00 :   1629e:  mov    %rdi,0x50(%rsp)
+    0.00 :   162a3:  lea    (%rbx,%rbx,1),%rax
+    0.00 :   162a7:  mov    $0x8,%r10d
+    0.00 :   162ad:  cmp    $0x8,%rax
+    0.00 :   162b1:  cmovb  %r10,%rax
+    0.00 :   162b5:  lea    0x10(%rsp),%rdi
+    0.00 :   162ba:  mov    %r9,%rsi
+    0.00 :   162bd:  mov    %rbx,%rdx
+    0.00 :   162c0:  mov    %rax,%rcx
+    0.00 :   162c3:  mov    $0x1,%r8d
+    0.00 :   162c9:  mov    %rax,0x48(%rsp)
+    0.00 :   162ce:  mov    $0x1,%r9d
+    0.00 :   162d4:  vzeroupper
+    0.00 :   162d7:  call   6590 <alloc::vec::buffer::resize_or_abort#860bcf57ce3e7fa5>
+    0.00 :   162dc:  mov    %rax,(%r12)
+    0.00 :   162e0:  mov    0x48(%rsp),%rax
+    0.00 :   162e5:  mov    %rax,0x8(%r12)
+    0.00 :   162ea:  mov    0x58(%rsp),%r8
+    0.00 :   162ef:  mov    0x40(%rsp),%rsi
+    0.00 :   162f4:  mov    0x50(%rsp),%rdi
+    0.00 :   162f9:  jmp    15c63 <lz4::decode_into+0x573>
+    0.00 :   162fe:  lea    -0x138c5(%rip),%rdi        # 2a40 <_table_built_in-0x860>
+    0.00 :   16305:  mov    $0x1a,%esi
+    0.00 :   1630a:  xor    %edx,%edx
+    0.00 :   1630c:  xor    %ecx,%ecx
+    0.00 :   1630e:  vzeroupper
+    0.00 :   16311:  call   ebf0 <core::panicking::abort>
+    0.00 :   16316:  ud2

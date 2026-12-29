@@ -1,0 +1,686 @@
+ Percent |	Source code & Disassembly of godec for cycles:u (760 samples, percent: local period)
+----------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      00000000004aa940 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0>:
+    0.00 :   4aa940: push   %rbp
+    0.00 :   4aa941: mov    %rsp,%rbp
+    0.00 :   4aa944: sub    $0x68,%rsp
+    0.00 :   4aa948: mov    0x78(%rsp),%rcx
+    0.00 :   4aa94d: mov    0x80(%rsp),%rdx
+    0.00 :   4aa955: add    %rcx,%rdx
+    0.00 :   4aa958: mov    0x90(%rsp),%rsi
+    0.00 :   4aa960: mov    0x98(%rsp),%r8
+    0.00 :   4aa968: test   %r8,%r8
+    0.00 :   4aa96b: je     4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4aa971: add    %rsi,%r8
+    0.00 :   4aa974: mov    %rcx,%rax
+    0.00 :   4aa977: xor    %rbx,%rbx
+    0.00 :   4aa97a: cmp    $0x20,%rdx
+    0.00 :   4aa97e: jb     4aa984 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x44>
+    0.00 :   4aa980: lea    -0x20(%rdx),%rbx
+    0.00 :   4aa984: xor    %r9,%r9
+    0.00 :   4aa987: cmp    $0x11,%r8
+    0.00 :   4aa98b: jb     4aa991 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x51>
+    0.00 :   4aa98d: lea    -0x11(%r8),%r9
+    0.00 :   4aa991: movzbq (%rsi),%rdi
+    0.00 :   4aa995: mov    %rdi,%r14
+    0.00 :   4aa998: shr    $0x4,%r14
+    0.00 :   4aa99c: cmp    $0xf0,%rdi
+    0.00 :   4aa9a3: jae    4aaa20 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xe0>
+    0.00 :   4aa9a5: cmp    %rbx,%rax
+    0.00 :   4aa9a8: jae    4aaa5e <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x11e>
+    0.00 :   4aa9ae: cmp    %r9,%rsi
+    0.00 :   4aa9b1: jae    4aaa5e <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x11e>
+    0.00 :   4aa9b7: movdqu 0x1(%rsi),%xmm0
+    0.00 :   4aa9bc: movdqu %xmm0,(%rax)
+    0.00 :   4aa9c0: add    %r14,%rax
+    0.00 :   4aa9c3: movzwq 0x1(%rsi,%r14,1),%r10
+    0.00 :   4aa9c9: lea    0x3(%rsi,%r14,1),%rsi
+    0.00 :   4aa9ce: mov    %rdi,%r14
+    0.00 :   4aa9d1: and    $0xf,%r14
+    0.00 :   4aa9d5: cmp    $0xf,%r14
+    0.00 :   4aa9d9: je     4aabc2 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x282>
+    0.00 :   4aa9df: cmp    $0x8,%r10
+    0.00 :   4aa9e3: jb     4aabc2 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x282>
+    0.00 :   4aa9e9: mov    %rax,%r11
+    0.00 :   4aa9ec: sub    %r10,%r11
+    0.00 :   4aa9ef: jb     4aabc2 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x282>
+    0.00 :   4aa9f5: cmp    %rcx,%r11
+    0.00 :   4aa9f8: jb     4aabc2 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x282>
+    0.00 :   4aa9fe: mov    (%r11),%r12
+    0.00 :   4aaa01: mov    %r12,(%rax)
+    0.00 :   4aaa04: mov    0x8(%r11),%r12
+    0.00 :   4aaa08: mov    %r12,0x8(%rax)
+    0.00 :   4aaa0c: movzwq 0x10(%r11),%r12
+    0.00 :   4aaa11: mov    %r12w,0x10(%rax)
+    0.00 :   4aaa16: lea    0x4(%rax,%r14,1),%rax
+    0.00 :   4aaa1b: jmp    4aa991 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x51>
+    0.00 :   4aaa20: inc    %rsi
+    0.00 :   4aaa23: nopw   0x0(%rax,%rax,1)
+    0.00 :   4aaa2c: nopw   0x0(%rax,%rax,1)
+    0.00 :   4aaa35: nopw   0x0(%rax,%rax,1)
+    0.00 :   4aaa3e: xchg   %ax,%ax
+    0.00 :   4aaa40: cmp    %r8,%rsi
+    0.00 :   4aaa43: jae    4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4aaa49: movzbq (%rsi),%r12
+    0.00 :   4aaa4d: inc    %rsi
+    0.00 :   4aaa50: add    %r12,%r14
+    0.00 :   4aaa53: cmp    $0xff,%r12
+    0.00 :   4aaa5a: je     4aaa40 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x100>
+    0.00 :   4aaa5c: jmp    4aaa61 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x121>
+    0.00 :   4aaa5e: inc    %rsi
+    0.00 :   4aaa61: cmp    $0x30,%r14
+    0.00 :   4aaa65: ja     4aaaa0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x160>
+    0.00 :   4aaa67: lea    0x10(%rax),%r12
+    0.00 :   4aaa6b: cmp    %rbx,%r12
+    0.00 :   4aaa6e: jae    4aaaa0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x160>
+    0.00 :   4aaa70: lea    0x30(%rsi),%r12
+    0.00 :   4aaa74: cmp    %r8,%r12
+    0.00 :   4aaa77: ja     4aaaa0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x160>
+    0.00 :   4aaa79: movdqu (%rsi),%xmm0
+    0.00 :   4aaa7d: movdqu 0x10(%rsi),%xmm1
+    0.00 :   4aaa82: movdqu 0x20(%rsi),%xmm2
+    0.00 :   4aaa87: movdqu %xmm0,(%rax)
+    0.00 :   4aaa8b: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aaa90: movdqu %xmm2,0x20(%rax)
+    0.00 :   4aaa95: add    %r14,%rsi
+    0.00 :   4aaa98: add    %r14,%rax
+    0.00 :   4aaa9b: jmp    4aab9a <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x25a>
+    0.00 :   4aaaa0: mov    %rdx,%r12
+    0.00 :   4aaaa3: sub    %rax,%r12
+    0.00 :   4aaaa6: cmp    %r12,%r14
+    0.00 :   4aaaa9: ja     4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4aaaaf: mov    %r8,%r13
+    0.00 :   4aaab2: sub    %rsi,%r13
+    0.13 :   4aaab5: cmp    %r13,%r14
+    0.00 :   4aaab8: ja     4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4aaabe: cmp    $0x100,%r14
+    0.00 :   4aaac5: jae    4ab180 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x840>
+    0.00 :   4aaacb: cmp    $0x20,%r14
+    0.00 :   4aaacf: jbe    4aab1f <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x1df>
+    0.00 :   4aaad1: mov    %rsi,%r10
+    0.00 :   4aaad4: add    %r14,%rsi
+    0.00 :   4aaad7: lea    -0x20(%r10,%r14,1),%r11
+    0.00 :   4aaadc: lea    -0x20(%rax,%r14,1),%r12
+    0.00 :   4aaae1: movdqu (%r10),%xmm0
+    0.00 :   4aaae6: movdqu 0x10(%r10),%xmm1
+    0.00 :   4aaaec: movdqu %xmm0,(%rax)
+    0.00 :   4aaaf0: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aaaf5: add    $0x20,%r10
+    0.00 :   4aaaf9: add    $0x20,%rax
+    0.00 :   4aaafd: cmp    %r12,%rax
+    0.00 :   4aab00: jb     4aaae1 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x1a1>
+    0.00 :   4aab02: mov    %r12,%rax
+    0.00 :   4aab05: movdqu (%r11),%xmm0
+    0.00 :   4aab0a: movdqu 0x10(%r11),%xmm1
+    0.00 :   4aab10: movdqu %xmm0,(%rax)
+    0.00 :   4aab14: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aab19: add    $0x20,%rax
+    0.00 :   4aab1d: jmp    4aab9a <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x25a>
+    0.00 :   4aab1f: cmp    $0x10,%r14
+    0.00 :   4aab23: jb     4aab3b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x1fb>
+    0.00 :   4aab25: movdqu (%rsi),%xmm0
+    0.00 :   4aab29: movdqu %xmm0,(%rax)
+    0.00 :   4aab2d: add    $0x10,%rsi
+    0.00 :   4aab31: add    $0x10,%rax
+    0.00 :   4aab35: sub    $0x10,%r14
+    0.00 :   4aab39: jmp    4aab1f <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x1df>
+    0.00 :   4aab3b: test   $0x8,%r14
+    0.00 :   4aab42: je     4aab52 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x212>
+    0.00 :   4aab44: mov    (%rsi),%r12
+    0.00 :   4aab47: mov    %r12,(%rax)
+    0.00 :   4aab4a: add    $0x8,%rsi
+    0.00 :   4aab4e: add    $0x8,%rax
+    0.00 :   4aab52: test   $0x4,%r14
+    0.00 :   4aab59: je     4aab69 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x229>
+    0.00 :   4aab5b: mov    (%rsi),%r12d
+    0.00 :   4aab5e: mov    %r12d,(%rax)
+    0.00 :   4aab61: add    $0x4,%rsi
+    0.00 :   4aab65: add    $0x4,%rax
+    0.00 :   4aab69: test   $0x2,%r14
+    0.00 :   4aab70: je     4aab82 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x242>
+    0.00 :   4aab72: movzwq (%rsi),%r12
+    0.00 :   4aab76: mov    %r12w,(%rax)
+    0.00 :   4aab7a: add    $0x2,%rsi
+    0.00 :   4aab7e: add    $0x2,%rax
+    0.00 :   4aab82: test   $0x1,%r14
+    0.00 :   4aab89: je     4aab9a <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x25a>
+    0.00 :   4aab8b: movzbq (%rsi),%r12
+    0.00 :   4aab8f: mov    %r12b,(%rax)
+    0.00 :   4aab92: add    $0x1,%rsi
+    0.00 :   4aab96: add    $0x1,%rax
+    0.00 :   4aab9a: mov    %rdi,%r14
+    0.00 :   4aab9d: and    $0xf,%r14
+    0.00 :   4aaba1: cmp    %r8,%rsi
+    0.00 :   4aaba4: je     4ab15a <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x81a>
+    0.00 :   4aabaa: mov    %r8,%r12
+    0.00 :   4aabad: sub    %rsi,%r12
+    0.00 :   4aabb0: cmp    $0x2,%r12
+    0.00 :   4aabb4: jb     4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4aabba: movzwq (%rsi),%r10
+    0.00 :   4aabbe: add    $0x2,%rsi
+    0.00 :   4aabc2: test   %r10,%r10
+    0.00 :   4aabc5: je     4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4aabcb: cmp    $0xf,%r14
+    0.00 :   4aabcf: jne    4aabfc <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x2bc>
+    0.00 :   4aabd1: nopw   0x0(%rax,%rax,1)
+    0.00 :   4aabda: nopw   0x0(%rax,%rax,1)
+    0.00 :   4aabe0: cmp    %r8,%rsi
+    0.13 :   4aabe3: jae    4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4aabe9: movzbq (%rsi),%r12
+    5.57 :   4aabed: inc    %rsi
+    0.27 :   4aabf0: add    %r12,%r14
+    5.16 :   4aabf3: cmp    $0xff,%r12
+    0.13 :   4aabfa: je     4aabe0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x2a0>
+    0.00 :   4aabfc: add    $0x4,%r14
+    0.00 :   4aac00: cmp    $0x20,%r14
+    0.00 :   4aac04: ja     4aac3e <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x2fe>
+    0.00 :   4aac06: cmp    $0x20,%r10
+    0.00 :   4aac0a: jb     4aac3e <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x2fe>
+    0.00 :   4aac0c: cmp    %rbx,%rax
+    0.00 :   4aac0f: jae    4aac3e <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x2fe>
+    0.00 :   4aac11: mov    %rax,%r11
+    0.00 :   4aac14: sub    %rcx,%r11
+    0.00 :   4aac17: cmp    %r10,%r11
+    0.00 :   4aac1a: jb     4aac3e <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x2fe>
+    0.00 :   4aac1c: mov    %rax,%r11
+    0.00 :   4aac1f: sub    %r10,%r11
+    0.00 :   4aac22: movdqu (%r11),%xmm0
+    0.00 :   4aac27: movdqu 0x10(%r11),%xmm1
+    0.00 :   4aac2d: movdqu %xmm0,(%rax)
+    0.00 :   4aac31: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aac36: add    %r14,%rax
+    0.00 :   4aac39: jmp    4ab151 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x811>
+    0.00 :   4aac3e: mov    %rdx,%r12
+    0.00 :   4aac41: sub    %rax,%r12
+    0.00 :   4aac44: cmp    %r12,%r14
+    0.00 :   4aac47: ja     4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4aac4d: mov    %rax,%r11
+    0.00 :   4aac50: sub    %rcx,%r11
+    0.00 :   4aac53: cmp    %r10,%r11
+    0.00 :   4aac56: jb     4ab1f1 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x8b1>
+    0.00 :   4aac5c: mov    %rax,%r11
+    0.00 :   4aac5f: sub    %r10,%r11
+    0.00 :   4aac62: cmp    $0x20,%r10
+    0.00 :   4aac66: jb     4aacc0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x380>
+    0.00 :   4aac68: cmp    $0xc0,%r14
+    0.00 :   4aac6f: jae    4aacc0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x380>
+    0.00 :   4aac71: cmp    $0x20,%r14
+    0.00 :   4aac75: jb     4aacc0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x380>
+    0.00 :   4aac77: lea    -0x20(%r11,%r14,1),%rdi
+    0.00 :   4aac7c: lea    -0x20(%rax,%r14,1),%r12
+    0.00 :   4aac81: movdqu (%r11),%xmm0
+    0.00 :   4aac86: movdqu 0x10(%r11),%xmm1
+    0.00 :   4aac8c: movdqu %xmm0,(%rax)
+    0.00 :   4aac90: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aac95: add    $0x20,%r11
+    0.00 :   4aac99: add    $0x20,%rax
+    0.00 :   4aac9d: cmp    %r12,%rax
+    0.00 :   4aaca0: jb     4aac81 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x341>
+    0.00 :   4aaca2: mov    %r12,%rax
+    0.00 :   4aaca5: movdqu (%rdi),%xmm0
+    0.00 :   4aaca9: movdqu 0x10(%rdi),%xmm1
+    0.00 :   4aacae: movdqu %xmm0,(%rax)
+    0.00 :   4aacb2: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aacb7: add    $0x20,%rax
+    0.00 :   4aacbb: jmp    4ab151 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x811>
+    0.00 :   4aacc0: movq   $0x0,0x60(%rsp)
+    0.00 :   4aacc9: lea    (%rax,%r14,1),%r13
+    0.00 :   4aaccd: sub    %r14,%r12
+    0.00 :   4aacd0: cmp    $0x20,%r12
+    0.00 :   4aacd4: jae    4aaced <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x3ad>
+    0.00 :   4aacd6: cmp    $0x60,%r14
+    0.00 :   4aacda: jb     4ab0bb <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x77b>
+    0.00 :   4aace0: sub    $0x20,%r13
+    0.00 :   4aace4: movq   $0x20,0x60(%rsp)
+    0.00 :   4aaced: cmp    $0x8,%r10
+    0.00 :   4aacf1: ja     4aad65 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x425>
+    0.00 :   4aacf3: lea    -0x1(%r10),%r12
+    0.00 :   4aacf7: test   %r10,%r12
+    0.00 :   4aacfa: jne    4aad65 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x425>
+    0.00 :   4aacfc: cmp    $0x2,%r10
+    0.00 :   4aad00: ja     4aad2c <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x3ec>
+    0.00 :   4aad02: je     4aad18 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x3d8>
+    0.00 :   4aad04: movzbq (%r11),%rdi
+    0.00 :   4aad08: movabs $0x101010101010101,%r12
+    0.00 :   4aad12: imul   %r12,%rdi
+    0.00 :   4aad16: jmp    4aad44 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x404>
+    0.00 :   4aad18: movzwq (%r11),%rdi
+    0.00 :   4aad1c: movabs $0x1000100010001,%r12
+    0.00 :   4aad26: imul   %r12,%rdi
+    0.00 :   4aad2a: jmp    4aad44 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x404>
+    0.00 :   4aad2c: cmp    $0x8,%r10
+    0.00 :   4aad30: je     4aad41 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x401>
+    0.00 :   4aad32: mov    (%r11),%edi
+    0.00 :   4aad35: mov    %rdi,%r12
+    0.00 :   4aad38: shl    $0x20,%r12
+    0.00 :   4aad3c: or     %r12,%rdi
+    0.00 :   4aad3f: jmp    4aad44 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x404>
+    0.00 :   4aad41: mov    (%r11),%rdi
+    0.00 :   4aad44: movq   %rdi,%xmm0
+    0.00 :   4aad49: punpcklqdq %xmm0,%xmm0
+    0.00 :   4aad4d: movdqu %xmm0,%xmm1
+    0.00 :   4aad51: movdqu %xmm0,%xmm2
+    0.00 :   4aad55: movdqu %xmm0,%xmm3
+    0.00 :   4aad59: mov    $0x40,%rdi
+    0.00 :   4aad60: jmp    4aaea8 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x568>
+    0.00 :   4aad65: mov    %r10,%rdi
+    0.00 :   4aad68: cmp    $0x20,%r10
+    0.00 :   4aad6c: jae    4aaf0a <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x5ca>
+    0.00 :   4aad72: cmp    $0x8,%r10
+    0.00 :   4aad76: jae    4aaddc <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x49c>
+    0.00 :   4aad78: movzbq (%r11),%r12
+    0.00 :   4aad7c: mov    %r12b,(%rax)
+    0.00 :   4aad7f: movzbq 0x1(%r11),%r12
+    0.00 :   4aad84: mov    %r12b,0x1(%rax)
+    0.00 :   4aad88: movzbq 0x2(%r11),%r12
+    0.00 :   4aad8d: mov    %r12b,0x2(%rax)
+    0.00 :   4aad91: movzbq 0x3(%r11),%r12
+    0.00 :   4aad96: mov    %r12b,0x3(%rax)
+    0.00 :   4aad9a: movzbq 0x4(%r11),%r12
+    0.00 :   4aad9f: mov    %r12b,0x4(%rax)
+    0.00 :   4aada3: movzbq 0x5(%r11),%r12
+    0.00 :   4aada8: mov    %r12b,0x5(%rax)
+    0.00 :   4aadac: movzbq 0x6(%r11),%r12
+    0.00 :   4aadb1: mov    %r12b,0x6(%rax)
+    0.00 :   4aadb5: movzbq 0x7(%r11),%r12
+    0.00 :   4aadba: mov    %r12b,0x7(%rax)
+    0.00 :   4aadbe: add    $0x8,%rax
+    0.00 :   4aadc2: cmp    $0x8,%rdi
+    0.00 :   4aadc6: jae    4aadcd <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x48d>
+    0.00 :   4aadc8: add    %r10,%rdi
+    0.00 :   4aadcb: jmp    4aadc2 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x482>
+    0.00 :   4aadcd: mov    %rax,%r11
+    0.00 :   4aadd0: sub    %rdi,%r11
+    0.00 :   4aadd3: cmp    %r13,%rax
+    0.00 :   4aadd6: jae    4ab07c <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x73c>
+    0.00 :   4aaddc: mov    %rdi,%r14
+    0.00 :   4aaddf: cmp    $0x10,%rdi
+    0.00 :   4aade3: jae    4aae08 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x4c8>
+    0.00 :   4aade5: mov    (%r11),%r12
+    0.00 :   4aade8: mov    %r12,(%rax)
+    0.00 :   4aadeb: mov    0x8(%r11),%r12
+    0.00 :   4aadef: mov    %r12,0x8(%rax)
+    0.00 :   4aadf3: add    %rdi,%rax
+    0.00 :   4aadf6: add    %rdi,%rdi
+    0.00 :   4aadf9: cmp    %r13,%rax
+    0.00 :   4aadfc: jae    4ab07c <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x73c>
+    0.00 :   4aae02: cmp    $0x10,%rdi
+    0.00 :   4aae06: jb     4aaddf <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x49f>
+    0.00 :   4aae08: movdqu (%r11),%xmm0
+    0.00 :   4aae0d: movdqu %xmm0,(%rax)
+    0.00 :   4aae11: movdqu 0x10(%r11),%xmm0
+    0.00 :   4aae17: movdqu %xmm0,0x10(%rax)
+    0.00 :   4aae1c: add    %rdi,%rax
+    0.00 :   4aae1f: add    %rdi,%rdi
+    0.00 :   4aae22: cmp    %r13,%rax
+    0.00 :   4aae25: jae    4ab07c <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x73c>
+    0.00 :   4aae2b: cmp    $0x20,%rdi
+    0.00 :   4aae2f: jb     4aae08 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x4c8>
+    0.00 :   4aae31: mov    %r13,%r12
+    0.00 :   4aae34: sub    %rax,%r12
+    0.00 :   4aae37: cmp    $0x80,%r12
+    0.00 :   4aae3e: jb     4ab05b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x71b>
+    0.00 :   4aae44: movdqu (%r11),%xmm0
+    0.00 :   4aae49: movdqu 0x10(%r11),%xmm1
+    0.00 :   4aae4f: movdqu %xmm0,(%rax)
+    0.00 :   4aae53: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aae58: movdqu 0x20(%r11),%xmm0
+    0.00 :   4aae5e: movdqu 0x30(%r11),%xmm1
+    0.00 :   4aae64: movdqu %xmm0,0x20(%rax)
+    0.00 :   4aae69: movdqu %xmm1,0x30(%rax)
+    0.00 :   4aae6e: add    %rdi,%rax
+    0.00 :   4aae71: movdqu (%r11),%xmm0
+    0.00 :   4aae76: movdqu 0x10(%r11),%xmm1
+    0.00 :   4aae7c: movdqu 0x20(%r11),%xmm2
+    0.00 :   4aae82: movdqu 0x30(%r11),%xmm3
+    0.00 :   4aae88: cmp    $0x20,%rdi
+    0.00 :   4aae8c: jne    4aae93 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x553>
+    0.00 :   4aae8e: add    %rdi,%rdi
+    0.00 :   4aae91: jmp    4aaea8 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x568>
+    0.00 :   4aae93: cmp    $0x30,%rdi
+    0.00 :   4aae97: je     4aaea8 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x568>
+    0.00 :   4aae99: lea    (%rdi,%r14,1),%r12
+    0.00 :   4aae9d: cmp    $0x40,%r12
+    0.00 :   4aaea1: ja     4aaea8 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x568>
+    0.00 :   4aaea3: mov    %r12,%rdi
+    0.00 :   4aaea6: jmp    4aae93 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x553>
+    0.00 :   4aaea8: lea    -0x20(%r13),%r12
+    0.00 :   4aaeac: cmp    $0x30,%rdi
+    0.00 :   4aaeb0: je     4aaf03 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x5c3>
+    0.00 :   4aaeb2: jmp    4aaed6 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x596>
+    0.00 :   4aaeb4: nopw   0x0(%rax,%rax,1)
+    0.00 :   4aaebd: nopl   (%rax)
+    0.00 :   4aaec0: movdqu %xmm0,(%rax)
+    0.00 :   4aaec4: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aaec9: movdqu %xmm2,0x20(%rax)
+    0.00 :   4aaece: movdqu %xmm3,0x30(%rax)
+    0.00 :   4aaed3: add    %rdi,%rax
+    0.00 :   4aaed6: cmp    %r12,%rax
+    0.00 :   4aaed9: jbe    4aaec0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x580>
+    0.00 :   4aaedb: cmp    %r13,%rax
+    0.00 :   4aaede: jae    4ab07c <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x73c>
+    0.00 :   4aaee4: movdqu %xmm0,(%rax)
+    0.00 :   4aaee8: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aaeed: jmp    4ab07c <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x73c>
+    0.00 :   4aaef2: movdqu %xmm0,(%rax)
+    0.00 :   4aaef6: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aaefb: movdqu %xmm2,0x20(%rax)
+    0.00 :   4aaf00: add    %rdi,%rax
+    0.00 :   4aaf03: cmp    %r12,%rax
+    0.00 :   4aaf06: jbe    4aaef2 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x5b2>
+    0.00 :   4aaf08: jmp    4aaedb <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x59b>
+    0.00 :   4aaf0a: mov    %r13,%r12
+    0.00 :   4aaf0d: sub    %rax,%r12
+    0.00 :   4aaf10: cmp    $0x40,%rdi
+    0.00 :   4aaf14: jae    4aafb9 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x679>
+    0.00 :   4aaf1a: cmp    $0xc0,%r12
+    0.00 :   4aaf21: jb     4ab05b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x71b>
+    0.00 :   4aaf27: movdqu (%r11),%xmm0
+    0.00 :   4aaf2c: movdqu 0x10(%r11),%xmm1
+    0.00 :   4aaf32: movdqu %xmm0,(%rax)
+    0.00 :   4aaf36: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aaf3b: movdqu 0x20(%r11),%xmm0
+    0.00 :   4aaf41: movdqu 0x30(%r11),%xmm1
+    0.00 :   4aaf47: movdqu %xmm0,0x20(%rax)
+    0.00 :   4aaf4c: movdqu %xmm1,0x30(%rax)
+    0.00 :   4aaf51: add    %rdi,%rax
+    0.00 :   4aaf54: add    %rdi,%rdi
+    0.00 :   4aaf57: movdqu (%r11),%xmm0
+    0.00 :   4aaf5c: movdqu 0x10(%r11),%xmm1
+    0.00 :   4aaf62: movdqu %xmm0,(%rax)
+    0.00 :   4aaf66: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aaf6b: movdqu 0x20(%r11),%xmm0
+    0.00 :   4aaf71: movdqu 0x30(%r11),%xmm1
+    0.00 :   4aaf77: movdqu %xmm0,0x20(%rax)
+    0.00 :   4aaf7c: movdqu %xmm1,0x30(%rax)
+    0.00 :   4aaf81: movdqu 0x40(%r11),%xmm0
+    0.00 :   4aaf87: movdqu 0x50(%r11),%xmm1
+    0.00 :   4aaf8d: movdqu %xmm0,0x40(%rax)
+    0.00 :   4aaf92: movdqu %xmm1,0x50(%rax)
+    0.00 :   4aaf97: movdqu 0x60(%r11),%xmm0
+    0.00 :   4aaf9d: movdqu 0x70(%r11),%xmm1
+    0.00 :   4aafa3: movdqu %xmm0,0x60(%rax)
+    0.00 :   4aafa8: movdqu %xmm1,0x70(%rax)
+    0.00 :   4aafad: add    %rdi,%rax
+    0.00 :   4aafb0: add    %rdi,%rdi
+    0.00 :   4aafb3: mov    %r13,%r12
+    0.00 :   4aafb6: sub    %rax,%r12
+    0.00 :   4aafb9: cmp    $0x400,%r12
+    0.00 :   4aafc0: jb     4ab05b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x71b>
+    0.00 :   4aafc6: cmp    $0x200,%rdi
+    0.00 :   4aafcd: jae    4ab00c <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x6cc>
+    0.00 :   4aafcf: lea    0x200(%rax),%r12
+    0.00 :   4aafd6: movdqu (%r11),%xmm0
+    0.00 :   4aafdb: movdqu 0x10(%r11),%xmm1
+    0.00 :   4aafe1: movdqu %xmm0,(%rax)
+    0.00 :   4aafe5: movdqu %xmm1,0x10(%rax)
+    0.00 :   4aafea: add    $0x20,%r11
+    0.00 :   4aafee: add    $0x20,%rax
+    0.00 :   4aaff2: cmp    %r12,%rax
+    0.00 :   4aaff5: jb     4aafd6 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x696>
+    0.00 :   4aaff7: mov    %rdi,%r12
+    0.00 :   4aaffa: add    %r12,%rdi
+    0.00 :   4aaffd: cmp    $0x200,%rdi
+    0.00 :   4ab004: jb     4aaffa <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x6ba>
+    0.00 :   4ab006: mov    %rax,%r11
+    0.00 :   4ab009: sub    %rdi,%r11
+    0.00 :   4ab00c: cmpb   $0x0,0x108d92(%rip)        # 5b3da5 <github.com/pierrec/lz4/v4/internal/lz4block.hasAVX2>
+    0.00 :   4ab013: jne    4ab387 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xa47>
+    0.00 :   4ab019: mov    %r13,%r12
+    0.00 :   4ab01c: sub    %rax,%r12
+    0.00 :   4ab01f: movdqu (%r11),%xmm0
+    0.00 :   4ab024: movdqu 0x10(%r11),%xmm1
+    0.00 :   4ab02a: movdqu 0x20(%r11),%xmm2
+    0.00 :   4ab030: movdqu 0x30(%r11),%xmm3
+    0.00 :   4ab036: movdqu %xmm0,(%rax)
+    0.00 :   4ab03a: movdqu %xmm1,0x10(%rax)
+    0.00 :   4ab03f: movdqu %xmm2,0x20(%rax)
+    0.00 :   4ab044: movdqu %xmm3,0x30(%rax)
+    0.00 :   4ab049: add    $0x40,%r11
+    0.00 :   4ab04d: add    $0x40,%rax
+    0.00 :   4ab051: sub    $0x40,%r12
+    0.00 :   4ab055: cmp    $0x40,%r12
+    0.00 :   4ab059: jae    4ab01f <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x6df>
+    0.00 :   4ab05b: movdqu (%r11),%xmm0
+    0.27 :   4ab060: movdqu 0x10(%r11),%xmm1
+    0.00 :   4ab066: movdqu %xmm0,(%rax)
+    0.00 :   4ab06a: movdqu %xmm1,0x10(%rax)
+    0.00 :   4ab06f: add    $0x20,%r11
+    0.00 :   4ab073: add    $0x20,%rax
+    0.00 :   4ab077: cmp    %r13,%rax
+    0.00 :   4ab07a: jb     4ab05b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x71b>
+    0.00 :   4ab07c: mov    %r13,%rax
+    0.00 :   4ab07f: mov    0x60(%rsp),%r14
+    0.13 :   4ab084: test   %r14,%r14
+    0.00 :   4ab087: je     4ab151 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x811>
+    0.00 :   4ab08d: cmp    $0x20,%r10
+    0.00 :   4ab091: jae    4ab098 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x758>
+    0.00 :   4ab093: add    %r10,%r10
+    0.00 :   4ab096: jmp    4ab08d <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x74d>
+    0.00 :   4ab098: mov    %rax,%r11
+    0.00 :   4ab09b: sub    %r10,%r11
+    0.00 :   4ab09e: movdqu (%r11),%xmm0
+    0.00 :   4ab0a3: movdqu 0x10(%r11),%xmm1
+    0.00 :   4ab0a9: movdqu %xmm0,(%rax)
+    0.00 :   4ab0ad: movdqu %xmm1,0x10(%rax)
+    0.00 :   4ab0b2: add    $0x20,%rax
+    0.00 :   4ab0b6: jmp    4ab151 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x811>
+    0.00 :   4ab0bb: cmp    $0x10,%r10
+    0.00 :   4ab0bf: jae    4ab0d5 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x795>
+    0.00 :   4ab0c1: movzbq (%r11),%r12
+    0.00 :   4ab0c5: mov    %r12b,(%rax)
+    0.00 :   4ab0c8: inc    %r11
+    0.00 :   4ab0cb: inc    %rax
+    0.00 :   4ab0ce: dec    %r14
+    0.00 :   4ab0d1: jne    4ab0c1 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x781>
+    0.00 :   4ab0d3: jmp    4ab151 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x811>
+    0.00 :   4ab0d5: cmp    $0x10,%r14
+    0.00 :   4ab0d9: jb     4ab0f2 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x7b2>
+    0.00 :   4ab0db: movdqu (%r11),%xmm0
+    0.00 :   4ab0e0: movdqu %xmm0,(%rax)
+    0.00 :   4ab0e4: add    $0x10,%r11
+    0.00 :   4ab0e8: add    $0x10,%rax
+    0.00 :   4ab0ec: sub    $0x10,%r14
+    0.00 :   4ab0f0: jmp    4ab0d5 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x795>
+    0.00 :   4ab0f2: test   $0x8,%r14
+    0.00 :   4ab0f9: je     4ab109 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x7c9>
+    0.00 :   4ab0fb: mov    (%r11),%r12
+    0.00 :   4ab0fe: mov    %r12,(%rax)
+    0.00 :   4ab101: add    $0x8,%r11
+    0.00 :   4ab105: add    $0x8,%rax
+    0.00 :   4ab109: test   $0x4,%r14
+    0.00 :   4ab110: je     4ab120 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x7e0>
+    0.00 :   4ab112: mov    (%r11),%r12d
+    0.00 :   4ab115: mov    %r12d,(%rax)
+    0.00 :   4ab118: add    $0x4,%r11
+    0.00 :   4ab11c: add    $0x4,%rax
+    0.00 :   4ab120: test   $0x2,%r14
+    0.00 :   4ab127: je     4ab139 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x7f9>
+    0.00 :   4ab129: movzwq (%r11),%r12
+    0.00 :   4ab12d: mov    %r12w,(%rax)
+    0.00 :   4ab131: add    $0x2,%r11
+    0.00 :   4ab135: add    $0x2,%rax
+    0.00 :   4ab139: test   $0x1,%r14
+    0.00 :   4ab140: je     4ab151 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x811>
+    0.00 :   4ab142: movzbq (%r11),%r12
+    0.00 :   4ab146: mov    %r12b,(%rax)
+    0.00 :   4ab149: add    $0x1,%r11
+    0.00 :   4ab14d: add    $0x1,%rax
+    0.00 :   4ab151: cmp    %r8,%rsi
+    0.00 :   4ab154: jb     4aa991 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x51>
+    0.00 :   4ab15a: sub    %rcx,%rax
+    0.00 :   4ab15d: mov    %rax,0xc0(%rsp)
+    0.00 :   4ab165: add    $0x68,%rsp
+    0.00 :   4ab169: pop    %rbp
+    0.00 :   4ab16a: ret
+    0.00 :   4ab16b: mov    $0xffffffffffffffff,%r12
+    0.00 :   4ab172: mov    %r12,0xc0(%rsp)
+    0.00 :   4ab17a: add    $0x68,%rsp
+    0.00 :   4ab17e: pop    %rbp
+    0.00 :   4ab17f: ret
+    0.00 :   4ab180: mov    %rsi,%r11
+    0.00 :   4ab183: add    %r14,%rsi
+    0.00 :   4ab186: mov    %rax,(%rsp)
+    0.00 :   4ab18a: mov    %r11,0x8(%rsp)
+    0.00 :   4ab18f: mov    %r14,0x10(%rsp)
+    0.00 :   4ab194: add    %r14,%rax
+    0.00 :   4ab197: mov    %rdi,0x18(%rsp)
+    0.00 :   4ab19c: mov    %rax,0x20(%rsp)
+    0.00 :   4ab1a1: mov    %rcx,0x28(%rsp)
+    0.00 :   4ab1a6: mov    %rdx,0x30(%rsp)
+    0.00 :   4ab1ab: mov    %rbx,0x38(%rsp)
+    0.00 :   4ab1b0: mov    %rsi,0x40(%rsp)
+    0.00 :   4ab1b5: mov    %r8,0x48(%rsp)
+    0.00 :   4ab1ba: mov    %r9,0x50(%rsp)
+    0.00 :   4ab1bf: call   4779a0 <runtime.memmove.abi0>
+    0.00 :   4ab1c4: mov    0x18(%rsp),%rdi
+    0.00 :   4ab1c9: mov    0x20(%rsp),%rax
+    0.00 :   4ab1ce: mov    0x28(%rsp),%rcx
+    0.00 :   4ab1d3: mov    0x30(%rsp),%rdx
+    0.00 :   4ab1d8: mov    0x38(%rsp),%rbx
+    0.00 :   4ab1dd: mov    0x40(%rsp),%rsi
+    0.00 :   4ab1e2: mov    0x48(%rsp),%r8
+    0.00 :   4ab1e7: mov    0x50(%rsp),%r9
+    0.00 :   4ab1ec: jmp    4aab9a <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x25a>
+    0.00 :   4ab1f1: mov    %r10,%rdi
+    0.00 :   4ab1f4: sub    %r11,%rdi
+    0.00 :   4ab1f7: mov    0xb0(%rsp),%r12
+    0.00 :   4ab1ff: cmp    %r12,%rdi
+    0.00 :   4ab202: ja     4ab16b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x82b>
+    0.00 :   4ab208: mov    0xa8(%rsp),%r11
+    0.00 :   4ab210: add    %r12,%r11
+    0.00 :   4ab213: sub    %rdi,%r11
+    0.00 :   4ab216: xor    %r10,%r10
+    0.00 :   4ab219: cmp    %rdi,%r14
+    0.00 :   4ab21c: jbe    4ab227 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x8e7>
+    0.00 :   4ab21e: mov    %r14,%r10
+    0.00 :   4ab221: sub    %rdi,%r10
+    0.00 :   4ab224: mov    %rdi,%r14
+    0.00 :   4ab227: cmp    $0x20,%r14
+    0.00 :   4ab22b: jb     4ab2eb <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x9ab>
+    0.00 :   4ab231: cmp    $0x100,%r14
+    0.00 :   4ab238: jae    4ab283 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x943>
+    0.00 :   4ab23a: lea    -0x20(%r11,%r14,1),%rdi
+    0.00 :   4ab23f: lea    -0x20(%rax,%r14,1),%r12
+    0.00 :   4ab244: movdqu (%r11),%xmm0
+    0.00 :   4ab249: movdqu 0x10(%r11),%xmm1
+    0.00 :   4ab24f: movdqu %xmm0,(%rax)
+    0.00 :   4ab253: movdqu %xmm1,0x10(%rax)
+    0.00 :   4ab258: add    $0x20,%r11
+    0.00 :   4ab25c: add    $0x20,%rax
+    0.00 :   4ab260: cmp    %r12,%rax
+    0.00 :   4ab263: jb     4ab244 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x904>
+    0.00 :   4ab265: mov    %r12,%rax
+    0.00 :   4ab268: movdqu (%rdi),%xmm0
+    0.00 :   4ab26c: movdqu 0x10(%rdi),%xmm1
+    0.00 :   4ab271: movdqu %xmm0,(%rax)
+    0.00 :   4ab275: movdqu %xmm1,0x10(%rax)
+    0.00 :   4ab27a: add    $0x20,%rax
+    0.00 :   4ab27e: jmp    4ab367 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xa27>
+    0.00 :   4ab283: mov    %rax,(%rsp)
+    0.00 :   4ab287: mov    %r11,0x8(%rsp)
+    0.00 :   4ab28c: mov    %r14,0x10(%rsp)
+    0.00 :   4ab291: add    %r14,%rax
+    0.00 :   4ab294: mov    %r10,0x18(%rsp)
+    0.00 :   4ab299: mov    %rax,0x20(%rsp)
+    0.00 :   4ab29e: mov    %rcx,0x28(%rsp)
+    0.00 :   4ab2a3: mov    %rdx,0x30(%rsp)
+    0.00 :   4ab2a8: mov    %rbx,0x38(%rsp)
+    0.00 :   4ab2ad: mov    %rsi,0x40(%rsp)
+    0.00 :   4ab2b2: mov    %r8,0x48(%rsp)
+    0.00 :   4ab2b7: mov    %r9,0x50(%rsp)
+    0.00 :   4ab2bc: call   4779a0 <runtime.memmove.abi0>
+    0.00 :   4ab2c1: mov    0x18(%rsp),%r10
+    0.00 :   4ab2c6: mov    0x20(%rsp),%rax
+    0.00 :   4ab2cb: mov    0x28(%rsp),%rcx
+    0.00 :   4ab2d0: mov    0x30(%rsp),%rdx
+    0.00 :   4ab2d5: mov    0x38(%rsp),%rbx
+    0.00 :   4ab2da: mov    0x40(%rsp),%rsi
+    0.00 :   4ab2df: mov    0x48(%rsp),%r8
+    0.00 :   4ab2e4: mov    0x50(%rsp),%r9
+    0.00 :   4ab2e9: jmp    4ab367 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xa27>
+    0.00 :   4ab2eb: cmp    $0x10,%r14
+    0.00 :   4ab2ef: jb     4ab308 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x9c8>
+    0.00 :   4ab2f1: movdqu (%r11),%xmm0
+    0.00 :   4ab2f6: movdqu %xmm0,(%rax)
+    0.00 :   4ab2fa: add    $0x10,%r11
+    0.00 :   4ab2fe: add    $0x10,%rax
+    0.00 :   4ab302: sub    $0x10,%r14
+    0.00 :   4ab306: jmp    4ab2eb <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x9ab>
+    0.00 :   4ab308: test   $0x8,%r14
+    0.00 :   4ab30f: je     4ab31f <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x9df>
+    0.00 :   4ab311: mov    (%r11),%r12
+    0.00 :   4ab314: mov    %r12,(%rax)
+    0.00 :   4ab317: add    $0x8,%r11
+    0.00 :   4ab31b: add    $0x8,%rax
+    0.00 :   4ab31f: test   $0x4,%r14
+    0.00 :   4ab326: je     4ab336 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x9f6>
+    0.00 :   4ab328: mov    (%r11),%r12d
+    0.00 :   4ab32b: mov    %r12d,(%rax)
+    0.00 :   4ab32e: add    $0x4,%r11
+    0.00 :   4ab332: add    $0x4,%rax
+    0.00 :   4ab336: test   $0x2,%r14
+    0.00 :   4ab33d: je     4ab34f <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xa0f>
+    0.00 :   4ab33f: movzwq (%r11),%r12
+    0.00 :   4ab343: mov    %r12w,(%rax)
+    0.00 :   4ab347: add    $0x2,%r11
+    0.00 :   4ab34b: add    $0x2,%rax
+    0.00 :   4ab34f: test   $0x1,%r14
+    0.00 :   4ab356: je     4ab367 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xa27>
+    0.00 :   4ab358: movzbq (%r11),%r12
+    0.00 :   4ab35c: mov    %r12b,(%rax)
+    0.00 :   4ab35f: add    $0x1,%r11
+    0.00 :   4ab363: add    $0x1,%rax
+    0.00 :   4ab367: mov    %r10,%r14
+    0.00 :   4ab36a: test   %r14,%r14
+    0.00 :   4ab36d: je     4ab151 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x811>
+    0.00 :   4ab373: mov    %rcx,%r11
+    0.00 :   4ab376: mov    %rax,%r10
+    0.00 :   4ab379: sub    %rcx,%r10
+    0.00 :   4ab37c: mov    %rdx,%r12
+    0.00 :   4ab37f: sub    %rax,%r12
+    0.00 :   4ab382: jmp    4aac62 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x322>
+    0.00 :   4ab387: mov    %rax,%rdi
+    0.00 :   4ab38a: mov    %r13,%r12
+    0.00 :   4ab38d: sub    %rax,%r12
+    0.00 :   4ab390: cmp    $0xc000,%r12
+    0.00 :   4ab397: jb     4ab3c0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xa80>
+    0.00 :   4ab399: cmpb   $0x0,0x108a06(%rip)        # 5b3da6 <github.com/pierrec/lz4/v4/internal/lz4block.hasPrefetchW>
+    0.00 :   4ab3a0: jne    4ab400 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xac0>
+    0.00 :   4ab3a2: nopw   0x0(%rax,%rax,1)
+    0.00 :   4ab3ab: nopw   0x0(%rax,%rax,1)
+    0.00 :   4ab3b4: nopw   0x0(%rax,%rax,1)
+    0.00 :   4ab3bd: nopl   (%rax)
+    0.00 :   4ab3c0: vmovdqu (%r11),%ymm0
+    0.00 :   4ab3c5: vmovdqu 0x20(%r11),%ymm1
+    0.00 :   4ab3cb: vmovdqu %ymm0,(%rdi)
+    0.00 :   4ab3cf: vmovdqu %ymm1,0x20(%rdi)
+    0.00 :   4ab3d4: add    $0x40,%r11
+    0.00 :   4ab3d8: add    $0x40,%rdi
+    0.00 :   4ab3dc: sub    $0x40,%r12
+    0.00 :   4ab3e0: cmp    $0x40,%r12
+    0.00 :   4ab3e4: jae    4ab3c0 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xa80>
+    0.00 :   4ab3e6: vzeroupper
+    0.00 :   4ab3e9: mov    %rdi,%rax
+    0.00 :   4ab3ec: jmp    4ab05b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x71b>
+    0.00 :   4ab3f1: nopw   0x0(%rax,%rax,1)
+    0.00 :   4ab3fa: nopw   0x0(%rax,%rax,1)
+    0.00 :   4ab400: prefetchw 0x200(%rdi)
+    3.19 :   4ab407: vmovdqu (%r11),%ymm0
+   22.38 :   4ab40c: vmovdqu 0x20(%r11),%ymm1
+   19.90 :   4ab412: vmovdqu %ymm0,(%rdi)
+   19.83 :   4ab416: vmovdqu %ymm1,0x20(%rdi)
+   18.16 :   4ab41b: add    $0x40,%r11
+    0.93 :   4ab41f: add    $0x40,%rdi
+    1.58 :   4ab423: sub    $0x40,%r12
+    0.66 :   4ab427: cmp    $0x40,%r12
+    1.59 :   4ab42b: jae    4ab400 <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0xac0>
+    0.00 :   4ab42d: vzeroupper
+    0.00 :   4ab430: mov    %rdi,%rax
+    0.00 :   4ab433: jmp    4ab05b <github.com/pierrec/lz4/v4/internal/lz4block.decodeBlock.abi0+0x71b>
+    0.00 :   4ab438: nopl   0x0(%rax,%rax,1)

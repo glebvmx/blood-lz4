@@ -1,0 +1,5 @@
+decoder,workload,samples,perf_report_samples,lost_samples,runner_leaf_samples,runner_leaf_pct,flame_svg,folded
+blood,json,1205,1K,0,1183,98.174,flame/blood-json.svg,flame/blood-json.folded
+blood,logs,1114,1K,0,1092,98.025,flame/blood-logs.svg,flame/blood-logs.folded
+blood,repetitive,1244,1K,0,1213,97.508,flame/blood-repetitive.svg,flame/blood-repetitive.folded
+blood,silesia,1070,1K,0,993,92.804,flame/blood-silesia.svg,flame/blood-silesia.folded

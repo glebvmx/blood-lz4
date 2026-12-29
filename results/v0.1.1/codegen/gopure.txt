@@ -1,0 +1,587 @@
+TEXT github.com/pierrec/lz4/v4/internal/lz4block.decodeBlockGo(SB) github.com/pierrec/lz4/v4@v4.2.0/internal/lz4block/decode_go.go
+  decode_go.go:12	0x4aa7c0		4c8d6424d0		LEAQ -0x30(SP), R12
+  decode_go.go:12	0x4aa7c5		4d3b6610		CMPQ R12, 0x10(R14)
+  decode_go.go:12	0x4aa7c9		0f86f3070000		JBE 0x4aafc2
+  decode_go.go:12	0x4aa7cf		55			PUSHQ BP
+  decode_go.go:12	0x4aa7d0		4889e5			MOVQ SP, BP
+  decode_go.go:12	0x4aa7d3		4881eca8000000		SUBQ $0xa8, SP
+  decode_go.go:12	0x4aa7da		48898424b8000000	MOVQ AX, 0xb8(SP)
+  decode_go.go:12	0x4aa7e2		4889bc24d0000000	MOVQ DI, 0xd0(SP)
+  decode_go.go:12	0x4aa7ea		4c898c24e8000000	MOVQ R9, 0xe8(SP)
+  decode_go.go:12	0x4aa7f2		66440fd6bc24a0000000	MOVQ X15, 0xa0(SP)
+  decode_go.go:12	0x4aa7fc		c644241f00		MOVB $0x0, 0x1f(SP)
+  decode_go.go:12	0x4aa801		48c744242800000000	MOVQ $0x0, 0x28(SP)
+  decode_go.go:19	0x4aa80a		4885f6			TESTQ SI, SI
+  decode_go.go:19	0x4aa80d		746f			JE 0x4aa87e
+  decode_go.go:14	0x4aa80f		4c899c24f8000000	MOVQ R11, 0xf8(SP)
+  decode_go.go:14	0x4aa817		4c899424f0000000	MOVQ R10, 0xf0(SP)
+  decode_go.go:14	0x4aa81f		4c898c24e8000000	MOVQ R9, 0xe8(SP)
+  decode_go.go:14	0x4aa827		4889b424d8000000	MOVQ SI, 0xd8(SP)
+  decode_go.go:14	0x4aa82f		4889bc24d0000000	MOVQ DI, 0xd0(SP)
+  decode_go.go:14	0x4aa837		48899c24c0000000	MOVQ BX, 0xc0(SP)
+  decode_go.go:14	0x4aa83f		48898424b8000000	MOVQ AX, 0xb8(SP)
+  decode_go.go:23	0x4aa847		4c8d05f2070000		LEAQ github.com/pierrec/lz4/v4/internal/lz4block.decodeBlockGo.func1(SB), R8
+  decode_go.go:23	0x4aa84e		4c89842490000000	MOVQ R8, 0x90(SP)
+  decode_go.go:23	0x4aa856		4c8d442428		LEAQ 0x28(SP), R8
+  decode_go.go:23	0x4aa85b		4c89842498000000	MOVQ R8, 0x98(SP)
+  decode_go.go:23	0x4aa863		4c8d842490000000	LEAQ 0x90(SP), R8
+  decode_go.go:23	0x4aa86b		4c898424a0000000	MOVQ R8, 0xa0(SP)
+  decode_go.go:23	0x4aa873		c644241f01		MOVB $0x1, 0x1f(SP)
+  decode_go.go:23	0x4aa878		31c9			XORL CX, CX
+  decode_go.go:23	0x4aa87a		31d2			XORL DX, DX
+  decode_go.go:30	0x4aa87c		eb22			JMP 0x4aa8a0
+  decode_go.go:20	0x4aa87e		48c7442428feffffff	MOVQ $-0x2, 0x28(SP)
+  decode_go.go:20	0x4aa887		48c7c0feffffff		MOVQ $-0x2, AX
+  decode_go.go:20	0x4aa88e		4881c4a8000000		ADDQ $0xa8, SP
+  decode_go.go:20	0x4aa895		5d			POPQ BP
+  decode_go.go:20	0x4aa896		c3			RET
+  decode_go.go:30	0x4aa897		4c89e9			MOVQ R13, CX
+  decode_go.go:81	0x4aa89a		4c89c2			MOVQ R8, DX
+  decode_go.go:81	0x4aa89d		0f1f00			NOPL 0(AX)
+  decode_go.go:30	0x4aa8a0		4839ce			CMPQ SI, CX
+  decode_go.go:30	0x4aa8a3		0f860a030000		JBE 0x4aabb3
+  decode_go.go:32	0x4aa8a9		440fb6040f		MOVZX 0(DI)(CX*1), R8
+  decode_go.go:36	0x4aa8ae		4d89c4			MOVQ R8, R12
+  decode_go.go:36	0x4aa8b1		49c1e804		SHRQ $0x4, R8
+  decode_go.go:33	0x4aa8b5		4c8d6901		LEAQ 0x1(CX), R13
+  decode_go.go:36	0x4aa8b9		4d85c0			TESTQ R8, R8
+  decode_go.go:36	0x4aa8bc		7616			JBE 0x4aa8d4
+  decode_go.go:36	0x4aa8be		6690			NOPW
+  decode_go.go:37	0x4aa8c0		4983f80f		CMPQ R8, $0xf
+  decode_go.go:37	0x4aa8c4		0f85fd040000		JNE 0x4aadc7
+  decode_go.go:37	0x4aa8ca		b90f000000		MOVL $0xf, CX
+  decode_go.go:37	0x4aa8cf		e97f060000		JMP 0x4aaf53
+  decode_go.go:63	0x4aa8d4		4c39ee			CMPQ SI, R13
+  decode_go.go:63	0x4aa8d7		0f86d6020000		JBE 0x4aabb3
+  decode_go.go:70	0x4aa8dd		4889f1			MOVQ SI, CX
+  decode_go.go:70	0x4aa8e0		4c29e9			SUBQ R13, CX
+  decode_go.go:70	0x4aa8e3		4989c8			MOVQ CX, R8
+  decode_go.go:70	0x4aa8e6		49f7d8			NEGQ R8
+  decode_go.go:70	0x4aa8e9		49c1f83f		SARQ $0x3f, R8
+  decode_go.go:70	0x4aa8ed		4d21e8			ANDQ R13, R8
+  decode_go.go:130	0x4aa8f0		90			NOPL
+  binary.go:70		0x4aa8f1		4883f901		CMPQ CX, $0x1
+  binary.go:70		0x4aa8f5		0f86c2040000		JBE 0x4aadbd
+  binary.go:71		0x4aa8fb		460fb70407		MOVZX 0(DI)(R8*1), R8
+  decode_go.go:71	0x4aa900		4d85c0			TESTQ R8, R8
+  decode_go.go:71	0x4aa903		0f84cf020000		JE 0x4aabd8
+  decode_go.go:68	0x4aa909		4183e40f		ANDL $0xf, R12
+  decode_go.go:68	0x4aa90d		4d8d7c2404		LEAQ 0x4(R12), R15
+  decode_go.go:74	0x4aa912		4983c502		ADDQ $0x2, R13
+  decode_go.go:74	0x4aa916		660f1f840000000000	NOPW 0(AX)(AX*1)
+  decode_go.go:74	0x4aa91f		90			NOPL
+  decode_go.go:76	0x4aa920		4983ff10		CMPQ R15, $0x10
+  decode_go.go:76	0x4aa924		0f877b000000		JA 0x4aa9a5
+  decode_go.go:80	0x4aa92a		4d39f8			CMPQ R8, R15
+  decode_go.go:80	0x4aa92d		0f8282000000		JB 0x4aa9b5
+  decode_go.go:80	0x4aa933		4c39c2			CMPQ DX, R8
+  decode_go.go:80	0x4aa936		0f8679000000		JBE 0x4aa9b5
+  decode_go.go:80	0x4aa93c		488d4a10		LEAQ 0x10(DX), CX
+  decode_go.go:80	0x4aa940		4839cb			CMPQ BX, CX
+  decode_go.go:80	0x4aa943		7270			JB 0x4aa9b5
+  decode_go.go:81	0x4aa945		4989d7			MOVQ DX, R15
+  decode_go.go:81	0x4aa948		4c29c2			SUBQ R8, DX
+  decode_go.go:82	0x4aa94b		4939cf			CMPQ R15, CX
+  decode_go.go:82	0x4aa94e		0f8761040000		JA 0x4aadb5
+  decode_go.go:82	0x4aa954		4d89f8			MOVQ R15, R8
+  decode_go.go:82	0x4aa957		4929df			SUBQ BX, R15
+  decode_go.go:82	0x4aa95a		49c1ff3f		SARQ $0x3f, R15
+  decode_go.go:82	0x4aa95e		4d21c7			ANDQ R8, R15
+  decode_go.go:82	0x4aa961		488d4a10		LEAQ 0x10(DX), CX
+  decode_go.go:82	0x4aa965		4901c7			ADDQ AX, R15
+  decode_go.go:82	0x4aa968		4839cb			CMPQ BX, CX
+  decode_go.go:82	0x4aa96b		0f823c040000		JB 0x4aadad
+  decode_go.go:82	0x4aa971		4839ca			CMPQ DX, CX
+  decode_go.go:82	0x4aa974		0f872b040000		JA 0x4aada5
+  decode_go.go:82	0x4aa97a		4889d1			MOVQ DX, CX
+  decode_go.go:82	0x4aa97d		4829da			SUBQ BX, DX
+  decode_go.go:82	0x4aa980		48c1fa3f		SARQ $0x3f, DX
+  decode_go.go:82	0x4aa984		4821d1			ANDQ DX, CX
+  decode_go.go:82	0x4aa987		4801c1			ADDQ AX, CX
+  decode_go.go:82	0x4aa98a		4c39f9			CMPQ CX, R15
+  decode_go.go:82	0x4aa98d		7407			JE 0x4aa996
+  decode_go.go:82	0x4aa98f		0f1001			MOVUPS 0(CX), X0
+  decode_go.go:82	0x4aa992		410f1107		MOVUPS X0, 0(R15)
+  decode_go.go:83	0x4aa996		4f8d0404		LEAQ 0(R12)(R8*1), R8
+  decode_go.go:83	0x4aa99a		4d8d4004		LEAQ 0x4(R8), R8
+  decode_go.go:83	0x4aa99e		6690			NOPW
+  decode_go.go:84	0x4aa9a0		e9f2feffff		JMP 0x4aa897
+  decode_go.go:86	0x4aa9a5		4983ff13		CMPQ R15, $0x13
+  decode_go.go:86	0x4aa9a9		720a			JB 0x4aa9b5
+  decode_go.go:86	0x4aa9ab		b913000000		MOVL $0x13, CX
+  decode_go.go:86	0x4aa9b0		e994030000		JMP 0x4aad49
+  binary.go:71		0x4aa9b5		4c89842480000000	MOVQ R8, 0x80(SP)
+  decode_go.go:30	0x4aa9bd		4c896c2420		MOVQ R13, 0x20(SP)
+  decode_go.go:100	0x4aa9c2		4c39c2			CMPQ DX, R8
+  decode_go.go:100	0x4aa9c5		0f83f4000000		JAE 0x4aaabf
+  decode_go.go:103	0x4aa9cb		4d8d2412		LEAQ 0(R10)(DX*1), R12
+  decode_go.go:103	0x4aa9cf		4d29c4			SUBQ R8, R12
+  decode_go.go:103	0x4aa9d2		4d39e2			CMPQ R10, R12
+  decode_go.go:103	0x4aa9d5		0f8260030000		JB 0x4aad3b
+  decode_go.go:103	0x4aa9db		4c89e1			MOVQ R12, CX
+  decode_go.go:103	0x4aa9de		4d29dc			SUBQ R11, R12
+  decode_go.go:103	0x4aa9e1		49c1fc3f		SARQ $0x3f, R12
+  decode_go.go:103	0x4aa9e5		4921cc			ANDQ CX, R12
+  decode_go.go:104	0x4aa9e8		4e8d1c3a		LEAQ 0(DX)(R15*1), R11
+  decode_go.go:103	0x4aa9ec		4929ca			SUBQ CX, R10
+  decode_go.go:103	0x4aa9ef		4d01cc			ADDQ R9, R12
+  decode_go.go:104	0x4aa9f2		4c39db			CMPQ BX, R11
+  decode_go.go:104	0x4aa9f5		0f8235030000		JB 0x4aad30
+  decode_go.go:104	0x4aa9fb		0f1f440000		NOPL 0(AX)(AX*1)
+  decode_go.go:104	0x4aaa00		4c39da			CMPQ DX, R11
+  decode_go.go:104	0x4aaa03		0f871c030000		JA 0x4aad25
+  decode_go.go:104	0x4aaa09		4989d3			MOVQ DX, R11
+  decode_go.go:104	0x4aaa0c		4829da			SUBQ BX, DX
+  decode_go.go:104	0x4aaa0f		48c1fa3f		SARQ $0x3f, DX
+  decode_go.go:104	0x4aaa13		4c21da			ANDQ R11, DX
+  decode_go.go:104	0x4aaa16		488d0c10		LEAQ 0(AX)(DX*1), CX
+  decode_go.go:104	0x4aaa1a		4d39d7			CMPQ R15, R10
+  decode_go.go:104	0x4aaa1d		7f03			JG 0x4aaa22
+  decode_go.go:104	0x4aaa1f		4d89fa			MOVQ R15, R10
+  decode_go.go:104	0x4aaa22		4c39e1			CMPQ CX, R12
+  decode_go.go:104	0x4aaa25		7462			JE 0x4aaa89
+  decode_go.go:115	0x4aaa27		4c897c2438		MOVQ R15, 0x38(SP)
+  decode_go.go:104	0x4aaa2c		4c89542478		MOVQ R10, 0x78(SP)
+  decode_go.go:81	0x4aaa31		4c895c2470		MOVQ R11, 0x70(SP)
+  decode_go.go:104	0x4aaa36		4889c8			MOVQ CX, AX
+  decode_go.go:104	0x4aaa39		4c89e3			MOVQ R12, BX
+  decode_go.go:104	0x4aaa3c		4c89d1			MOVQ R10, CX
+  decode_go.go:104	0x4aaa3f		90			NOPL
+  decode_go.go:104	0x4aaa40		e81bb5fcff		CALL runtime.memmove(SB)
+  decode_go.go:114	0x4aaa45		488b8424b8000000	MOVQ 0xb8(SP), AX
+  decode_go.go:114	0x4aaa4d		488b9c24c0000000	MOVQ 0xc0(SP), BX
+  decode_go.go:30	0x4aaa55		488bb424d8000000	MOVQ 0xd8(SP), SI
+  decode_go.go:32	0x4aaa5d		488bbc24d0000000	MOVQ 0xd0(SP), DI
+  decode_go.go:114	0x4aaa65		4c8b842480000000	MOVQ 0x80(SP), R8
+  decode_go.go:103	0x4aaa6d		4c8b8c24e8000000	MOVQ 0xe8(SP), R9
+  decode_go.go:106	0x4aaa75		4c8b542478		MOVQ 0x78(SP), R10
+  decode_go.go:105	0x4aaa7a		4c8b5c2470		MOVQ 0x70(SP), R11
+  decode_go.go:30	0x4aaa7f		4c8b6c2420		MOVQ 0x20(SP), R13
+  decode_go.go:106	0x4aaa84		4c8b7c2438		MOVQ 0x38(SP), R15
+  decode_go.go:106	0x4aaa89		4d29d7			SUBQ R10, R15
+  decode_go.go:105	0x4aaa8c		4d01da			ADDQ R11, R10
+  decode_go.go:106	0x4aaa8f		4d85ff			TESTQ R15, R15
+  decode_go.go:106	0x4aaa92		7518			JNE 0x4aaaac
+  decode_go.go:103	0x4aaa94		4c8b9c24f8000000	MOVQ 0xf8(SP), R11
+  decode_go.go:81	0x4aaa9c		4d89d0			MOVQ R10, R8
+  decode_go.go:103	0x4aaa9f		4c8b9424f0000000	MOVQ 0xf0(SP), R10
+  decode_go.go:107	0x4aaaa7		e9ebfdffff		JMP 0x4aa897
+  decode_go.go:103	0x4aaaac		4c8b9c24f8000000	MOVQ 0xf8(SP), R11
+  decode_go.go:114	0x4aaab4		4c89d2			MOVQ R10, DX
+  decode_go.go:103	0x4aaab7		4c8b9424f0000000	MOVQ 0xf0(SP), R10
+  decode_go.go:114	0x4aaabf		4989d4			MOVQ DX, R12
+  decode_go.go:114	0x4aaac2		4c29c2			SUBQ R8, DX
+  decode_go.go:114	0x4aaac5		4839d3			CMPQ BX, DX
+  decode_go.go:114	0x4aaac8		0f8248020000		JB 0x4aad16
+  decode_go.go:114	0x4aaace		4889d9			MOVQ BX, CX
+  decode_go.go:114	0x4aaad1		4829d1			SUBQ DX, CX
+  decode_go.go:114	0x4aaad4		48894c2448		MOVQ CX, 0x48(SP)
+  decode_go.go:114	0x4aaad9		48f7d9			NEGQ CX
+  decode_go.go:114	0x4aaadc		48c1f93f		SARQ $0x3f, CX
+  decode_go.go:114	0x4aaae0		4821ca			ANDQ CX, DX
+  decode_go.go:114	0x4aaae3		488d0c10		LEAQ 0(AX)(DX*1), CX
+  decode_go.go:115	0x4aaae7		4d39c7			CMPQ R15, R8
+  decode_go.go:115	0x4aaaea		762d			JBE 0x4aab19
+  decode_go.go:114	0x4aaaec		4c89642470		MOVQ R12, 0x70(SP)
+  decode_go.go:114	0x4aaaf1		48898c2488000000	MOVQ CX, 0x88(SP)
+  decode_go.go:115	0x4aaaf9		4c897c2468		MOVQ R15, 0x68(SP)
+  decode_go.go:117	0x4aaafe		4c89f8			MOVQ R15, AX
+  decode_go.go:117	0x4aab01		31d2			XORL DX, DX
+  decode_go.go:117	0x4aab03		49f7f0			DIVQ R8
+  decode_go.go:117	0x4aab06		490fafc0		IMULQ R8, AX
+  decode_go.go:117	0x4aab0a		4889442450		MOVQ AX, 0x50(SP)
+  decode_go.go:118	0x4aab0f		488b542448		MOVQ 0x48(SP), DX
+  decode_go.go:118	0x4aab14		e92a010000		JMP 0x4aac43
+  decode_go.go:124	0x4aab19		4f8d0427		LEAQ 0(R15)(R12*1), R8
+  decode_go.go:124	0x4aab1d		0f1f00			NOPL 0(AX)
+  decode_go.go:124	0x4aab20		4c39c3			CMPQ BX, R8
+  decode_go.go:124	0x4aab23		0f82eb000000		JB 0x4aac14
+  decode_go.go:124	0x4aab29		4d39c4			CMPQ R12, R8
+  decode_go.go:124	0x4aab2c		0f87d7000000		JA 0x4aac09
+  decode_go.go:124	0x4aab32		4c89e2			MOVQ R12, DX
+  decode_go.go:124	0x4aab35		4929dc			SUBQ BX, R12
+  decode_go.go:124	0x4aab38		49c1fc3f		SARQ $0x3f, R12
+  decode_go.go:124	0x4aab3c		4921d4			ANDQ DX, R12
+  decode_go.go:124	0x4aab3f		4901c4			ADDQ AX, R12
+  decode_go.go:124	0x4aab42		488b542448		MOVQ 0x48(SP), DX
+  decode_go.go:124	0x4aab47		4939d7			CMPQ R15, DX
+  decode_go.go:124	0x4aab4a		0f87b1000000		JA 0x4aac01
+  decode_go.go:124	0x4aab50		4939cc			CMPQ R12, CX
+  decode_go.go:124	0x4aab53		0f843efdffff		JE 0x4aa897
+  decode_go.go:124	0x4aab59		4c89442460		MOVQ R8, 0x60(SP)
+  decode_go.go:124	0x4aab5e		4c89e0			MOVQ R12, AX
+  decode_go.go:124	0x4aab61		4889cb			MOVQ CX, BX
+  decode_go.go:124	0x4aab64		4c89f9			MOVQ R15, CX
+  decode_go.go:124	0x4aab67		e8f4b3fcff		CALL runtime.memmove(SB)
+  decode_go.go:55	0x4aab6c		488b8424b8000000	MOVQ 0xb8(SP), AX
+  decode_go.go:55	0x4aab74		488b9c24c0000000	MOVQ 0xc0(SP), BX
+  decode_go.go:30	0x4aab7c		488bb424d8000000	MOVQ 0xd8(SP), SI
+  decode_go.go:32	0x4aab84		488bbc24d0000000	MOVQ 0xd0(SP), DI
+  decode_go.go:81	0x4aab8c		4c8b442460		MOVQ 0x60(SP), R8
+  decode_go.go:103	0x4aab91		4c8b8c24e8000000	MOVQ 0xe8(SP), R9
+  decode_go.go:103	0x4aab99		4c8b9424f0000000	MOVQ 0xf0(SP), R10
+  decode_go.go:103	0x4aaba1		4c8b9c24f8000000	MOVQ 0xf8(SP), R11
+  decode_go.go:30	0x4aaba9		4c8b6c2420		MOVQ 0x20(SP), R13
+  decode_go.go:124	0x4aabae		e9e4fcffff		JMP 0x4aa897
+  decode_go.go:127	0x4aabb3		4889542428		MOVQ DX, 0x28(SP)
+  decode_go.go:127	0x4aabb8		c644241f00		MOVB $0x0, 0x1f(SP)
+  decode_go.go:127	0x4aabbd		488b9424a0000000	MOVQ 0xa0(SP), DX
+  decode_go.go:127	0x4aabc5		488b02			MOVQ 0(DX), AX
+  decode_go.go:127	0x4aabc8		ffd0			CALL AX
+  decode_go.go:127	0x4aabca		488b442428		MOVQ 0x28(SP), AX
+  decode_go.go:127	0x4aabcf		4881c4a8000000		ADDQ $0xa8, SP
+  decode_go.go:127	0x4aabd6		5d			POPQ BP
+  decode_go.go:127	0x4aabd7		c3			RET
+  decode_go.go:72	0x4aabd8		48c7442428feffffff	MOVQ $-0x2, 0x28(SP)
+  decode_go.go:72	0x4aabe1		c644241f00		MOVB $0x0, 0x1f(SP)
+  decode_go.go:72	0x4aabe6		488b9424a0000000	MOVQ 0xa0(SP), DX
+  decode_go.go:72	0x4aabee		488b02			MOVQ 0(DX), AX
+  decode_go.go:72	0x4aabf1		ffd0			CALL AX
+  decode_go.go:72	0x4aabf3		488b442428		MOVQ 0x28(SP), AX
+  decode_go.go:72	0x4aabf8		4881c4a8000000		ADDQ $0xa8, SP
+  decode_go.go:72	0x4aabff		5d			POPQ BP
+  decode_go.go:72	0x4aac00		c3			RET
+  decode_go.go:124	0x4aac01		4c89f9			MOVQ R15, CX
+  decode_go.go:124	0x4aac04		e877aafcff		CALL runtime.panicSliceAcapU(SB)
+  decode_go.go:124	0x4aac09		4c89e0			MOVQ R12, AX
+  decode_go.go:124	0x4aac0c		4c89c1			MOVQ R8, CX
+  decode_go.go:124	0x4aac0f		e8acaafcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:124	0x4aac14		4c89c1			MOVQ R8, CX
+  decode_go.go:124	0x4aac17		4889da			MOVQ BX, DX
+  decode_go.go:124	0x4aac1a		e861aafcff		CALL runtime.panicSliceAcapU(SB)
+  decode_go.go:118	0x4aac1f		4f8d0412		LEAQ 0(R10)(R10*1), R8
+  decode_go.go:32	0x4aac23		488bbc24d0000000	MOVQ 0xd0(SP), DI
+  decode_go.go:103	0x4aac2b		4c8b8c24e8000000	MOVQ 0xe8(SP), R9
+  decode_go.go:103	0x4aac33		4c8b9424f0000000	MOVQ 0xf0(SP), R10
+  decode_go.go:103	0x4aac3b		4c8b9c24f8000000	MOVQ 0xf8(SP), R11
+  decode_go.go:118	0x4aac43		4c8b8c2480000000	MOVQ 0x80(SP), R9
+  decode_go.go:118	0x4aac4b		4e8d1c08		LEAQ 0(AX)(R9*1), R11
+  decode_go.go:118	0x4aac4f		4d39d8			CMPQ R8, R11
+  decode_go.go:118	0x4aac52		0f8790000000		JA 0x4aace8
+  decode_go.go:118	0x4aac58		0f1f840000000000	NOPL 0(AX)(AX*1)
+  decode_go.go:119	0x4aac60		4939d0			CMPQ R8, DX
+  decode_go.go:119	0x4aac63		0f87a2000000		JA 0x4aad0b
+  decode_go.go:118	0x4aac69		4c89442430		MOVQ R8, 0x30(SP)
+  decode_go.go:119	0x4aac6e		4989d3			MOVQ DX, R11
+  decode_go.go:119	0x4aac71		4d29c3			SUBQ R8, R11
+  decode_go.go:119	0x4aac74		4929d0			SUBQ DX, R8
+  decode_go.go:119	0x4aac77		49c1f83f		SARQ $0x3f, R8
+  decode_go.go:119	0x4aac7b		4c8b542430		MOVQ 0x30(SP), R10
+  decode_go.go:119	0x4aac80		4d21d0			ANDQ R10, R8
+  decode_go.go:119	0x4aac83		4a8d3c01		LEAQ 0(CX)(R8*1), DI
+  decode_go.go:119	0x4aac87		4d39da			CMPQ R10, R11
+  decode_go.go:119	0x4aac8a		4d0f4cda		CMOVL R10, R11
+  decode_go.go:119	0x4aac8e		4d85c0			TESTQ R8, R8
+  decode_go.go:119	0x4aac91		748c			JE 0x4aac1f
+  decode_go.go:119	0x4aac93		4889f8			MOVQ DI, AX
+  decode_go.go:119	0x4aac96		4889cb			MOVQ CX, BX
+  decode_go.go:119	0x4aac99		4c89d9			MOVQ R11, CX
+  decode_go.go:119	0x4aac9c		0f1f4000		NOPL 0(AX)
+  decode_go.go:119	0x4aaca0		e8bbb2fcff		CALL runtime.memmove(SB)
+  decode_go.go:118	0x4aaca5		488b442450		MOVQ 0x50(SP), AX
+  decode_go.go:119	0x4aacaa		488b8c2488000000	MOVQ 0x88(SP), CX
+  decode_go.go:119	0x4aacb2		488b542448		MOVQ 0x48(SP), DX
+  decode_go.go:124	0x4aacb7		488b9c24c0000000	MOVQ 0xc0(SP), BX
+  decode_go.go:30	0x4aacbf		488bb424d8000000	MOVQ 0xd8(SP), SI
+  decode_go.go:118	0x4aacc7		4c8b8c2480000000	MOVQ 0x80(SP), R9
+  decode_go.go:118	0x4aaccf		4c8b542430		MOVQ 0x30(SP), R10
+  decode_go.go:121	0x4aacd4		4c8b642470		MOVQ 0x70(SP), R12
+  decode_go.go:30	0x4aacd9		4c8b6c2420		MOVQ 0x20(SP), R13
+  decode_go.go:122	0x4aacde		4c8b7c2468		MOVQ 0x68(SP), R15
+  decode_go.go:119	0x4aace3		e937ffffff		JMP 0x4aac1f
+  decode_go.go:121	0x4aace8		4901c4			ADDQ AX, R12
+  decode_go.go:122	0x4aaceb		4929c7			SUBQ AX, R15
+  decode_go.go:124	0x4aacee		488b8424b8000000	MOVQ 0xb8(SP), AX
+  decode_go.go:103	0x4aacf6		4c8b8c24e8000000	MOVQ 0xe8(SP), R9
+  decode_go.go:103	0x4aacfe		4c8b9c24f8000000	MOVQ 0xf8(SP), R11
+  decode_go.go:122	0x4aad06		e90efeffff		JMP 0x4aab19
+  decode_go.go:119	0x4aad0b		4c89c0			MOVQ R8, AX
+  decode_go.go:119	0x4aad0e		4889d1			MOVQ DX, CX
+  decode_go.go:119	0x4aad11		e8aaa9fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:114	0x4aad16		4889d0			MOVQ DX, AX
+  decode_go.go:114	0x4aad19		4889d9			MOVQ BX, CX
+  decode_go.go:114	0x4aad1c		0f1f4000		NOPL 0(AX)
+  decode_go.go:114	0x4aad20		e89ba9fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:104	0x4aad25		4889d0			MOVQ DX, AX
+  decode_go.go:104	0x4aad28		4c89d9			MOVQ R11, CX
+  decode_go.go:104	0x4aad2b		e890a9fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:104	0x4aad30		4c89d9			MOVQ R11, CX
+  decode_go.go:104	0x4aad33		4889da			MOVQ BX, DX
+  decode_go.go:104	0x4aad36		e845a9fcff		CALL runtime.panicSliceAcapU(SB)
+  decode_go.go:103	0x4aad3b		4c89e0			MOVQ R12, AX
+  decode_go.go:103	0x4aad3e		4c89d1			MOVQ R10, CX
+  decode_go.go:103	0x4aad41		e87aa9fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:89	0x4aad46		4c89f9			MOVQ R15, CX
+  decode_go.go:88	0x4aad49		4c39ee			CMPQ SI, R13
+  decode_go.go:88	0x4aad4c		7649			JBE 0x4aad97
+  decode_go.go:88	0x4aad4e		460fb6242f		MOVZX 0(DI)(R13*1), R12
+  decode_go.go:89	0x4aad53		4d8d3c0c		LEAQ 0(R12)(CX*1), R15
+  decode_go.go:89	0x4aad57		4d85ff			TESTQ R15, R15
+  decode_go.go:89	0x4aad5a		7c12			JL 0x4aad6e
+  decode_go.go:92	0x4aad5c		49ffc5			INCQ R13
+  decode_go.go:92	0x4aad5f		90			NOPL
+  decode_go.go:93	0x4aad60		4981fcff000000		CMPQ R12, $0xff
+  decode_go.go:93	0x4aad67		74dd			JE 0x4aad46
+  decode_go.go:93	0x4aad69		e947fcffff		JMP 0x4aa9b5
+  decode_go.go:90	0x4aad6e		48c7442428feffffff	MOVQ $-0x2, 0x28(SP)
+  decode_go.go:90	0x4aad77		c644241f00		MOVB $0x0, 0x1f(SP)
+  decode_go.go:90	0x4aad7c		488b9424a0000000	MOVQ 0xa0(SP), DX
+  decode_go.go:90	0x4aad84		488b02			MOVQ 0(DX), AX
+  decode_go.go:90	0x4aad87		ffd0			CALL AX
+  decode_go.go:90	0x4aad89		488b442428		MOVQ 0x28(SP), AX
+  decode_go.go:90	0x4aad8e		4881c4a8000000		ADDQ $0xa8, SP
+  decode_go.go:90	0x4aad95		5d			POPQ BP
+  decode_go.go:90	0x4aad96		c3			RET
+  decode_go.go:88	0x4aad97		4c89e8			MOVQ R13, AX
+  decode_go.go:88	0x4aad9a		4889f1			MOVQ SI, CX
+  decode_go.go:88	0x4aad9d		0f1f00			NOPL 0(AX)
+  decode_go.go:88	0x4aada0		e85ba8fcff		CALL runtime.panicIndexU(SB)
+  decode_go.go:82	0x4aada5		4889d0			MOVQ DX, AX
+  decode_go.go:82	0x4aada8		e813a9fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:82	0x4aadad		4889da			MOVQ BX, DX
+  decode_go.go:82	0x4aadb0		e8cba8fcff		CALL runtime.panicSliceAcapU(SB)
+  decode_go.go:82	0x4aadb5		4c89f8			MOVQ R15, AX
+  decode_go.go:82	0x4aadb8		e803a9fcff		CALL runtime.panicSliceBU(SB)
+  binary.go:70		0x4aadbd		b801000000		MOVL $0x1, AX
+  binary.go:70		0x4aadc2		e819a8fcff		CALL runtime.panicIndex(SB)
+  decode_go.go:49	0x4aadc7		4983f810		CMPQ R8, $0x10
+  decode_go.go:49	0x4aadcb		7769			JA 0x4aae36
+  decode_go.go:49	0x4aadcd		498d4d10		LEAQ 0x10(R13), CX
+  decode_go.go:49	0x4aadd1		4839ce			CMPQ SI, CX
+  decode_go.go:49	0x4aadd4		7660			JBE 0x4aae36
+  decode_go.go:53	0x4aadd6		4c8d7a10		LEAQ 0x10(DX), R15
+  decode_go.go:53	0x4aadda		660f1f440000		NOPW 0(AX)(AX*1)
+  decode_go.go:53	0x4aade0		4c39fb			CMPQ BX, R15
+  decode_go.go:53	0x4aade3		0f825c010000		JB 0x4aaf45
+  decode_go.go:53	0x4aade9		4c39fa			CMPQ DX, R15
+  decode_go.go:53	0x4aadec		0f8745010000		JA 0x4aaf37
+  decode_go.go:53	0x4aadf2		4989d7			MOVQ DX, R15
+  decode_go.go:53	0x4aadf5		4829da			SUBQ BX, DX
+  decode_go.go:53	0x4aadf8		48c1fa3f		SARQ $0x3f, DX
+  decode_go.go:53	0x4aadfc		4c21fa			ANDQ R15, DX
+  decode_go.go:53	0x4aadff		4801c2			ADDQ AX, DX
+  decode_go.go:53	0x4aae02		4939cd			CMPQ R13, CX
+  decode_go.go:53	0x4aae05		0f8724010000		JA 0x4aaf2f
+  decode_go.go:53	0x4aae0b		4c89e9			MOVQ R13, CX
+  decode_go.go:53	0x4aae0e		4929f5			SUBQ SI, R13
+  decode_go.go:53	0x4aae11		49c1fd3f		SARQ $0x3f, R13
+  decode_go.go:53	0x4aae15		4921cd			ANDQ CX, R13
+  decode_go.go:53	0x4aae18		4901fd			ADDQ DI, R13
+  decode_go.go:53	0x4aae1b		0f1f440000		NOPL 0(AX)(AX*1)
+  decode_go.go:53	0x4aae20		4939d5			CMPQ R13, DX
+  decode_go.go:53	0x4aae23		0f84d9000000		JE 0x4aaf02
+  decode_go.go:53	0x4aae29		410f104500		MOVUPS 0(R13), X0
+  decode_go.go:53	0x4aae2e		0f1102			MOVUPS X0, 0(DX)
+  decode_go.go:53	0x4aae31		e9cc000000		JMP 0x4aaf02
+  decode_go.go:55	0x4aae36		4a8d0c02		LEAQ 0(DX)(R8*1), CX
+  decode_go.go:55	0x4aae3a		660f1f440000		NOPW 0(AX)(AX*1)
+  decode_go.go:55	0x4aae40		4839cb			CMPQ BX, CX
+  decode_go.go:55	0x4aae43		0f82de000000		JB 0x4aaf27
+  decode_go.go:55	0x4aae49		4839ca			CMPQ DX, CX
+  decode_go.go:55	0x4aae4c		0f87cd000000		JA 0x4aaf1f
+  decode_go.go:55	0x4aae52		4989d7			MOVQ DX, R15
+  decode_go.go:55	0x4aae55		4829da			SUBQ BX, DX
+  decode_go.go:55	0x4aae58		48c1fa3f		SARQ $0x3f, DX
+  decode_go.go:55	0x4aae5c		4c21fa			ANDQ R15, DX
+  decode_go.go:55	0x4aae5f		4b8d4c0500		LEAQ 0(R13)(R8*1), CX
+  decode_go.go:55	0x4aae64		4801c2			ADDQ AX, DX
+  decode_go.go:55	0x4aae67		4839ce			CMPQ SI, CX
+  decode_go.go:55	0x4aae6a		0f82a7000000		JB 0x4aaf17
+  decode_go.go:55	0x4aae70		4939cd			CMPQ R13, CX
+  decode_go.go:55	0x4aae73		0f8796000000		JA 0x4aaf0f
+  decode_go.go:55	0x4aae79		4c89e9			MOVQ R13, CX
+  decode_go.go:55	0x4aae7c		4929f5			SUBQ SI, R13
+  decode_go.go:55	0x4aae7f		49c1fd3f		SARQ $0x3f, R13
+  decode_go.go:55	0x4aae83		4921cd			ANDQ CX, R13
+  decode_go.go:55	0x4aae86		4901fd			ADDQ DI, R13
+  decode_go.go:55	0x4aae89		4939d5			CMPQ R13, DX
+  decode_go.go:55	0x4aae8c		7474			JE 0x4aaf02
+  decode_go.go:49	0x4aae8e		4c89442440		MOVQ R8, 0x40(SP)
+  decode_go.go:32	0x4aae93		4c89a42480000000	MOVQ R12, 0x80(SP)
+  decode_go.go:81	0x4aae9b		4c897c2470		MOVQ R15, 0x70(SP)
+  decode_go.go:55	0x4aaea0		48894c2458		MOVQ CX, 0x58(SP)
+  decode_go.go:55	0x4aaea5		4889d0			MOVQ DX, AX
+  decode_go.go:55	0x4aaea8		4c89eb			MOVQ R13, BX
+  decode_go.go:55	0x4aaeab		4c89c1			MOVQ R8, CX
+  decode_go.go:55	0x4aaeae		e8adb0fcff		CALL runtime.memmove(SB)
+  decode_go.go:82	0x4aaeb3		488b8424b8000000	MOVQ 0xb8(SP), AX
+  decode_go.go:57	0x4aaebb		488b4c2458		MOVQ 0x58(SP), CX
+  decode_go.go:80	0x4aaec0		488b9c24c0000000	MOVQ 0xc0(SP), BX
+  decode_go.go:63	0x4aaec8		488bb424d8000000	MOVQ 0xd8(SP), SI
+  binary.go:71		0x4aaed0		488bbc24d0000000	MOVQ 0xd0(SP), DI
+  decode_go.go:57	0x4aaed8		4c8b442440		MOVQ 0x40(SP), R8
+  decode_go.go:103	0x4aaedd		4c8b8c24e8000000	MOVQ 0xe8(SP), R9
+  decode_go.go:103	0x4aaee5		4c8b9424f0000000	MOVQ 0xf0(SP), R10
+  decode_go.go:103	0x4aaeed		4c8b9c24f8000000	MOVQ 0xf8(SP), R11
+  decode_go.go:68	0x4aaef5		4c8ba42480000000	MOVQ 0x80(SP), R12
+  decode_go.go:58	0x4aaefd		4c8b7c2470		MOVQ 0x70(SP), R15
+  decode_go.go:57	0x4aaf02		4e8d2c01		LEAQ 0(CX)(R8*1), R13
+  decode_go.go:58	0x4aaf06		4b8d1407		LEAQ 0(R15)(R8*1), DX
+  decode_go.go:58	0x4aaf0a		e9c5f9ffff		JMP 0x4aa8d4
+  decode_go.go:55	0x4aaf0f		4c89e8			MOVQ R13, AX
+  decode_go.go:55	0x4aaf12		e8a9a7fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:55	0x4aaf17		4889f2			MOVQ SI, DX
+  decode_go.go:55	0x4aaf1a		e861a7fcff		CALL runtime.panicSliceAcapU(SB)
+  decode_go.go:55	0x4aaf1f		4889d0			MOVQ DX, AX
+  decode_go.go:55	0x4aaf22		e899a7fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:55	0x4aaf27		4889da			MOVQ BX, DX
+  decode_go.go:55	0x4aaf2a		e851a7fcff		CALL runtime.panicSliceAcapU(SB)
+  decode_go.go:53	0x4aaf2f		4c89e8			MOVQ R13, AX
+  decode_go.go:53	0x4aaf32		e889a7fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:53	0x4aaf37		4889d0			MOVQ DX, AX
+  decode_go.go:53	0x4aaf3a		4c89f9			MOVQ R15, CX
+  decode_go.go:53	0x4aaf3d		0f1f00			NOPL 0(AX)
+  decode_go.go:53	0x4aaf40		e87ba7fcff		CALL runtime.panicSliceBU(SB)
+  decode_go.go:53	0x4aaf45		4c89f9			MOVQ R15, CX
+  decode_go.go:53	0x4aaf48		4889da			MOVQ BX, DX
+  decode_go.go:53	0x4aaf4b		e830a7fcff		CALL runtime.panicSliceAcapU(SB)
+  decode_go.go:40	0x4aaf50		4c89f9			MOVQ R15, CX
+  decode_go.go:39	0x4aaf53		4c39ee			CMPQ SI, R13
+  decode_go.go:39	0x4aaf56		764b			JBE 0x4aafa3
+  decode_go.go:39	0x4aaf58		460fb6042f		MOVZX 0(DI)(R13*1), R8
+  decode_go.go:40	0x4aaf5d		4d8d3c08		LEAQ 0(R8)(CX*1), R15
+  decode_go.go:40	0x4aaf61		4d85ff			TESTQ R15, R15
+  decode_go.go:40	0x4aaf64		7c14			JL 0x4aaf7a
+  decode_go.go:43	0x4aaf66		49ffc5			INCQ R13
+  decode_go.go:44	0x4aaf69		4981f8ff000000		CMPQ R8, $0xff
+  decode_go.go:44	0x4aaf70		74de			JE 0x4aaf50
+  decode_go.go:49	0x4aaf72		4d89f8			MOVQ R15, R8
+  decode_go.go:45	0x4aaf75		e94dfeffff		JMP 0x4aadc7
+  decode_go.go:41	0x4aaf7a		48c7442428feffffff	MOVQ $-0x2, 0x28(SP)
+  decode_go.go:41	0x4aaf83		c644241f00		MOVB $0x0, 0x1f(SP)
+  decode_go.go:41	0x4aaf88		488b9424a0000000	MOVQ 0xa0(SP), DX
+  decode_go.go:41	0x4aaf90		488b02			MOVQ 0(DX), AX
+  decode_go.go:41	0x4aaf93		ffd0			CALL AX
+  decode_go.go:41	0x4aaf95		488b442428		MOVQ 0x28(SP), AX
+  decode_go.go:41	0x4aaf9a		4881c4a8000000		ADDQ $0xa8, SP
+  decode_go.go:41	0x4aafa1		5d			POPQ BP
+  decode_go.go:41	0x4aafa2		c3			RET
+  decode_go.go:39	0x4aafa3		4c89e8			MOVQ R13, AX
+  decode_go.go:39	0x4aafa6		4889f1			MOVQ SI, CX
+  decode_go.go:39	0x4aafa9		e852a6fcff		CALL runtime.panicIndexU(SB)
+  decode_go.go:39	0x4aafae		90			NOPL
+  decode_go.go:39	0x4aafaf		e80cfef8ff		CALL runtime.deferreturn(SB)
+  decode_go.go:39	0x4aafb4		488b442428		MOVQ 0x28(SP), AX
+  decode_go.go:39	0x4aafb9		4881c4a8000000		ADDQ $0xa8, SP
+  decode_go.go:39	0x4aafc0		5d			POPQ BP
+  decode_go.go:39	0x4aafc1		c3			RET
+  decode_go.go:12	0x4aafc2		4889442408		MOVQ AX, 0x8(SP)
+  decode_go.go:12	0x4aafc7		48895c2410		MOVQ BX, 0x10(SP)
+  decode_go.go:12	0x4aafcc		48894c2418		MOVQ CX, 0x18(SP)
+  decode_go.go:12	0x4aafd1		48897c2420		MOVQ DI, 0x20(SP)
+  decode_go.go:12	0x4aafd6		4889742428		MOVQ SI, 0x28(SP)
+  decode_go.go:12	0x4aafdb		4c89442430		MOVQ R8, 0x30(SP)
+  decode_go.go:12	0x4aafe0		4c894c2438		MOVQ R9, 0x38(SP)
+  decode_go.go:12	0x4aafe5		4c89542440		MOVQ R10, 0x40(SP)
+  decode_go.go:12	0x4aafea		4c895c2448		MOVQ R11, 0x48(SP)
+  decode_go.go:12	0x4aafef		e8ec84fcff		CALL runtime.morestack_noctxt.abi0(SB)
+  decode_go.go:12	0x4aaff4		488b442408		MOVQ 0x8(SP), AX
+  decode_go.go:12	0x4aaff9		488b5c2410		MOVQ 0x10(SP), BX
+  decode_go.go:12	0x4aaffe		488b4c2418		MOVQ 0x18(SP), CX
+  decode_go.go:12	0x4ab003		488b7c2420		MOVQ 0x20(SP), DI
+  decode_go.go:12	0x4ab008		488b742428		MOVQ 0x28(SP), SI
+  decode_go.go:12	0x4ab00d		4c8b442430		MOVQ 0x30(SP), R8
+  decode_go.go:12	0x4ab012		4c8b4c2438		MOVQ 0x38(SP), R9
+  decode_go.go:12	0x4ab017		4c8b542440		MOVQ 0x40(SP), R10
+  decode_go.go:12	0x4ab01c		4c8b5c2448		MOVQ 0x48(SP), R11
+  decode_go.go:12	0x4ab021		e99af7ffff		JMP github.com/pierrec/lz4/v4/internal/lz4block.decodeBlockGo(SB)
+TEXT github.com/pierrec/lz4/v4/internal/lz4block.decodeBlockGo.func1(SB) github.com/pierrec/lz4/v4@v4.2.0/internal/lz4block/decode_go.go
+  decode_go.go:23	0x4ab040		493b6610		CMPQ SP, 0x10(R14)
+  decode_go.go:23	0x4ab044		7636			JBE 0x4ab07c
+  decode_go.go:23	0x4ab046		55			PUSHQ BP
+  decode_go.go:23	0x4ab047		4889e5			MOVQ SP, BP
+  decode_go.go:23	0x4ab04a		4883ec10		SUBQ $0x10, SP
+  decode_go.go:24	0x4ab04e		488d442420		LEAQ 0x20(SP), AX
+  decode_go.go:23	0x4ab053		488b4a08		MOVQ 0x8(DX), CX
+  decode_go.go:23	0x4ab057		48894c2408		MOVQ CX, 0x8(SP)
+  decode_go.go:24	0x4ab05c		0f1f4000		NOPL 0(AX)
+  decode_go.go:24	0x4ab060		e85b08f9ff		CALL runtime.gorecover(SB)
+  decode_go.go:24	0x4ab065		4885c0			TESTQ AX, AX
+  decode_go.go:24	0x4ab068		740c			JE 0x4ab076
+  decode_go.go:25	0x4ab06a		488b442408		MOVQ 0x8(SP), AX
+  decode_go.go:25	0x4ab06f		48c700feffffff		MOVQ $-0x2, 0(AX)
+  decode_go.go:27	0x4ab076		4883c410		ADDQ $0x10, SP
+  decode_go.go:27	0x4ab07a		5d			POPQ BP
+  decode_go.go:27	0x4ab07b		c3			RET
+  decode_go.go:23	0x4ab07c		0f1f4000		NOPL 0(AX)
+  decode_go.go:23	0x4ab080		e8bb83fcff		CALL runtime.morestack.abi0(SB)
+  decode_go.go:23	0x4ab085		ebb9			JMP github.com/pierrec/lz4/v4/internal/lz4block.decodeBlockGo.func1(SB)
+TEXT main.decodeLoop(SB) github.com/glebvmx/blood-lz4/cmd/godec/main.go
+  main.go:72		0x4ac500		493b6610		CMPQ SP, 0x10(R14)
+  main.go:72		0x4ac504		0f86e6000000		JBE 0x4ac5f0
+  main.go:72		0x4ac50a		55			PUSHQ BP
+  main.go:72		0x4ac50b		4889e5			MOVQ SP, BP
+  main.go:72		0x4ac50e		4883ec58		SUBQ $0x58, SP
+  main.go:74		0x4ac512		4c898c2498000000	MOVQ R9, 0x98(SP)
+  main.go:74		0x4ac51a		4c89842490000000	MOVQ R8, 0x90(SP)
+  main.go:74		0x4ac522		4889b42488000000	MOVQ SI, 0x88(SP)
+  main.go:74		0x4ac52a		4889bc2480000000	MOVQ DI, 0x80(SP)
+  main.go:74		0x4ac532		48894c2478		MOVQ CX, 0x78(SP)
+  main.go:74		0x4ac537		48895c2470		MOVQ BX, 0x70(SP)
+  main.go:74		0x4ac53c		4889442468		MOVQ AX, 0x68(SP)
+  main.go:74		0x4ac541		31d2			XORL DX, DX
+  main.go:74		0x4ac543		4531d2			XORL R10, R10
+  main.go:74		0x4ac546		eb4f			JMP 0x4ac597
+  lz4.go:60		0x4ac548		4889c1			MOVQ AX, CX
+  main.go:79		0x4ac54b		488b442450		MOVQ 0x50(SP), AX
+  main.go:74		0x4ac550		4889c2			MOVQ AX, DX
+  main.go:74		0x4ac553		4889d3			MOVQ DX, BX
+  main.go:79		0x4ac556		31d2			XORL DX, DX
+  main.go:79		0x4ac558		48f7f1			DIVQ CX
+  main.go:79		0x4ac55b		488bbc2480000000	MOVQ 0x80(SP), DI
+  main.go:79		0x4ac563		440fb62417		MOVZX 0(DI)(DX*1), R12
+  main.go:79		0x4ac568		4901cc			ADDQ CX, R12
+  main.go:79		0x4ac56b		4c8b6c2448		MOVQ 0x48(SP), R13
+  main.go:79		0x4ac570		4f8d142c		LEAQ 0(R12)(R13*1), R10
+  main.go:74		0x4ac574		488d5301		LEAQ 0x1(BX), DX
+  lz4.go:60		0x4ac578		488b442468		MOVQ 0x68(SP), AX
+  lz4.go:60		0x4ac57d		488b4c2478		MOVQ 0x78(SP), CX
+  lz4.go:60		0x4ac582		488b5c2470		MOVQ 0x70(SP), BX
+  lz4.go:60		0x4ac587		4c8b842490000000	MOVQ 0x90(SP), R8
+  main.go:74		0x4ac58f		4c8b8c2498000000	MOVQ 0x98(SP), R9
+  main.go:74		0x4ac597		4939d1			CMPQ R9, DX
+  main.go:74		0x4ac59a		7640			JBE 0x4ac5dc
+  main.go:74		0x4ac59c		4889542450		MOVQ DX, 0x50(SP)
+  main.go:79		0x4ac5a1		4c89542448		MOVQ R10, 0x48(SP)
+  main.go:75		0x4ac5a6		90			NOPL
+  lz4.go:60		0x4ac5a7		4531c9			XORL R9, R9
+  lz4.go:60		0x4ac5aa		4531d2			XORL R10, R10
+  lz4.go:60		0x4ac5ad		4d89d3			MOVQ R10, R11
+  lz4.go:60		0x4ac5b0		e84be0ffff		CALL github.com/pierrec/lz4/v4/internal/lz4block.UncompressBlock(SB)
+  main.go:76		0x4ac5b5		4885db			TESTQ BX, BX
+  main.go:76		0x4ac5b8		7518			JNE 0x4ac5d2
+  main.go:76		0x4ac5ba		488bb42488000000	MOVQ 0x88(SP), SI
+  main.go:76		0x4ac5c2		4839f0			CMPQ AX, SI
+  main.go:76		0x4ac5c5		750b			JNE 0x4ac5d2
+  main.go:79		0x4ac5c7		4885c0			TESTQ AX, AX
+  main.go:79		0x4ac5ca		0f8578ffffff		JNE 0x4ac548
+  main.go:79		0x4ac5d0		eb18			JMP 0x4ac5ea
+  main.go:77		0x4ac5d2		31c0			XORL AX, AX
+  main.go:77		0x4ac5d4		31db			XORL BX, BX
+  main.go:77		0x4ac5d6		4883c458		ADDQ $0x58, SP
+  main.go:77		0x4ac5da		5d			POPQ BP
+  main.go:77		0x4ac5db		c3			RET
+  main.go:81		0x4ac5dc		4c89d0			MOVQ R10, AX
+  main.go:81		0x4ac5df		bb01000000		MOVL $0x1, BX
+  main.go:81		0x4ac5e4		4883c458		ADDQ $0x58, SP
+  main.go:81		0x4ac5e8		5d			POPQ BP
+  main.go:81		0x4ac5e9		c3			RET
+  main.go:79		0x4ac5ea		e851e3f8ff		CALL runtime.panicdivide(SB)
+  main.go:79		0x4ac5ef		90			NOPL
+  main.go:72		0x4ac5f0		4889442408		MOVQ AX, 0x8(SP)
+  main.go:72		0x4ac5f5		48895c2410		MOVQ BX, 0x10(SP)
+  main.go:72		0x4ac5fa		48894c2418		MOVQ CX, 0x18(SP)
+  main.go:72		0x4ac5ff		48897c2420		MOVQ DI, 0x20(SP)
+  main.go:72		0x4ac604		4889742428		MOVQ SI, 0x28(SP)
+  main.go:72		0x4ac609		4c89442430		MOVQ R8, 0x30(SP)
+  main.go:72		0x4ac60e		4c894c2438		MOVQ R9, 0x38(SP)
+  main.go:72		0x4ac613		e8c86efcff		CALL runtime.morestack_noctxt.abi0(SB)
+  main.go:72		0x4ac618		488b442408		MOVQ 0x8(SP), AX
+  main.go:72		0x4ac61d		488b5c2410		MOVQ 0x10(SP), BX
+  main.go:72		0x4ac622		488b4c2418		MOVQ 0x18(SP), CX
+  main.go:72		0x4ac627		488b7c2420		MOVQ 0x20(SP), DI
+  main.go:72		0x4ac62c		488b742428		MOVQ 0x28(SP), SI
+  main.go:72		0x4ac631		4c8b442430		MOVQ 0x30(SP), R8
+  main.go:72		0x4ac636		4c8b4c2438		MOVQ 0x38(SP), R9
+  main.go:72		0x4ac63b		0f1f440000		NOPL 0(AX)(AX*1)
+  main.go:72		0x4ac640		e9bbfeffff		JMP main.decodeLoop(SB)

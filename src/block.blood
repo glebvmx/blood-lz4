@@ -7,7 +7,6 @@ pub enum Mode { Normal, Strict }
 
 // Consume extensions up to and including the first octet smaller than 255.
 // Keeping a remaining budget makes even a hostile chain safe to add.
-@inline(never)
 priv fn length(src: [u8], mut pos: u64, base: u64, limit: u64) -> Option<u64> {
     if base > limit { return .None }
     let n = base

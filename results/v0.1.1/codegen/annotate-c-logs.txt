@@ -1,0 +1,643 @@
+ Percent |	Source code & Disassembly of cdec for cycles:u (897 samples, percent: local period)
+---------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Disassembly of section .text:
+         :
+         : 5    000000000000ace0 <LZ4_decompress_safe>:
+    0.00 :   ace0:   push   %rbp
+    0.00 :   ace1:   push   %r15
+    0.00 :   ace3:   push   %r14
+    0.00 :   ace5:   push   %r13
+    0.00 :   ace7:   push   %r12
+    0.00 :   ace9:   push   %rbx
+    0.00 :   acea:   sub    $0x18,%rsp
+    0.00 :   acee:   test   %rdi,%rdi
+    0.00 :   acf1:   sete   %al
+    0.00 :   acf4:   test   %ecx,%ecx
+    0.00 :   acf6:   sets   %r8b
+    0.00 :   acfa:   or     %al,%r8b
+    0.00 :   acfd:   je     ad13 <LZ4_decompress_safe+0x33>
+    0.00 :   acff:   mov    $0xffffffff,%eax
+    0.00 :   ad04:   add    $0x18,%rsp
+    0.00 :   ad08:   pop    %rbx
+    0.00 :   ad09:   pop    %r12
+    0.00 :   ad0b:   pop    %r13
+    0.00 :   ad0d:   pop    %r14
+    0.00 :   ad0f:   pop    %r15
+    0.00 :   ad11:   pop    %rbp
+    0.00 :   ad12:   ret
+    0.00 :   ad13:   test   %ecx,%ecx
+    0.00 :   ad15:   je     b244 <LZ4_decompress_safe+0x564>
+    0.00 :   ad1b:   test   %edx,%edx
+    0.00 :   ad1d:   jle    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   ad1f:   mov    %edx,%r12d
+    0.00 :   ad22:   add    %rdi,%r12
+    0.00 :   ad25:   mov    %ecx,%ebp
+    0.00 :   ad27:   add    %rsi,%rbp
+    0.00 :   ad2a:   cmp    $0x40,%ecx
+    0.00 :   ad2d:   setb   %al
+    0.00 :   ad30:   cmp    $0x12,%edx
+    0.00 :   ad33:   setb   %cl
+    0.00 :   ad36:   or     %al,%cl
+    0.00 :   ad38:   je     ad8f <LZ4_decompress_safe+0xaf>
+    0.00 :   ad3a:   mov    %rsi,%r14
+    0.00 :   ad3d:   mov    %r12,%rax
+    0.00 :   ad40:   sub    %rdi,%rax
+    0.00 :   ad43:   mov    %rbp,%rcx
+    0.00 :   ad46:   sub    %r14,%rcx
+    0.00 :   ad49:   lea    -0x10(%r12),%r13
+    0.00 :   ad4e:   lea    -0x20(%rbp),%rbx
+    0.00 :   ad52:   cmp    $0x20,%rcx
+    0.00 :   ad56:   cmovl  %rdi,%r13
+    0.00 :   ad5a:   cmovl  %r14,%rbx
+    0.00 :   ad5e:   cmp    $0x10,%rax
+    0.00 :   ad62:   cmovl  %rdi,%r13
+    0.00 :   ad66:   lea    -0xf(%r12),%rcx
+    0.00 :   ad6b:   cmp    $0xf,%rax
+    0.00 :   ad6f:   cmovb  %rdi,%rcx
+    0.00 :   ad73:   mov    %rcx,0x10(%rsp)
+    0.00 :   ad78:   lea    -0x6(%r12),%rcx
+    0.00 :   ad7d:   cmp    $0x6,%rax
+    0.00 :   ad81:   cmovl  %rdi,%rcx
+    0.00 :   ad85:   mov    %rcx,0x8(%rsp)
+    0.00 :   ad8a:   jmp    b263 <LZ4_decompress_safe+0x583>
+    0.00 :   ad8f:   lea    -0x40(%rbp),%r8
+    0.00 :   ad93:   lea    -0x11(%r12),%r9
+    0.00 :   ad98:   lea    0x1(%rdi),%r13
+    0.00 :   ad9c:   lea    -0xf(%r12),%rax
+    0.00 :   ada1:   mov    %rax,0x10(%rsp)
+    0.00 :   ada6:   lea    -0x6(%r12),%rax
+    0.00 :   adab:   mov    %rax,0x8(%rsp)
+    0.00 :   adb0:   lea    0xa3f9(%rip),%rbx        # 151b0 <inc32table>
+    0.00 :   adb7:   lea    0xa412(%rip),%r11        # 151d0 <dec64table>
+    0.00 :   adbe:   mov    %rsi,%r14
+    0.00 :   adc1:   jmp    adf9 <LZ4_decompress_safe+0x119>
+    0.00 :   adc3:   data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   add0:   mov    (%rcx),%r10
+   17.35 :   add3:   mov    %r10,(%rax)
+    0.79 :   add6:   mov    0x8(%rcx),%r10
+    2.76 :   adda:   mov    %r10,0x8(%rax)
+    1.58 :   adde:   movzwl 0x10(%rcx),%ecx
+    8.35 :   ade2:   mov    %cx,0x10(%rax)
+    1.91 :   ade6:   add    %rax,%rdx
+    0.34 :   ade9:   mov    %rdx,%r14
+    0.00 :   adec:   lea    0x1(%rdi),%r13
+    1.45 :   adf0:   cmp    %r9,%r13
+    1.01 :   adf3:   ja     ad3d <LZ4_decompress_safe+0x5d>
+    0.00 :   adf9:   movzbl (%rdi),%r15d
+    3.13 :   adfd:   mov    %r15d,%eax
+    0.78 :   ae00:   shr    $0x4,%eax
+    2.80 :   ae03:   cmp    $0xf,%eax
+    0.90 :   ae06:   jne    ae90 <LZ4_decompress_safe+0x1b0>
+    0.00 :   ae0c:   movzbl 0x0(%r13),%ecx
+    0.00 :   ae11:   lea    0x2(%rdi),%r13
+    0.00 :   ae15:   cmp    $0xff,%rcx
+    0.00 :   ae1c:   je     afd0 <LZ4_decompress_safe+0x2f0>
+    0.00 :   ae22:   lea    0x4f(%rcx),%rax
+    0.00 :   ae26:   mov    %rbp,%rdx
+    0.00 :   ae29:   sub    %r14,%rdx
+    0.00 :   ae2c:   cmp    %rdx,%rax
+    0.00 :   ae2f:   ja     ad3d <LZ4_decompress_safe+0x5d>
+    0.00 :   ae35:   mov    %r12,%rdx
+    0.00 :   ae38:   sub    %r13,%rdx
+    0.00 :   ae3b:   cmp    %rdx,%rax
+    0.00 :   ae3e:   ja     ad3d <LZ4_decompress_safe+0x5d>
+    0.00 :   ae44:   add    $0xf,%rcx
+    0.00 :   ae48:   lea    (%r14,%rcx,1),%rax
+    0.00 :   ae4c:   mov    %r13,%rdx
+    0.00 :   ae4f:   nop
+    0.00 :   ae50:   movdqu (%rdx),%xmm0
+    0.00 :   ae54:   movups 0x10(%rdx),%xmm1
+    0.00 :   ae58:   movups 0x20(%rdx),%xmm2
+    0.00 :   ae5c:   movups 0x30(%rdx),%xmm3
+    0.00 :   ae60:   movups %xmm3,0x30(%r14)
+    0.00 :   ae65:   movups %xmm2,0x20(%r14)
+    0.00 :   ae6a:   movups %xmm1,0x10(%r14)
+    0.00 :   ae6f:   movdqu %xmm0,(%r14)
+    0.00 :   ae74:   add    $0x40,%r14
+    0.00 :   ae78:   add    $0x40,%rdx
+    0.00 :   ae7c:   cmp    %rax,%r14
+    0.00 :   ae7f:   jb     ae50 <LZ4_decompress_safe+0x170>
+    0.00 :   ae81:   add    %rcx,%r13
+    0.00 :   ae84:   jmp    aea4 <LZ4_decompress_safe+0x1c4>
+    0.00 :   ae86:   cs nopw 0x0(%rax,%rax,1)
+    0.00 :   ae90:   movdqu 0x0(%r13),%xmm0
+    3.30 :   ae96:   movdqu %xmm0,(%r14)
+    4.24 :   ae9b:   add    %rax,%r13
+    0.67 :   ae9e:   add    %rax,%r14
+    0.67 :   aea1:   mov    %r14,%rax
+    1.24 :   aea4:   movzwl 0x0(%r13),%r10d
+    6.74 :   aea9:   lea    0x2(%r13),%rdi
+    1.80 :   aead:   mov    %rax,%rcx
+    0.00 :   aeb0:   sub    %r10,%rcx
+    2.73 :   aeb3:   and    $0xf,%r15d
+    1.13 :   aeb7:   cmp    $0xf,%r15
+    0.34 :   aebb:   jne    af10 <LZ4_decompress_safe+0x230>
+    0.00 :   aebd:   cmp    0x8(%rsp),%rdi
+    2.25 :   aec2:   jae    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   aec8:   movzbl 0x2(%r13),%edx
+    0.56 :   aecd:   add    $0x3,%r13
+    0.00 :   aed1:   cmp    $0xff,%rdx
+    0.90 :   aed8:   je     b002 <LZ4_decompress_safe+0x322>
+    0.00 :   aede:   mov    %r13,%rdi
+    0.00 :   aee1:   lea    0x1f(%rdx),%r14
+    0.23 :   aee5:   cmp    $0x10,%r14
+    0.45 :   aee9:   jb     acff <LZ4_decompress_safe+0x1f>
+    0.00 :   aeef:   add    $0x13,%rdx
+    0.56 :   aef3:   mov    %r8,%r14
+    0.11 :   aef6:   sub    %rax,%r14
+    0.22 :   aef9:   jbe    b236 <LZ4_decompress_safe+0x556>
+    0.00 :   aeff:   cmp    %r14,%rdx
+    0.00 :   af02:   jb     af25 <LZ4_decompress_safe+0x245>
+    0.00 :   af04:   jmp    b236 <LZ4_decompress_safe+0x556>
+    0.00 :   af09:   nopl   0x0(%rax)
+    0.00 :   af10:   lea    0x4(%r15),%rdx
+    1.24 :   af14:   lea    (%rax,%r15,1),%r14
+    1.35 :   af18:   add    $0x4,%r14
+    0.79 :   af1c:   cmp    %r8,%r14
+    1.23 :   af1f:   jae    b236 <LZ4_decompress_safe+0x556>
+    0.00 :   af25:   cmp    $0xf,%r15d
+    0.78 :   af29:   je     af3b <LZ4_decompress_safe+0x25b>
+    0.00 :   af2b:   cmp    $0x8,%r10w
+    1.79 :   af30:   jb     af3b <LZ4_decompress_safe+0x25b>
+    0.00 :   af32:   cmp    %rsi,%rcx
+    0.89 :   af35:   jae    add0 <LZ4_decompress_safe+0xf0>
+    0.00 :   af3b:   cmp    %rsi,%rcx
+    0.45 :   af3e:   jb     b5c3 <LZ4_decompress_safe+0x8e3>
+    0.00 :   af44:   lea    (%rax,%rdx,1),%r14
+    0.00 :   af48:   cmp    $0xf,%r10w
+    0.23 :   af4d:   jbe    b037 <LZ4_decompress_safe+0x357>
+    0.00 :   af53:   cmp    $0x3f,%r10w
+    0.45 :   af58:   jbe    afa0 <LZ4_decompress_safe+0x2c0>
+    0.00 :   af5a:   neg    %r10
+    0.23 :   af5d:   nopl   (%rax)
+    0.11 :   af60:   movdqu (%rax,%r10,1),%xmm0
+    4.80 :   af66:   movups 0x10(%rax,%r10,1),%xmm1
+    4.42 :   af6c:   movups 0x20(%rax,%r10,1),%xmm2
+    3.81 :   af72:   movups 0x30(%rax,%r10,1),%xmm3
+    0.78 :   af78:   movups %xmm3,0x30(%rax)
+    1.01 :   af7c:   movups %xmm2,0x20(%rax)
+    1.68 :   af80:   movups %xmm1,0x10(%rax)
+    1.35 :   af84:   movdqu %xmm0,(%rax)
+    0.79 :   af88:   add    $0x40,%rax
+    0.00 :   af8c:   cmp    %r14,%rax
+    0.11 :   af8f:   jb     af60 <LZ4_decompress_safe+0x280>
+    0.00 :   af91:   jmp    adec <LZ4_decompress_safe+0x10c>
+    0.00 :   af96:   cs nopw 0x0(%rax,%rax,1)
+    0.00 :   afa0:   mov    $0x10,%ecx
+    0.00 :   afa5:   sub    %r10,%rcx
+    0.00 :   afa8:   nopl   0x0(%rax,%rax,1)
+    0.00 :   afb0:   movups -0x10(%rax,%rcx,1),%xmm0
+    0.00 :   afb5:   movups %xmm0,(%rax)
+    0.00 :   afb8:   movdqu (%rax,%rcx,1),%xmm0
+    0.00 :   afbd:   movdqu %xmm0,0x10(%rax)
+    0.00 :   afc2:   add    $0x20,%rax
+    0.00 :   afc6:   cmp    %r14,%rax
+    0.00 :   afc9:   jb     afb0 <LZ4_decompress_safe+0x2d0>
+    0.00 :   afcb:   jmp    adec <LZ4_decompress_safe+0x10c>
+    0.00 :   afd0:   mov    $0xff,%ecx
+    0.00 :   afd5:   cmp    0x10(%rsp),%r13
+    0.00 :   afda:   jae    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   afe0:   movzbl 0x0(%r13),%eax
+    0.00 :   afe5:   inc    %r13
+    0.00 :   afe8:   add    %rax,%rcx
+    0.00 :   afeb:   cmp    $0xff,%rax
+    0.00 :   aff1:   je     afd5 <LZ4_decompress_safe+0x2f5>
+    0.00 :   aff3:   cmp    $0xffffffffffffffff,%rcx
+    0.00 :   aff7:   jne    ae22 <LZ4_decompress_safe+0x142>
+    0.00 :   affd:   jmp    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b002:   mov    $0xff,%edx
+    0.00 :   b007:   mov    %r13,%rdi
+    0.00 :   b00a:   cmp    0x8(%rsp),%rdi
+    0.00 :   b00f:   jae    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b015:   movzbl (%rdi),%r14d
+    0.00 :   b019:   inc    %rdi
+    0.00 :   b01c:   add    %r14,%rdx
+    0.00 :   b01f:   cmp    $0xff,%r14
+    0.00 :   b026:   je     b00a <LZ4_decompress_safe+0x32a>
+    0.00 :   b028:   cmp    $0xffffffffffffffff,%rdx
+    0.00 :   b02c:   jne    aee1 <LZ4_decompress_safe+0x201>
+    0.00 :   b032:   jmp    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b037:   cmp    $0x4,%r10
+    0.00 :   b03b:   je     b063 <LZ4_decompress_safe+0x383>
+    0.00 :   b03d:   cmp    $0x2,%r10d
+    0.00 :   b041:   je     b054 <LZ4_decompress_safe+0x374>
+    0.00 :   b043:   cmp    $0x1,%r10d
+    0.00 :   b047:   jne    b09f <LZ4_decompress_safe+0x3bf>
+    0.00 :   b049:   movzbl (%rcx),%ecx
+    0.00 :   b04c:   imul   $0x1010101,%ecx,%ecx
+    0.00 :   b052:   jmp    b065 <LZ4_decompress_safe+0x385>
+    0.00 :   b054:   movzwl (%rcx),%r10d
+    0.00 :   b058:   mov    %r10d,%ecx
+    0.00 :   b05b:   shl    $0x10,%ecx
+    0.00 :   b05e:   or     %r10d,%ecx
+    0.00 :   b061:   jmp    b065 <LZ4_decompress_safe+0x385>
+    0.00 :   b063:   mov    (%rcx),%ecx
+    0.00 :   b065:   mov    %ecx,(%rax)
+    0.00 :   b067:   mov    %ecx,0x4(%rax)
+    0.00 :   b06a:   cmp    $0x9,%rdx
+    0.00 :   b06e:   jl     adec <LZ4_decompress_safe+0x10c>
+    0.00 :   b074:   add    %rax,%rdx
+    0.00 :   b077:   lea    0x10(%rax),%r10
+    0.00 :   b07b:   cmp    %r10,%rdx
+    0.00 :   b07e:   cmovbe %r10,%rdx
+    0.00 :   b082:   lea    0x8(%rax),%r10
+    0.00 :   b086:   sub    %rax,%rdx
+    0.00 :   b089:   add    $0xfffffffffffffff7,%rdx
+    0.00 :   b08d:   cmp    $0x18,%rdx
+    0.00 :   b091:   jae    b122 <LZ4_decompress_safe+0x442>
+    0.00 :   b097:   mov    %rax,%r15
+    0.00 :   b09a:   jmp    b173 <LZ4_decompress_safe+0x493>
+    0.00 :   b09f:   cmp    $0x7,%r10w
+    0.00 :   b0a4:   jbe    b1de <LZ4_decompress_safe+0x4fe>
+    0.00 :   b0aa:   mov    (%rcx),%r10
+    0.00 :   b0ad:   mov    %r10,(%rax)
+    0.00 :   b0b0:   add    $0x8,%rcx
+    0.00 :   b0b4:   mov    %rcx,%r15
+    0.00 :   b0b7:   mov    (%r15),%rcx
+    0.00 :   b0ba:   mov    %rcx,0x8(%rax)
+    0.00 :   b0be:   cmp    $0x11,%rdx
+    0.00 :   b0c2:   jl     adec <LZ4_decompress_safe+0x10c>
+    0.00 :   b0c8:   mov    %rdi,(%rsp)
+    0.00 :   b0cc:   add    %rax,%rdx
+    0.00 :   b0cf:   lea    0x18(%rax),%rcx
+    0.00 :   b0d3:   cmp    %rcx,%rdx
+    0.00 :   b0d6:   cmovbe %rcx,%rdx
+    0.00 :   b0da:   lea    0x10(%rax),%rcx
+    0.00 :   b0de:   sub    %rax,%rdx
+    0.00 :   b0e1:   add    $0xffffffffffffffef,%rdx
+    0.00 :   b0e5:   cmp    $0x18,%rdx
+    0.00 :   b0e9:   jb     b0ff <LZ4_decompress_safe+0x41f>
+    0.00 :   b0eb:   mov    %rax,%rdi
+    0.00 :   b0ee:   sub    %r15,%rdi
+    0.00 :   b0f1:   add    $0x8,%rdi
+    0.00 :   b0f5:   cmp    $0x20,%rdi
+    0.00 :   b0f9:   jae    b18b <LZ4_decompress_safe+0x4ab>
+    0.00 :   b0ff:   mov    %r15,%r10
+    0.00 :   b102:   add    $0x8,%r10
+    0.00 :   b106:   mov    (%r10),%rax
+    0.00 :   b109:   mov    %rax,(%rcx)
+    0.00 :   b10c:   add    $0x8,%rcx
+    0.00 :   b110:   add    $0x8,%r10
+    0.00 :   b114:   cmp    %r14,%rcx
+    0.00 :   b117:   jb     b106 <LZ4_decompress_safe+0x426>
+    0.00 :   b119:   mov    (%rsp),%rdi
+    0.00 :   b11d:   jmp    adec <LZ4_decompress_safe+0x10c>
+    0.00 :   b122:   shr    $0x3,%rdx
+    0.00 :   b126:   inc    %rdx
+    0.00 :   b129:   mov    %rdx,%r13
+    0.00 :   b12c:   movabs $0x3ffffffffffffffc,%r15
+    0.00 :   b136:   and    %r15,%r13
+    0.00 :   b139:   lea    (%r10,%r13,8),%r10
+    0.00 :   b13d:   mov    %r13,(%rsp)
+    0.00 :   b141:   lea    (%rax,%r13,8),%r15
+    0.00 :   b145:   movd   %ecx,%xmm0
+    0.00 :   b149:   pshufd $0x0,%xmm0,%xmm0
+    0.00 :   b14e:   xor    %r13d,%r13d
+    0.00 :   b151:   movdqu %xmm0,0x8(%rax,%r13,8)
+    0.00 :   b158:   movdqu %xmm0,0x18(%rax,%r13,8)
+    0.00 :   b15f:   add    $0x4,%r13
+    0.00 :   b163:   cmp    %r13,(%rsp)
+    0.00 :   b167:   jne    b151 <LZ4_decompress_safe+0x471>
+    0.00 :   b169:   cmp    (%rsp),%rdx
+    0.00 :   b16d:   je     adec <LZ4_decompress_safe+0x10c>
+    0.00 :   b173:   mov    %ecx,(%r10)
+    0.00 :   b176:   mov    %ecx,0xc(%r15)
+    0.00 :   b17a:   mov    %r10,%r15
+    0.00 :   b17d:   add    $0x8,%r10
+    0.00 :   b181:   cmp    %r14,%r10
+    0.00 :   b184:   jb     b173 <LZ4_decompress_safe+0x493>
+    0.00 :   b186:   jmp    adec <LZ4_decompress_safe+0x10c>
+    0.00 :   b18b:   shr    $0x3,%rdx
+    0.00 :   b18f:   inc    %rdx
+    0.00 :   b192:   mov    %rdx,%rdi
+    0.00 :   b195:   movabs $0x3ffffffffffffffc,%r10
+    0.00 :   b19f:   and    %r10,%rdi
+    0.00 :   b1a2:   lea    (%r15,%rdi,8),%r10
+    0.00 :   b1a6:   lea    (%rcx,%rdi,8),%rcx
+    0.00 :   b1aa:   xor    %r13d,%r13d
+    0.00 :   b1ad:   movdqu 0x8(%r15,%r13,8),%xmm0
+    0.00 :   b1b4:   movups 0x18(%r15,%r13,8),%xmm1
+    0.00 :   b1ba:   movdqu %xmm0,0x10(%rax,%r13,8)
+    0.00 :   b1c1:   movups %xmm1,0x20(%rax,%r13,8)
+    0.00 :   b1c7:   add    $0x4,%r13
+    0.00 :   b1cb:   cmp    %r13,%rdi
+    0.00 :   b1ce:   jne    b1ad <LZ4_decompress_safe+0x4cd>
+    0.00 :   b1d0:   cmp    %rdi,%rdx
+    0.00 :   b1d3:   jne    b102 <LZ4_decompress_safe+0x422>
+    0.00 :   b1d9:   jmp    b119 <LZ4_decompress_safe+0x439>
+    0.00 :   b1de:   movl   $0x0,(%rax)
+    0.00 :   b1e4:   movzbl (%rcx),%r15d
+    0.00 :   b1e8:   mov    %r15b,(%rax)
+    0.00 :   b1eb:   movzbl 0x1(%rcx),%r15d
+    0.00 :   b1f0:   mov    %r15b,0x1(%rax)
+    0.00 :   b1f4:   movzbl 0x2(%rcx),%r15d
+    0.00 :   b1f9:   mov    %r15b,0x2(%rax)
+    0.00 :   b1fd:   movzbl 0x3(%rcx),%r15d
+    0.00 :   b202:   mov    %r15b,0x3(%rax)
+    0.00 :   b206:   shl    $0x2,%r10d
+    0.00 :   b20a:   mov    (%r10,%rbx,1),%r13d
+    0.00 :   b20e:   lea    (%rcx,%r13,1),%r15
+    0.00 :   b212:   mov    (%rcx,%r13,1),%ecx
+    0.00 :   b216:   mov    %ecx,0x4(%rax)
+    0.00 :   b219:   movslq (%r10,%r11,1),%rcx
+    0.00 :   b21d:   sub    %rcx,%r15
+    0.00 :   b220:   mov    (%r15),%rcx
+    0.00 :   b223:   mov    %rcx,0x8(%rax)
+    0.00 :   b227:   cmp    $0x11,%rdx
+    0.00 :   b22b:   jl     adec <LZ4_decompress_safe+0x10c>
+    0.00 :   b231:   jmp    b0c8 <LZ4_decompress_safe+0x3e8>
+    0.00 :   b236:   lea    -0x10(%r12),%r13
+    0.11 :   b23b:   lea    -0x20(%rbp),%rbx
+    0.00 :   b23f:   jmp    b47b <LZ4_decompress_safe+0x79b>
+    0.00 :   b244:   cmp    $0x1,%edx
+    0.00 :   b247:   jne    b254 <LZ4_decompress_safe+0x574>
+    0.00 :   b249:   xor    %eax,%eax
+    0.00 :   b24b:   cmpb   $0x10,(%rdi)
+    0.00 :   b24e:   jb     ad04 <LZ4_decompress_safe+0x24>
+    0.00 :   b254:   xor    %eax,%eax
+    0.00 :   b256:   cmp    $0x2,%edx
+    0.00 :   b259:   setge  %al
+    0.00 :   b25c:   not    %eax
+    0.00 :   b25e:   jmp    ad04 <LZ4_decompress_safe+0x24>
+    0.00 :   b263:   lea    0x1(%rdi),%rax
+    0.00 :   b267:   movzbl (%rdi),%edx
+    0.00 :   b26a:   mov    %edx,%ecx
+    0.00 :   b26c:   shr    $0x4,%ecx
+    0.00 :   b26f:   cmp    $0xf,%ecx
+    0.00 :   b272:   je     b30f <LZ4_decompress_safe+0x62f>
+    0.00 :   b278:   nopl   0x0(%rax,%rax,1)
+    0.00 :   b280:   mov    %ecx,%r15d
+    0.00 :   b283:   cmp    %r13,%rax
+    0.00 :   b286:   jae    b5cd <LZ4_decompress_safe+0x8ed>
+    0.00 :   b28c:   cmp    %rbx,%r14
+    0.00 :   b28f:   ja     b5cd <LZ4_decompress_safe+0x8ed>
+    0.00 :   b295:   movdqu (%rax),%xmm0
+    0.00 :   b299:   movdqu %xmm0,(%r14)
+    0.00 :   b29e:   add    %r15,%r14
+    0.00 :   b2a1:   movzwl (%rax,%r15,1),%r8d
+    0.00 :   b2a6:   movzwl %r8w,%r10d
+    0.00 :   b2aa:   lea    (%rax,%r15,1),%rdi
+    0.00 :   b2ae:   add    $0x2,%rdi
+    0.00 :   b2b2:   mov    %r14,%rcx
+    0.00 :   b2b5:   sub    %r10,%rcx
+    0.00 :   b2b8:   and    $0xf,%edx
+    0.00 :   b2bb:   cmp    $0xf,%edx
+    0.00 :   b2be:   je     b42f <LZ4_decompress_safe+0x74f>
+    0.00 :   b2c4:   cmp    $0x8,%r8w
+    0.00 :   b2c9:   jb     b42f <LZ4_decompress_safe+0x74f>
+    0.00 :   b2cf:   cmp    %rsi,%rcx
+    0.00 :   b2d2:   jb     b42f <LZ4_decompress_safe+0x74f>
+    0.00 :   b2d8:   add    %r15,%rax
+    0.00 :   b2db:   mov    (%rcx),%r8
+    0.00 :   b2de:   mov    %r8,(%r14)
+    0.00 :   b2e1:   mov    0x8(%rcx),%r8
+    0.00 :   b2e5:   mov    %r8,0x8(%r14)
+    0.00 :   b2e9:   movzwl 0x10(%rcx),%ecx
+    0.00 :   b2ed:   mov    %cx,0x10(%r14)
+    0.00 :   b2f2:   add    %rdx,%r14
+    0.00 :   b2f5:   add    $0x4,%r14
+    0.00 :   b2f9:   movzbl 0x2(%rax),%edx
+    0.00 :   b2fd:   add    $0x3,%rax
+    0.00 :   b301:   mov    %edx,%ecx
+    0.00 :   b303:   shr    $0x4,%ecx
+    0.00 :   b306:   cmp    $0xf,%ecx
+    0.00 :   b309:   jne    b280 <LZ4_decompress_safe+0x5a0>
+    0.00 :   b30f:   cmp    0x10(%rsp),%rax
+    0.00 :   b314:   jae    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b31a:   movzbl (%rax),%eax
+    0.00 :   b31d:   add    $0x2,%rdi
+    0.00 :   b321:   cmp    $0xff,%rax
+    0.00 :   b327:   je     b671 <LZ4_decompress_safe+0x991>
+    0.00 :   b32d:   lea    0xf(%rax),%rcx
+    0.00 :   b331:   mov    $0xf,%r15d
+    0.00 :   b337:   cmp    $0xffffffffffffffff,%rax
+    0.00 :   b33b:   cmovne %rcx,%r15
+    0.00 :   b33f:   je     acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b345:   cmp    $0xfffffffffffffff3,%rcx
+    0.00 :   b349:   ja     acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b34f:   lea    0xc(%r15),%rax
+    0.00 :   b353:   mov    %rbp,%rcx
+    0.00 :   b356:   sub    %r14,%rcx
+    0.00 :   b359:   cmp    %rcx,%rax
+    0.00 :   b35c:   ja     b56e <LZ4_decompress_safe+0x88e>
+    0.00 :   b362:   lea    0x8(%r15),%r9
+    0.00 :   b366:   mov    %r12,%r8
+    0.00 :   b369:   sub    %rdi,%r8
+    0.00 :   b36c:   cmp    %r8,%r9
+    0.00 :   b36f:   ja     b574 <LZ4_decompress_safe+0x894>
+    0.00 :   b375:   lea    (%r14,%r15,1),%rax
+    0.00 :   b379:   lea    0x8(%r14),%rcx
+    0.00 :   b37d:   cmp    %rcx,%rax
+    0.00 :   b380:   cmova  %rax,%rcx
+    0.11 :   b384:   mov    %r14,%r9
+    0.00 :   b387:   not    %r9
+    0.00 :   b38a:   add    %rcx,%r9
+    0.00 :   b38d:   cmp    $0x38,%r9
+    0.00 :   b391:   jb     b3f8 <LZ4_decompress_safe+0x718>
+    0.00 :   b393:   mov    %r14,%rcx
+    0.00 :   b396:   sub    %rdi,%rcx
+    0.00 :   b399:   cmp    $0x20,%rcx
+    0.00 :   b39d:   jb     b3f8 <LZ4_decompress_safe+0x718>
+    0.00 :   b39f:   shr    $0x3,%r9
+    0.00 :   b3a3:   inc    %r9
+    0.00 :   b3a6:   mov    %r9,%r10
+    0.00 :   b3a9:   movabs $0x3ffffffffffffffc,%rcx
+    0.00 :   b3b3:   and    %rcx,%r10
+    0.00 :   b3b6:   lea    (%rdi,%r10,8),%rcx
+    0.00 :   b3ba:   lea    (%r14,%r10,8),%r8
+    0.00 :   b3be:   xor    %r11d,%r11d
+    0.00 :   b3c1:   data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   b3d0:   movdqu (%rdi,%r11,8),%xmm0
+    0.00 :   b3d6:   movups 0x10(%rdi,%r11,8),%xmm1
+    0.00 :   b3dc:   movdqu %xmm0,(%r14,%r11,8)
+    0.00 :   b3e2:   movups %xmm1,0x10(%r14,%r11,8)
+    0.00 :   b3e8:   add    $0x4,%r11
+    0.00 :   b3ec:   cmp    %r11,%r10
+    0.00 :   b3ef:   jne    b3d0 <LZ4_decompress_safe+0x6f0>
+    0.00 :   b3f1:   cmp    %r10,%r9
+    0.00 :   b3f4:   jne    b400 <LZ4_decompress_safe+0x720>
+    0.00 :   b3f6:   jmp    b413 <LZ4_decompress_safe+0x733>
+    0.00 :   b3f8:   mov    %rdi,%rcx
+    0.00 :   b3fb:   mov    %r14,%r8
+    0.00 :   b3fe:   xchg   %ax,%ax
+    0.00 :   b400:   mov    (%rcx),%r9
+    0.00 :   b403:   mov    %r9,(%r8)
+    0.11 :   b406:   add    $0x8,%r8
+    0.00 :   b40a:   add    $0x8,%rcx
+    0.00 :   b40e:   cmp    %rax,%r8
+    0.00 :   b411:   jb     b400 <LZ4_decompress_safe+0x720>
+    0.00 :   b413:   movzwl (%rdi,%r15,1),%r10d
+    0.00 :   b418:   add    %r15,%rdi
+    0.00 :   b41b:   add    $0x2,%rdi
+    0.00 :   b41f:   mov    %rax,%rcx
+    0.00 :   b422:   sub    %r10,%rcx
+    0.00 :   b425:   and    $0xf,%edx
+    0.00 :   b428:   cmp    $0xf,%edx
+    0.00 :   b42b:   jne    b477 <LZ4_decompress_safe+0x797>
+    0.00 :   b42d:   jmp    b437 <LZ4_decompress_safe+0x757>
+    0.00 :   b42f:   mov    %r14,%rax
+    0.00 :   b432:   cmp    $0xf,%edx
+    0.00 :   b435:   jne    b477 <LZ4_decompress_safe+0x797>
+    0.00 :   b437:   cmp    0x8(%rsp),%rdi
+    0.00 :   b43c:   jae    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b442:   movzbl (%rdi),%r8d
+    0.00 :   b446:   inc    %rdi
+    0.00 :   b449:   cmp    $0xff,%r8
+    0.00 :   b450:   je     b698 <LZ4_decompress_safe+0x9b8>
+    0.00 :   b456:   lea    0xf(%r8),%r9
+    0.00 :   b45a:   mov    $0xf,%edx
+    0.00 :   b45f:   cmp    $0xffffffffffffffff,%r8
+    0.00 :   b463:   cmovne %r9,%rdx
+    0.00 :   b467:   je     acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b46d:   cmp    $0xffffffffffffffef,%r9
+    0.00 :   b471:   ja     acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b477:   add    $0x4,%rdx
+    0.00 :   b47b:   cmp    %rsi,%rcx
+    0.00 :   b47e:   jb     b5c3 <LZ4_decompress_safe+0x8e3>
+    0.00 :   b484:   lea    0xc(%rdx),%r9
+    0.00 :   b488:   mov    %rbp,%r8
+    0.00 :   b48b:   sub    %rax,%r8
+    0.00 :   b48e:   cmp    %r8,%r9
+    0.00 :   b491:   ja     b5d5 <LZ4_decompress_safe+0x8f5>
+    0.00 :   b497:   lea    (%rax,%rdx,1),%r14
+    0.00 :   b49b:   cmp    $0x7,%r10d
+    0.00 :   b49f:   jbe    b60b <LZ4_decompress_safe+0x92b>
+    0.00 :   b4a5:   mov    (%rcx),%r8
+    0.00 :   b4a8:   mov    %r8,(%rax)
+    0.00 :   b4ab:   add    $0x8,%rcx
+    0.00 :   b4af:   mov    %rcx,%r8
+    0.00 :   b4b2:   mov    (%r8),%rcx
+    0.00 :   b4b5:   mov    %rcx,0x8(%rax)
+    0.00 :   b4b9:   cmp    $0x11,%rdx
+    0.00 :   b4bd:   jl     b263 <LZ4_decompress_safe+0x583>
+    0.00 :   b4c3:   add    %rax,%rdx
+    0.00 :   b4c6:   lea    0x18(%rax),%rcx
+    0.00 :   b4ca:   cmp    %rcx,%rdx
+    0.00 :   b4cd:   cmovbe %rcx,%rdx
+    0.00 :   b4d1:   lea    0x10(%rax),%rcx
+    0.00 :   b4d5:   sub    %rax,%rdx
+    0.00 :   b4d8:   add    $0xffffffffffffffef,%rdx
+    0.00 :   b4dc:   cmp    $0x48,%rdx
+    0.00 :   b4e0:   jb     b4f2 <LZ4_decompress_safe+0x812>
+    0.00 :   b4e2:   mov    %rax,%r9
+    0.00 :   b4e5:   sub    %r8,%r9
+    0.00 :   b4e8:   add    $0x8,%r9
+    0.00 :   b4ec:   cmp    $0x20,%r9
+    0.00 :   b4f0:   jae    b518 <LZ4_decompress_safe+0x838>
+    0.00 :   b4f2:   mov    %r8,%r9
+    0.00 :   b4f5:   add    $0x8,%r9
+    0.00 :   b4f9:   nopl   0x0(%rax)
+    0.00 :   b500:   mov    (%r9),%rax
+    0.11 :   b503:   mov    %rax,(%rcx)
+    0.00 :   b506:   add    $0x8,%rcx
+    0.00 :   b50a:   add    $0x8,%r9
+    0.00 :   b50e:   cmp    %r14,%rcx
+    0.00 :   b511:   jb     b500 <LZ4_decompress_safe+0x820>
+    0.00 :   b513:   jmp    b263 <LZ4_decompress_safe+0x583>
+    0.00 :   b518:   shr    $0x3,%rdx
+    0.00 :   b51c:   inc    %rdx
+    0.00 :   b51f:   mov    %rdx,%r10
+    0.00 :   b522:   movabs $0x3ffffffffffffffc,%r9
+    0.00 :   b52c:   and    %r9,%r10
+    0.00 :   b52f:   lea    (%r8,%r10,8),%r9
+    0.00 :   b533:   lea    (%rcx,%r10,8),%rcx
+    0.00 :   b537:   xor    %r11d,%r11d
+    0.00 :   b53a:   nopw   0x0(%rax,%rax,1)
+    0.00 :   b540:   movdqu 0x8(%r8,%r11,8),%xmm0
+    0.00 :   b547:   movups 0x18(%r8,%r11,8),%xmm1
+    0.00 :   b54d:   movdqu %xmm0,0x10(%rax,%r11,8)
+    0.00 :   b554:   movups %xmm1,0x20(%rax,%r11,8)
+    0.00 :   b55a:   add    $0x4,%r11
+    0.00 :   b55e:   cmp    %r11,%r10
+    0.00 :   b561:   jne    b540 <LZ4_decompress_safe+0x860>
+    0.00 :   b563:   cmp    %r10,%rdx
+    0.00 :   b566:   je     b263 <LZ4_decompress_safe+0x583>
+    0.00 :   b56c:   jmp    b4f5 <LZ4_decompress_safe+0x815>
+    0.00 :   b56e:   sub    %rdi,%r12
+    0.00 :   b571:   mov    %r12,%r8
+    0.00 :   b574:   cmp    %rcx,%r15
+    0.00 :   b577:   ja     b5a2 <LZ4_decompress_safe+0x8c2>
+    0.00 :   b579:   cmp    %r8,%r15
+    0.00 :   b57c:   jne    b5a2 <LZ4_decompress_safe+0x8c2>
+    0.00 :   b57e:   mov    %rdi,%rax
+    0.00 :   b581:   mov    %r14,%rdi
+    0.00 :   b584:   mov    %rsi,%rbx
+    0.00 :   b587:   mov    %rax,%rsi
+    0.00 :   b58a:   mov    %r15,%rdx
+    0.00 :   b58d:   call   1110 <memmove@plt>
+    0.00 :   b592:   mov    %rbx,%rsi
+    0.00 :   b595:   add    %r15,%r14
+    0.00 :   b598:   mov    %r14,%rax
+    0.00 :   b59b:   sub    %esi,%eax
+    0.00 :   b59d:   jmp    ad04 <LZ4_decompress_safe+0x24>
+    0.00 :   b5a2:   cmp    %r8,%r15
+    0.00 :   b5a5:   ja     acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b5ab:   cmp    %rcx,%rax
+    0.00 :   b5ae:   mov    $0xffffffff,%eax
+    0.00 :   b5b3:   jbe    ad04 <LZ4_decompress_safe+0x24>
+    0.00 :   b5b9:   mov    $0xfffffffe,%eax
+    0.00 :   b5be:   jmp    ad04 <LZ4_decompress_safe+0x24>
+    0.00 :   b5c3:   mov    $0xfffffffd,%eax
+    0.00 :   b5c8:   jmp    ad04 <LZ4_decompress_safe+0x24>
+    0.00 :   b5cd:   mov    %rax,%rdi
+    0.00 :   b5d0:   jmp    b34f <LZ4_decompress_safe+0x66f>
+    0.00 :   b5d5:   mov    %rsi,%r15
+    0.00 :   b5d8:   lea    0x5(%rdx),%rsi
+    0.00 :   b5dc:   cmp    %r8,%rsi
+    0.00 :   b5df:   ja     b5b9 <LZ4_decompress_safe+0x8d9>
+    0.00 :   b5e1:   mov    %rdi,%r14
+    0.00 :   b5e4:   mov    %rax,%rdi
+    0.00 :   b5e7:   mov    %rcx,%rsi
+    0.00 :   b5ea:   call   14360 <LZ4_copyMatchExact>
+    0.00 :   b5ef:   mov    %r14,%rdi
+    0.00 :   b5f2:   mov    %rax,%r14
+    0.00 :   b5f5:   cmp    %rbp,%rax
+    0.00 :   b5f8:   mov    %r15,%rsi
+    0.00 :   b5fb:   jne    b263 <LZ4_decompress_safe+0x583>
+    0.00 :   b601:   mov    %rbp,%rax
+    0.00 :   b604:   sub    %esi,%eax
+    0.00 :   b606:   jmp    ad04 <LZ4_decompress_safe+0x24>
+    0.00 :   b60b:   movl   $0x0,(%rax)
+    0.00 :   b611:   movzbl (%rcx),%r8d
+    0.00 :   b615:   mov    %r8b,(%rax)
+    0.00 :   b618:   movzbl 0x1(%rcx),%r8d
+    0.00 :   b61d:   mov    %r8b,0x1(%rax)
+    0.00 :   b621:   movzbl 0x2(%rcx),%r8d
+    0.00 :   b626:   mov    %r8b,0x2(%rax)
+    0.00 :   b62a:   movzbl 0x3(%rcx),%r8d
+    0.00 :   b62f:   mov    %r8b,0x3(%rax)
+    0.00 :   b633:   shl    $0x2,%r10d
+    0.00 :   b637:   lea    0x9b72(%rip),%r8        # 151b0 <inc32table>
+    0.00 :   b63e:   mov    (%r10,%r8,1),%r9d
+    0.00 :   b642:   lea    (%rcx,%r9,1),%r8
+    0.00 :   b646:   mov    (%rcx,%r9,1),%ecx
+    0.00 :   b64a:   mov    %ecx,0x4(%rax)
+    0.00 :   b64d:   lea    0x9b7c(%rip),%rcx        # 151d0 <dec64table>
+    0.00 :   b654:   movslq (%r10,%rcx,1),%rcx
+    0.00 :   b658:   sub    %rcx,%r8
+    0.00 :   b65b:   mov    (%r8),%rcx
+    0.00 :   b65e:   mov    %rcx,0x8(%rax)
+    0.00 :   b662:   cmp    $0x11,%rdx
+    0.00 :   b666:   jl     b263 <LZ4_decompress_safe+0x583>
+    0.00 :   b66c:   jmp    b4c3 <LZ4_decompress_safe+0x7e3>
+    0.00 :   b671:   mov    $0xff,%eax
+    0.00 :   b676:   cmp    0x10(%rsp),%rdi
+    0.00 :   b67b:   jae    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b681:   movzbl (%rdi),%ecx
+    0.00 :   b684:   inc    %rdi
+    0.00 :   b687:   add    %rcx,%rax
+    0.00 :   b68a:   cmp    $0xff,%rcx
+    0.00 :   b691:   je     b676 <LZ4_decompress_safe+0x996>
+    0.00 :   b693:   jmp    b32d <LZ4_decompress_safe+0x64d>
+    0.00 :   b698:   mov    $0xff,%r8d
+    0.00 :   b69e:   cmp    0x8(%rsp),%rdi
+    0.00 :   b6a3:   jae    acff <LZ4_decompress_safe+0x1f>
+    0.00 :   b6a9:   movzbl (%rdi),%edx
+    0.00 :   b6ac:   inc    %rdi
+    0.00 :   b6af:   add    %rdx,%r8
+    0.00 :   b6b2:   cmp    $0xff,%rdx
+    0.00 :   b6b9:   je     b69e <LZ4_decompress_safe+0x9be>
+    0.00 :   b6bb:   jmp    b456 <LZ4_decompress_safe+0x776>

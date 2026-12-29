@@ -1,0 +1,10 @@
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop 2
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlock.abi0 760
+runtime.goexit.abi0;runtime.main;runtime.doInit1;godebug.init.0;godebug.setUpdate;runtime.godebugNotify;godebug.update;sync.(*HashTrieMap[go.shape.interface {},go.shape.interface {}]).Range;sync.(*HashTrieMap[go.shape.interface {},go.shape.interface {}]).initSlow;runtime.newobject;runtime.mallocgc;runtime.mallocgcSmallScanNoHeader 1
+runtime.morestack.abi0;runtime.newstack 1
+runtime.morestack.abi0;runtime.newstack;runtime.goschedImpl;runtime.schedule;runtime.(*timers).check 1
+runtime.rt0_go.abi0;runtime.schedinit;cpu.Initialize;cpu.doinit;runtime.newobject;runtime.mallocgc;runtime.mallocgcSmallScanNoHeader;runtime.(*mcache).nextFree;runtime.(*mcache).refill;runtime.(*mcentral).cacheSpan;runtime.(*mcentral).grow;runtime.(*mheap).alloc;runtime.(*mheap).alloc.func1;runtime.(*mheap).allocSpan;runtime.(*mheap).grow;runtime.sysMap;runtime.sysMapOS;runtime.sysMmap.abi0;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.rt0_go.abi0;runtime.schedinit;runtime.goenvs_unix;runtime.gostring;runtime.mallocgc;runtime.mallocgcSmallNoscan;runtime.(*mcache).refill 1
+runtime.rt0_go.abi0;runtime.schedinit;runtime.parseRuntimeDebugVars;runtime.parsegodebug 1
+runtime.rt0_go.abi0;runtime.testAtomic64;[unknown];[unknown] 1

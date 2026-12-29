@@ -1,0 +1,10 @@
+_rt0_amd64_linux;[unknown] 1
+_rt0_amd64_linux;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.check;[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown];[unknown] 1
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlock.abi0 693
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;lz4block.decodeBlock.abi0;runtime.memmove 11
+runtime.goexit.abi0;runtime.main;main.main;main.run;main.decodeLoop;lz4block.UncompressBlock;runtime.sigreturn__sigaction.abi0;runtime.sigtramp.abi0;runtime.sigtrampgo;runtime.sighandler;runtime.doSigPreempt;runtime.isAsyncSafePoint;runtime.findfunc 1
+runtime.morestack.abi0;runtime.newstack;runtime.schedule 1
+runtime.rt0_go.abi0;[unknown] 1
+runtime.rt0_go.abi0;runtime.args.abi0;runtime.args;runtime.sysargs;runtime.sysauxv;runtime.vdsoauxv;runtime.vdsoFindVersion;bytealg.IndexByteString.abi0;[unknown] 1
+runtime.rt0_go.abi0;runtime.schedinit;runtime.itabsinit;runtime.(*itabTableType).add;[unknown] 1

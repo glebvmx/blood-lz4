@@ -20,3 +20,11 @@ Port of the decoding algorithm and adaptations of test cases from
 https://github.com/glebvmx/rattle-rnd/tree/5fdfae7de9def70c0ff9131015d52b8feb4e4057
 Changes include the native Blood implementation, a fixed-capacity output
 contract, and an independent multi-language benchmark and test harness.
+
+v0.1.1 profiling materials in results/v0.1.1/codegen include disassembly
+of measured binaries. The third-party notices are in codegen/licenses
+alongside the listings. The Go comparison uses pierrec/lz4/v4 v4.2.0
+(cfe76d53e0b97945ca29f44db14a7bf72d2238fc) and the Go 1.25.5 runtime.
+The C runner uses liblz4 v1.12.0 (36f36d0f3e59668936da3d2b3a48e85cd1613062).
+The period expansion experiments build on the overlapping copy strategies
+documented in pierrec/lz4's generic and amd64 decoders.
