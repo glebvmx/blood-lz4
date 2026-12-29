@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "namespace": "blood-lz4",
+  "source": {
+    "project": "github.com/glebvmx/blood-lz4#1516452677",
+    "path": "docs/ctx/project.yaml"
+  },
+  "milestones": [
+    {
+      "id": "BLZ-V1",
+      "title": "blood-lz4 v0.1.0",
+      "goal": "Publish a native Blood decoder and a reproducible comparison with Rattle, Go and liblz4.",
+      "position": 1
+    }
+  ],
+  "tasks": [
+    {
+      "id": "BLZ-01",
+      "title": "Blood decoder and safety",
+      "description": "Port the independent raw LZ4 decoder from rattle-rnd v0.1.5 with an explicit destination bound.",
+      "acceptance": [
+        "Normal and Strict, overlap and malformed input pass unit, property, guard and differential tests on native Blood.",
+        "Pin sources and toolchains, document static and runtime guarantees, licensing and compiler limitations."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V1",
+      "depends_on": [],
+      "repositories": [
+        "github.com/glebvmx/blood-lz4"
+      ]
+    },
+    {
+      "id": "BLZ-02",
+      "title": "Performance study",
+      "description": "Measure the baseline, profile and improve the decoder on the selected benchmark machine.",
+      "acceptance": [
+        "Six modes run on all 48 common inputs, pinned CPU, independent samples, checked output, CSV and JSON.",
+        "Show before and after, regressions, statistical summaries, build metrics, limitations and graphs."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V1",
+      "depends_on": [],
+      "repositories": [
+        "github.com/glebvmx/blood-lz4"
+      ]
+    },
+    {
+      "id": "BLZ-03",
+      "title": "Release candidate v0.1.0",
+      "description": "Prepare reproducible source release of github.com/glebvmx/blood-lz4.",
+      "acceptance": [
+        "English and Russian usage, architecture and reproduction instructions are included.",
+        "GitHub Actions correctness passes for the release candidate. Independent review gates publication."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V1",
+      "depends_on": [],
+      "repositories": [
+        "github.com/glebvmx/blood-lz4"
+      ]
+    }
+  ]
+}

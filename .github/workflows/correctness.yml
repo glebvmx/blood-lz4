@@ -23,6 +23,7 @@ jobs:
           export PATH="$PWD/.work/blood:$PATH"
           trap 'head -40 .work/diagnostics | sed "s/^/::error::/"' ERR
           blood check 2>&1 | tee .work/diagnostics
+          blood test --release 2>&1 | tee .work/diagnostics
           blood test --release --seeds 32 2>&1 | tee .work/diagnostics
           blood test --asan 2>&1 | tee .work/diagnostics
           blood build --release --opt 3 driver.main -o bin/blood 2>&1 | tee .work/diagnostics
@@ -37,5 +38,6 @@ jobs:
           clang -O3 -DNDEBUG -I.work/lz4/lib bench/c/main.c .work/lz4/lib/lz4.c -o bin/cdec 2>&1 | tee .work/diagnostics
           go build -trimpath -o bin/godec ./cmd/godec 2>&1 | tee .work/diagnostics
           go build -trimpath -o bin/check ./cmd/check 2>&1 | tee .work/diagnostics
+          go build -trimpath -o bin/bench ./cmd/bench 2>&1 | tee .work/diagnostics
           go run ./cmd/rattlesetup 2>&1 | tee .work/diagnostics
           bin/check 2>&1 | tee .work/diagnostics
