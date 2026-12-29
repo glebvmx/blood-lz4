@@ -88,7 +88,7 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
         // Rattle's short-sequence probe. At most 14 literals, two offset
         // bytes and one extension. Both snapshots fit the physical slices.
         // A miss changes neither the cursors nor the output.
-        if literals < 15 && src.len - pos >= 17 && dst.len - used >= 46 {
+        if literals < 15 && src.len - pos >= 17 && dst.len - used >= 78 {
             let offset_at = pos + literals
             let d = std.bytes.load_u16_le(src, offset_at).to_u64()
             let run = (token & 15) + 4
@@ -98,13 +98,18 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
                 next += 1
             }
             let start = used + literals
-            if run <= 32 && run <= d && d <= start {
+            if run <= 64 && run <= d && d <= start {
                 let head = std.simd.u8x16.load(src, pos)
                 std.simd.u8x16.store(head, mut dst, used)
                 // The dictionary may include literals written just above.
                 // Only the first run bytes of this snapshot are committed.
                 let copy = std.simd.u8x32.load(dst, start - d)
                 std.simd.u8x32.store(copy, mut dst, start)
+                if run > 32 {
+                    let tail = start + run - 32
+                    let more = std.simd.u8x32.load(dst, tail - d)
+                    std.simd.u8x32.store(more, mut dst, tail)
+                }
                 pos = next
                 used = start + run
                 last_match = run
