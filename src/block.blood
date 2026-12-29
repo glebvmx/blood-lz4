@@ -92,14 +92,17 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
             let offset_at = pos + literals
             let d = std.bytes.load_u16_le(src, offset_at).to_u64()
             let run = (token & 15) + 4
-            let extended = ((token & 15) + 1) >> 4
-            let extra = src[offset_at + 2].to_u64()
-            let next = offset_at + 2 + extended
-            run += extended * extra
+            let next = offset_at + 2
+            if run == 19 {
+                run += src[next].to_u64()
+                next += 1
+            }
             let start = used + literals
             if run <= 64 && run <= d && d <= start {
-                let head = std.simd.u8x16.load(src, pos)
-                std.simd.u8x16.store(head, mut dst, used)
+                if literals != 0 {
+                    let head = std.simd.u8x16.load(src, pos)
+                    std.simd.u8x16.store(head, mut dst, used)
+                }
                 // The dictionary may include literals written just above.
                 // Only the first run bytes of this snapshot are committed.
                 let copy = std.simd.u8x32.load(dst, start - d)
