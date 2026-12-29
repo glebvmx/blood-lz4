@@ -11,6 +11,12 @@
       "title": "blood-lz4 v0.1.0",
       "goal": "Publish a native Blood decoder and a reproducible comparison with Rattle, Go and liblz4.",
       "position": 1
+    },
+    {
+      "id": "BLZ-V2",
+      "title": "blood-lz4 v0.1.1",
+      "goal": "Measure decoder bottlenecks, test bounded optimizations and publish evidence on the Ryzen 5900X.",
+      "position": 2
     }
   ],
   "tasks": [
@@ -55,6 +61,68 @@
       "priority": 1,
       "milestone": "BLZ-V1",
       "depends_on": [],
+      "repositories": [
+        "github.com/glebvmx/blood-lz4"
+      ]
+    },
+    {
+      "id": "PE-01",
+      "title": "Audit inputs and baseline",
+      "description": "Repeat the v0.1.0 matrix using the pinned binaries.",
+      "acceptance": [
+        "Verify 48 inputs, DCE, checksum and cache sensitivity."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V2",
+      "depends_on": [],
+      "repositories": [
+        "github.com/glebvmx/blood-lz4"
+      ]
+    },
+    {
+      "id": "PE-02",
+      "title": "Profile the bottlenecks",
+      "description": "Collect PMU and disassembly evidence for all decoders and generic Go.",
+      "acceptance": [
+        "Analyze offsets, sequence mix, branches, samples and stalls."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V2",
+      "depends_on": [
+        "PE-01"
+      ],
+      "repositories": [
+        "github.com/glebvmx/blood-lz4"
+      ]
+    },
+    {
+      "id": "PE-03",
+      "title": "Optimize the Blood decoder",
+      "description": "Check each change in isolation.",
+      "acceptance": [
+        "Keep paired measurements, bounds, Strict semantics and zero allocations."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V2",
+      "depends_on": [
+        "PE-02"
+      ],
+      "repositories": [
+        "github.com/glebvmx/blood-lz4"
+      ]
+    },
+    {
+      "id": "PE-04",
+      "title": "Verify and release v0.1.1",
+      "description": "Publish evidence and limitations in both languages.",
+      "acceptance": [
+        "Report 30 observations per case, confidence intervals and regressions. Verify CI and independent review."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V2",
+      "depends_on": [
+        "PE-03"
+      ],
       "repositories": [
         "github.com/glebvmx/blood-lz4"
       ]
