@@ -58,6 +58,13 @@ priv fn expand(mut dst: [u8], start: u64, distance: u64, count: u64) {
             std.simd.u8x32.store(lane, mut dst, pos)
             pos += 32
         }
+        if pos < end && distance >= 32 {
+            // Back up the last lane so it ends exactly at the match
+            // boundary. With distance >= 32 its source is already final.
+            let tail = std.simd.u8x32.load(dst, end - 32 - distance)
+            std.simd.u8x32.store(tail, mut dst, end - 32)
+            return
+        }
     }
     // The exact tail can overlap. No caller-owned slack is required.
     while pos < end {
