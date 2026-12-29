@@ -74,6 +74,40 @@ priv fn expand(mut dst: [u8], start: u64, distance: u64, count: u64) {
     }
 }
 
+// Caller has reserved 18 input bytes and 78 output bytes. A miss leaves
+// the cursors, output and final-match policy unchanged.
+@inline(always)
+priv fn short(src: [u8], mut dst: [u8], mut pos: u64, mut used: u64, mut last: u64) -> bool {
+    let token = src[pos].to_u64()
+    let literals = token >> 4
+    if literals == 15 { return false }
+    let offset_at = pos + 1 + literals
+    let d = std.bytes.load_u16_le(src, offset_at).to_u64()
+    let run = (token & 15) + 4
+    let next = offset_at + 2
+    if run == 19 {
+        run += src[next].to_u64()
+        next += 1
+    }
+    let start = used + literals
+    if run > 64 || run > d || d > start { return false }
+    let head = std.simd.u8x16.load(src, pos + 1)
+    std.simd.u8x16.store(head, mut dst, used)
+    // Logical match bytes come exclusively from earlier output including
+    // these literals. Store a second vector only for a longer match.
+    let copy = std.simd.u8x32.load(dst, start - d)
+    std.simd.u8x32.store(copy, mut dst, start)
+    if run > 32 {
+        let tail = start + run - 32
+        let more = std.simd.u8x32.load(dst, tail - d)
+        std.simd.u8x32.store(more, mut dst, tail)
+    }
+    pos = next
+    used = start + run
+    last = run
+    true
+}
+
 /// Decode one dictionary-free raw LZ4 block. Only dst[..n] is valid on
 /// success. The rest of the supplied slice may change. On failure discard
 /// any partial writes and reuse the slice.
@@ -82,40 +116,14 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
     let used: u64 = 0
     let last_match: u64 = 0
     while pos < src.len {
+        if src.len - pos >= 36 && dst.len - used >= 156 &&
+           short(src, mut dst, mut pos, mut used, mut last_match) {
+            let _ = short(src, mut dst, mut pos, mut used, mut last_match)
+            continue
+        }
         let token = src[pos].to_u64()
         pos += 1
         let literals = token >> 4
-        // Rattle's short-sequence probe. At most 14 literals, two offset
-        // bytes and one extension. Both snapshots fit the physical slices.
-        // A miss changes neither the cursors nor the output.
-        if literals < 15 && src.len - pos >= 17 && dst.len - used >= 78 {
-            let offset_at = pos + literals
-            let d = std.bytes.load_u16_le(src, offset_at).to_u64()
-            let run = (token & 15) + 4
-            let next = offset_at + 2
-            if run == 19 {
-                run += src[next].to_u64()
-                next += 1
-            }
-            let start = used + literals
-            if run <= 64 && run <= d && d <= start {
-                let head = std.simd.u8x16.load(src, pos)
-                std.simd.u8x16.store(head, mut dst, used)
-                // The dictionary may include literals written just above.
-                // Only the first run bytes of this snapshot are committed.
-                let copy = std.simd.u8x32.load(dst, start - d)
-                std.simd.u8x32.store(copy, mut dst, start)
-                if run > 32 {
-                    let tail = start + run - 32
-                    let more = std.simd.u8x32.load(dst, tail - d)
-                    std.simd.u8x32.store(more, mut dst, tail)
-                }
-                pos = next
-                used = start + run
-                last_match = run
-                continue
-            }
-        }
         if literals == 15 {
             literals = length(src, mut pos, 15, dst.len - used) ?? return .None
         }
