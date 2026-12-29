@@ -1,0 +1,21 @@
+rattle_lz4_block
+Copyright 2026 Gleb Orlioglo (glebvmx)
+
+Earlier versions of this decoder adapted code and proof techniques from
+Anthropic's Rattle zlib example and the Rattle port of zlib-ng. The source
+map in docs/AUTHORSHIP.md records their provenance and the original notices.
+
+External toolchain
+Rattle, Copyright 2026 Anthropic PBC
+https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56
+
+External format and benchmark reference
+LZ4 by Yann Collet
+https://github.com/lz4/lz4/tree/dbf3c319f9f8afafc1ce69c56ba5f5040aef04d4
+
+blood-lz4
+Copyright 2026 Gleb Orlioglo (glebvmx)
+Port of the decoding algorithm and adaptations of test cases from
+https://github.com/glebvmx/rattle-rnd/tree/5fdfae7de9def70c0ff9131015d52b8feb4e4057
+Changes include the native Blood implementation, a fixed-capacity output
+contract, and an independent multi-language benchmark and test harness.

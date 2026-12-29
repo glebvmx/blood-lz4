@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: Apache-2.0
+namespace block
+
+test "strict boundary and dirty reuse" {
+    let dst = [165u8; 13]
+    let valid = [19u8, 65u8, 1u8, 0u8, 80u8, 66u8, 67u8, 68u8, 69u8, 70u8]
+    let short = [34u8, 65u8, 65u8, 1u8, 0u8, 80u8, 66u8, 67u8, 68u8, 69u8, 70u8]
+    assert (decode_into(valid, mut dst, .Strict) ?? 0) == 13
+    assert std.bytes.cmp(dst, b"AAAAAAAABCDEF") is .Equal
+    assert decode_into(short, mut dst, .Strict) is .None
+    assert (decode_into(short, mut dst, .Normal) ?? 0) == 13
+    assert std.bytes.cmp(dst, b"AAAAAAAABCDEF") is .Equal
+    assert decode_into([0u8, 1u8, 0u8], mut dst, .Normal) is .None
+    assert (decode_into([15u8], mut dst, .Strict) ?? 1) == 0
+}
+
+test "extensions need a terminator and a bounded sum" {
+    let dst = [0u8; 300]
+    assert decode_into([240u8, 255u8], mut dst, .Normal) is .None
+    assert decode_into([31u8, 65u8, 1u8, 0u8, 255u8], mut dst, .Normal) is .None
+    assert decode_into([31u8, 65u8, 1u8, 0u8, 255u8, 255u8, 0u8, 0u8], mut dst, .Normal) is .None
+    let block_bytes = [31u8, 65u8, 1u8, 0u8, 255u8, 0u8, 0u8]
+    assert (decode_into(block_bytes, mut dst, .Normal) ?? 0) == 275
+    for i in 0..275u64 { assert dst[i] == 65 }
+    assert dst[275] == 0
+}
+
+test "repeating pair advances forward" (seed: u64) {
+    let count = 4 + seed % 15
+    let token = (32 + count - 4).to_u8()
+    let src = [token, 65u8, 66u8, 2u8, 0u8, 0u8]
+    let dst = Vec.filled<u8>(count + 4, 165u8)
+    assert decode_into(src, mut dst.slice_mut(1, count + 2), .Normal) is .None
+    let n = decode_into(src, mut dst.slice_mut(1, count + 3), .Normal) ?? 0
+    assert n == count + 2
+    assert dst[0] == 165 && dst[count + 3] == 165
+    for i in 0..n { assert dst[1 + i].to_u64() == 65 + i % 2 }
+}

@@ -1,0 +1,28 @@
+name: Correctness
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00
+        with:
+          go-version: '1.25.5'
+      - name: Blood compiler and native tests
+        run: |
+          set -eo pipefail
+          mkdir -p .work/blood bin
+          curl -fLsS --retry 3 https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz -o .work/blood.tgz
+          echo '48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6  .work/blood.tgz' | sha256sum -c
+          tar xzf .work/blood.tgz -C .work/blood
+          export PATH="$PWD/.work/blood:$PATH"
+          trap 'head -40 .work/diagnostics | sed "s/^/::error::/"' ERR
+          blood check 2>&1 | tee .work/diagnostics
+          blood test --release --seeds 32 2>&1 | tee .work/diagnostics
+          blood test --asan 2>&1 | tee .work/diagnostics
+          blood build --release --opt 3 driver.main -o bin/blood 2>&1 | tee .work/diagnostics

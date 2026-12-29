@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: Apache-2.0
+// Ported from rattle-rnd v0.1.5. A caller-supplied slice imposes a hard bound.
+namespace block
+
+@derive(Copy, Eq)
+pub enum Mode { Normal, Strict }
+
+// Consume extensions up to and including the first octet smaller than 255.
+// Keeping a remaining budget makes even a hostile chain safe to add.
+priv fn length(src: [u8], mut pos: u64, base: u64, limit: u64) -> Option<u64> {
+    if base > limit { return .None }
+    let n = base
+    while pos < src.len {
+        let part = src[pos].to_u64()
+        pos += 1
+        if part > limit - n { return .None }
+        n += part
+        if part != 255 { return .Some(n) }
+    }
+    .None
+}
+
+/// Decode one dictionary-free raw LZ4 block. Only dst[..n] is valid on
+/// success. On failure discard any partial writes and reuse the slice.
+pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
+    let pos: u64 = 0
+    let used: u64 = 0
+    let last_match: u64 = 0
+    while pos < src.len {
+        let token = src[pos].to_u64()
+        pos += 1
+        let literals = token >> 4
+        if literals == 15 {
+            literals = length(src, mut pos, 15, dst.len - used) ?? return .None
+        }
+        if literals > src.len - pos || literals > dst.len - used { return .None }
+        for i in 0..literals {
+            dst[used + i] = src[pos + i]
+        }
+        pos += literals
+        used += literals
+        if pos == src.len {
+            if mode is .Strict && last_match != 0 {
+                if literals < 5 || (literals < 12 && last_match < 12 - literals) {
+                    return .None
+                }
+            }
+            return .Some(used)
+        }
+
+        if src.len - pos < 2 { return .None }
+        let distance = std.bytes.load_u16_le(src, pos).to_u64()
+        pos += 2
+        if distance == 0 || distance > used { return .None }
+        let count = (token & 15) + 4
+        if count == 19 {
+            count = length(src, mut pos, 19, dst.len - used) ?? return .None
+        }
+        if count > dst.len - used { return .None }
+        // Forward expansion also reads bytes produced by this very match.
+        for j in 0..count {
+            dst[used + j] = dst[used - distance + j]
+        }
+        used += count
+        last_match = count
+    }
+    // Both modes require a terminal literal sequence.
+    .None
+}

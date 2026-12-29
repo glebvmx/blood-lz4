@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: Apache-2.0
+namespace driver
+
+priv fn run(src: [u8], mut dst: [u8], mode: block.Mode, iterations: u64) -> Option<u64> {
+    let sink: u64 = 0
+    for i in 0..iterations {
+        let n = block.decode_into(src, mut dst, mode) ?? return .None
+        if n != dst.len || n == 0 { return .None }
+        sink += n + dst[i % n].to_u64()
+    }
+    .Some(sink.black_box())
+}
+
+priv fn check(src: [u8], mode: block.Mode, cap: u64, path: str) -> u8 needs { std.sys.Fs } {
+    let buf = Vec.filled<u8>(cap + 128, 165u8)
+    let result = block.decode_into(src, mut buf.slice_mut(64, cap + 64), mode)
+    for i in 0..64u64 {
+        if buf[i] != 165 || buf[cap + 64 + i] != 165 { return 3 }
+    }
+    let n = result ?? return 2
+    if n > cap { return 3 }
+    let data = Vec.new<u8>()
+    data.push_bytes(buf.view_of()[64..64+n])
+    std.sys.Fs.write(path, data) ?? return 1
+    0
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+    let action = std.sys.Env.arg(0) ?? return 1
+    let mode = match std.sys.Env.arg(1) ?? "" {
+        "normal" => block.Mode.Normal,
+        "strict" => block.Mode.Strict,
+        _ => return 1,
+    }
+    let src = std.sys.Fs.read(std.sys.Env.arg(2) ?? return 1) ?? return 1
+    let size = (std.sys.Env.arg(3) ?? "").parse_u64() ?? return 1
+    if size > 2147483647 { return 1 }
+    let arg = std.sys.Env.arg(4) ?? return 1
+    if action == "decode" { return check(src, mode, size, arg) }
+    if action != "bench" { return 1 }
+    let warmup = arg.parse_u64() ?? return 1
+    let iterations = (std.sys.Env.arg(5) ?? "").parse_u64() ?? return 1
+    let dst = Vec.zeroed_u8(size)
+    let _ = run(src, mut dst.view_of_mut(), mode, warmup) ?? return 2
+    let allocs = std.perf.heap_allocs()
+    let start = std.perf.now_ns()
+    let sink = run(src, mut dst.view_of_mut(), mode, iterations) ?? return 2
+    let elapsed = std.perf.now_ns() - start
+    let allocations = std.perf.heap_allocs() - allocs
+    std.sys.Stdio.write_out("$elapsed $size $sink $allocations\n") ?? return 1
+    0
+}
