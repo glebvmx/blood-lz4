@@ -1,4 +1,6 @@
-# What changed in the decoder
+# What changed in v0.1.0
+
+This report covers the original release. The [v0.1.1 performance study](performance.md) starts from the last stage below.
 
 The measurements cover 48 blocks with six modes and 20 independent process
 observations each, repeated at three revisions. The full records include

@@ -1,4 +1,6 @@
-# Reproduce the LZ4 Block benchmark
+# Reproduce the v0.1.0 LZ4 Block benchmark
+
+For v0.1.1 see the [30-sample protocol and paired experiments](perf-method.md) and [CPU profiling](perf-counters.md).
 
 Use a Linux benchmark host with `taskset`, Go 1.22 or later, and the release runners from the same source revision. GNU Time is required for peak RSS. Run the baseline and the optimized version on the same logical CPU and record the kernel, CPU configuration, load, compiler versions, compiler flags, and binary hashes. Prefer a CPU whose SMT sibling is idle.
 

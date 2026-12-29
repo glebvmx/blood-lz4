@@ -40,6 +40,9 @@ jobs:
           go build -trimpath -o bin/check ./cmd/check 2>&1 | tee .work/diagnostics
           go build -trimpath -o bin/bench ./cmd/bench 2>&1 | tee .work/diagnostics
           go vet ./... 2>&1 | tee .work/diagnostics
+          go test ./... 2>&1 | tee .work/diagnostics
+          go run ./cmd/studyreport results/v0.1.1/baseline results/v0.1.1/optimized .work/study
+          diff -ru results/v0.1.1/report .work/study
           go run ./cmd/compare results/baseline results/lanes > .work/lanes.md
           diff -u results/lanes/comparison.md .work/lanes.md
           go run ./cmd/compare results/baseline results/optimized > .work/comparison.md

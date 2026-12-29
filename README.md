@@ -1,6 +1,6 @@
 # blood-lz4 · Native LZ4 Block decoder in Blood
 
-[Русский](README.ru.md) · [Correctness](https://github.com/glebvmx/blood-lz4/actions/workflows/correctness.yml) · [Measurements](results/optimized/summary.md)
+[Русский](README.ru.md) · [Correctness](https://github.com/glebvmx/blood-lz4/actions/workflows/correctness.yml) · [v0.1.1 measurements](results/v0.1.1/optimized/summary.md)
 
 Decode one independent **LZ4 Block** in Blood or compare decompression
 throughput with Rattle, Go and C (liblz4). The decoder ports the
@@ -53,39 +53,44 @@ An empty input is malformed.
 
 The parser bounds length extensions by the remaining destination space,
 validates little-endian offsets against the current output, and checks the
-input before each load. Short non-overlapping sequences can use two
-checked snapshots. A one-byte period becomes a fill. Longer overlapping
-matches expand forward, doubling the available period before ordered
-32-byte copies and finishing with a bounded tail. These fast paths are
-written in Blood. [Architecture and verification](docs/blood.md)
+input before each load. Guarded 32-byte snapshots handle independent
+matches up to 64 bytes and short literal runs. Long matches can grow the
+initialized period before a forward copy. A one-byte period uses a fill.
+[Architecture and verification](docs/blood.md)
 
-## Results
+## v0.1.1 results
 
-At 1 MiB, Blood normal reached 61,144 MiB/s on an offset-1 match and 2,621 MiB/s on Silesia. Rattle reached 50,799 and 4,237 MiB/s respectively. Across the 48 cases the median speedup over the first Blood implementation was 1.78×. Small inputs sometimes regressed, including JSON at 64 bytes. The table gives median decompressed MiB/s.
+For 1 MiB blocks in normal mode, Blood met the median targets for repetitive data at 54,049 MiB/s against 50,000 and for logs at 5,393 MiB/s against 4,000. The 95% interval for repetitive data includes its target. The logs interval is entirely above its target. Silesia reached 3,364 MiB/s against 4,800 and JSON reached 9,138 MiB/s against 11,500. Both intervals stay below target. [Target intervals](results/v0.1.1/report/comparison.md#1-mib-blood-normal-targets)
 
-| 1 MiB | Blood | Blood Strict | Rattle | Rattle Strict | Go | C |
+Among normal-mode decoders, Blood had the highest observed median for zeroes, random, literal-heavy and match-heavy blocks. The table gives median decompressed MiB/s at 1 MiB.
+
+| Workload | Blood normal | Blood Strict | Rattle normal | Rattle Strict | Go | C |
 |---|---:|---:|---:|---:|---:|---:|
-| zeroes | 80263 | 79744 | 58465 | 59306 | 53678 | 19426 |
-| repetitive | 6292 | 6297 | 6317 | 6314 | 55739 | 6952 |
-| random | 46901 | 46189 | 45293 | 44757 | 11544 | 43796 |
-| json | 9092 | 8607 | 11698 | 10375 | 9672 | 6202 |
-| logs | 2570 | 2652 | 3775 | 3929 | 5502 | 4875 |
-| silesia | 2621 | 2630 | 4237 | 3984 | 4825 | 4720 |
-| literal-heavy | 44473 | 44728 | 42221 | 44444 | 12112 | 42742 |
-| match-heavy | 61144 | 68552 | 50799 | 47100 | 39631 | 48799 |
+| zeroes | 75611 | 76792 | 58183 | 57260 | 50492 | 18192 |
+| repetitive | 54049 | 53452 | 6476 | 6393 | 95235 | 7452 |
+| random | 47502 | 47311 | 45866 | 45384 | 10329 | 43728 |
+| json | 9138 | 9539 | 11238 | 11107 | 9381 | 6856 |
+| logs | 5393 | 5415 | 6152 | 5732 | 6819 | 6308 |
+| silesia | 3364 | 3301 | 3527 | 3630 | 4422 | 4400 |
+| literal-heavy | 42522 | 43621 | 39586 | 40961 | 11807 | 35679 |
+| match-heavy | 78834 | 81030 | 58977 | 60987 | 54775 | 58746 |
 
-![Median decompressed MiB/s](results/optimized/throughput.svg)
+In the warm paired comparison with v0.1.0, Blood normal was 8.31× as fast on repetitive data, 1.39× on Silesia and 1.36× on logs. JSON measured 1.00× with a 95% interval of 0.993×–1.021×. [Paired measurements](results/v0.1.1/paired-final/summary.csv)
 
-[Full tables](results/optimized/summary.md) · [Latency graphs](results/optimized/latency.svg) · [Raw CSV](results/optimized/raw.csv) · [Raw JSON](results/optimized/raw.json) · [All speedups and regressions](results/comparison.md) · [Analysis](docs/results.md)
+The [paired regression check](docs/performance.md#regression-check) found eight slower cases in Normal and nine in Strict with individual intervals below parity. On 1 KiB of zeroes, Normal took 33.6 ns/block versus 28.1 ns in v0.1.0.
+
+![Median decompressed MiB/s](results/v0.1.1/optimized/throughput.svg)
+
+[Full tables](results/v0.1.1/optimized/summary.md) · [Latency graphs](results/v0.1.1/optimized/latency.svg) · [Raw CSV](results/v0.1.1/optimized/raw.csv) · [Raw JSON](results/v0.1.1/optimized/raw.json) · [Performance analysis](docs/performance.md) · [v0.1.0 results](docs/results.md)
 
 ## Reproduce and check
 
-The Go harness validates outputs before timing. Each of three runs contains
-48 precompressed fixtures, six modes and 20 independent processes per
-combination. The baseline, the first change and the final short-copy path
-are all retained. The study used a shared Ryzen 9 5900X with CPU affinity.
-Differences include load variation. The reported p95 is over process-average
-ns/block. [Builds and pins](docs/builds.md) · [Tests and profiling](docs/reproduce.md) · [Benchmark protocol](docs/benchmark.md)
+The Go harness verifies decoded bytes before timing. Each full run covers
+48 precompressed blocks, six configurations and 30 process observations
+per combination. Warmed runs reuse buffers and pin the decoders to a logical
+CPU on a shared Ryzen 9 5900X. Unchanged controls also shifted between the
+two full runs. The latency p95 describes process-average ns/block.
+[v0.1.1 reproduction](docs/perf-method.md) · [Builds and pins](docs/builds.md) · [Tests and profiling](docs/reproduce.md)
 
 Blood release tests, ASan, seeded cases, guard bytes and differential checks
 cover different failure modes. The compiler's verified arithmetic and

@@ -1,4 +1,6 @@
-# Build and environment record
+# v0.1.0 build and environment record
+
+For the v0.1.1 runner digests, PMU environment and follow-up measurements, see the [measurement procedure](perf-method.md) and [profiling notes](perf-counters.md). The wall times below are historical.
 
 The benchmark used one Linux x86-64 host with an AMD Ryzen 9 5900X, 12 cores
 and 24 hardware threads, kernel `6.12.122+deb13-amd64`, glibc 2.41 and
