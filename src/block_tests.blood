@@ -36,3 +36,18 @@ test "repeating pair advances forward" (seed: u64) {
     assert dst[0] == 165 && dst[count + 3] == 165
     for i in 0..n { assert dst[1 + i].to_u64() == 65 + i % 2 }
 }
+
+test "lane boundaries retain the original period and both guards" {
+    let window = [165u8; 196]
+    for distance in 1u64..=65u64 {
+        for count in 4u64..=129u64 {
+            for i in 0..distance { window[i + 1] = i.to_u8() }
+            window[distance + count + 1] = 165
+            expand(mut window[1..distance + count + 1], distance, distance, count)
+            assert window[0] == 165 && window[distance + count + 1] == 165
+            for j in 0..distance + count {
+                assert window[j + 1].to_u64() == j % distance
+            }
+        }
+    }
+}

@@ -20,6 +20,37 @@ priv fn length(src: [u8], mut pos: u64, base: u64, limit: u64) -> Option<u64> {
     .None
 }
 
+// The caller has established 0 < distance <= start and count <= len - start.
+// A lane must be completely initialized before the load. For short periods
+// seed a full lane by copying the current period, then doubling it.
+priv fn expand(mut dst: [u8], start: u64, distance: u64, count: u64) {
+    let pos = start
+    let end = start + count
+    let back = distance
+    if distance == 1 {
+        let value = dst[start - 1]
+        std.slice.fill(mut dst[start..end], value)
+        return
+    }
+    if count >= 32 {
+        while back < 32 && end - pos >= back {
+            std.slice.copy_within(mut dst, pos, pos - back, back)
+            pos += back
+            back += back
+        }
+        while end - pos >= 32 {
+            let lane = std.simd.u8x32.load(dst, pos - back)
+            std.simd.u8x32.store(lane, mut dst, pos)
+            pos += 32
+        }
+    }
+    // The exact tail can overlap. No caller-owned slack is required.
+    while pos < end {
+        dst[pos] = dst[pos - back]
+        pos += 1
+    }
+}
+
 /// Decode one dictionary-free raw LZ4 block. Only dst[..n] is valid on
 /// success. On failure discard any partial writes and reuse the slice.
 pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
@@ -57,10 +88,7 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
             count = length(src, mut pos, 19, dst.len - used) ?? return .None
         }
         if count > dst.len - used { return .None }
-        // Forward expansion also reads bytes produced by this very match.
-        for j in 0..count {
-            dst[used + j] = dst[used - distance + j]
-        }
+        expand(mut dst, used, distance, count)
         used += count
         last_match = count
     }
