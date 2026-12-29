@@ -40,7 +40,7 @@ priv fn expand(mut dst: [u8], start: u64, distance: u64, count: u64) {
         while pos < end {
             let take = pos - origin
             if take > end - pos { take = end - pos }
-            std.slice.copy_within(mut dst, pos, origin, take)
+            for i in 0..take { dst[pos + i] = dst[origin + i] }
             pos += take
         }
         return
