@@ -37,12 +37,14 @@ priv fn expand(mut dst: [u8], start: u64, distance: u64, count: u64) {
     // disjoint even when the match itself overlaps its source.
     if count >= 256 {
         let origin = start - distance
-        while pos < end {
+        while pos < end && pos - origin < 512 {
             let take = pos - origin
             if take > end - pos { take = end - pos }
             for i in 0..take { dst[pos + i] = dst[origin + i] }
             pos += take
         }
+        let dist = pos - origin
+        for i in pos..end { dst[i] = dst[i - dist] }
         return
     }
     if count >= 32 {
