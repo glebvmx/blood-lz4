@@ -17,6 +17,12 @@
       "title": "blood-lz4 v0.1.1",
       "goal": "Measure decoder bottlenecks, test bounded optimizations and publish evidence on the Ryzen 5900X.",
       "position": 2
+    },
+    {
+      "id": "BLZ-V3",
+      "title": "blood-lz4 v0.1.2",
+      "goal": "Compare the existing decoders with safe Rust on the same inputs.",
+      "position": 3
     }
   ],
   "tasks": [
@@ -126,6 +132,30 @@
       "repositories": [
         "github.com/glebvmx/blood-lz4"
       ]
+    },
+    {
+      "id": "RS-01",
+      "title": "Add Rust and verify cross-language behavior",
+      "description": "Pin lz4_flex and measure it with the existing runners.",
+      "acceptance": [
+        "Verify identical output on conforming inputs, preserve the previous executable pins and report policy differences."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V3",
+      "depends_on": ["PE-04"],
+      "repositories": ["github.com/glebvmx/blood-lz4"]
+    },
+    {
+      "id": "RS-02",
+      "title": "Publish v0.1.2",
+      "description": "Measure all seven configurations, record limitations and verify the release.",
+      "acceptance": [
+        "Publish the 30-observation comparison and bilingual conclusions after CI and independent review."
+      ],
+      "priority": 1,
+      "milestone": "BLZ-V3",
+      "depends_on": ["RS-01"],
+      "repositories": ["github.com/glebvmx/blood-lz4"]
     }
   ]
 }

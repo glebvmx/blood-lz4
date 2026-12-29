@@ -45,7 +45,7 @@ func main() {
 	flag.DurationVar(&cfg.batch, "batch", time.Millisecond, "target duration of each timed batch")
 	flag.StringVar(&cfg.out, "out", "", "new directory for raw.csv and summary.csv")
 	flag.StringVar(&cfg.binDir, "bin-dir", "bin", "directory containing the existing runners")
-	flag.StringVar(&cfg.decoderList, "decoders", "blood,rattle,godec,cdec,gopure", "comma-separated runners, optionally name/normal or name/strict")
+	flag.StringVar(&cfg.decoderList, "decoders", "blood,rattle,godec,cdec,gopure", "comma-separated runners, optionally name/normal or name/strict (rustdec is opt-in)")
 	flag.StringVar(&offsetList, "offsets", "1-128", "comma-separated offsets and inclusive ranges, within 1-128")
 	flag.StringVar(&lengthList, "lengths", "16,64,256,4096,65536", "comma-separated match lengths, within 7-16777216 bytes")
 	flag.Parse()

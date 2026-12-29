@@ -14,6 +14,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -44,6 +45,7 @@ type fixture struct {
 
 func main() {
 	skipRattle := flag.Bool("skip-rattle", false, "run without the Rattle decoder")
+	includeRust := flag.Bool("rust", false, "include bin/rustdec as a normal-mode control")
 	trials := flag.Int("trials", 64, "number of reproducible generated inputs per property")
 	seed := flag.Int64("seed", 71221, "property generator seed")
 	flag.Parse()
@@ -51,23 +53,29 @@ func main() {
 		flag.Usage()
 		os.Exit(2)
 	}
-	if err := check(*skipRattle, *trials, *seed); err != nil {
+	if err := check(*skipRattle, *includeRust, *trials, *seed); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func check(skipRattle bool, trials int, seed int64) error {
+func check(skipRattle, includeRust bool, trials int, seed int64) error {
 	blood := decoder{"Blood", "bin/blood"}
 	policies := []decoder{blood}
 	if !skipRattle {
 		policies = append(policies, decoder{"Rattle", "bin/rattle"})
 	}
 	controls := []decoder{{"Go", "bin/godec"}, {"C", "bin/cdec"}}
+	const rustName = "Rust"
+	if includeRust {
+		controls = append(controls, decoder{rustName, "bin/rustdec"})
+	}
+	var names []string
 	for _, d := range append(policies, controls...) {
 		if _, err := os.Stat(d.path); err != nil {
 			return fmt.Errorf("%s executable: %w", d.name, err)
 		}
+		names = append(names, d.name)
 	}
 
 	dir, err := os.MkdirTemp("", "blood-lz4-check-")
@@ -80,6 +88,7 @@ func check(skipRattle bool, trials int, seed int64) error {
 	cases := append(goldenFixtures(), boundaryFixtures()...)
 	cases = append(cases, propertyFixtures(seed, trials)...)
 	differences := 0
+	rustExtraAccepts, rustExtraRejections := 0, 0
 	for _, f := range cases {
 		if err := os.WriteFile(input, f.block, 0o600); err != nil {
 			return err
@@ -130,19 +139,32 @@ func check(skipRattle bool, trials int, seed int64) error {
 				continue
 			}
 			diff := mismatch(d.name+" vs Blood normal", got, baseline)
-			if f.conforming {
+			// Rust must agree on the decoded bytes whenever both decoders
+			// accept. A disagreement on acceptance can reflect policy.
+			if f.conforming || (d.name == rustName && got.ok && baseline.ok) {
 				return fixtureError(f, diff)
+			}
+			if d.name == rustName {
+				if got.ok {
+					rustExtraAccepts++
+				} else {
+					rustExtraRejections++
+				}
 			}
 			fmt.Printf("Control difference %s: %v\n", f.name, diff)
 			differences++
 		}
 	}
-	names := "Blood, Rattle, Go, C"
+	nameList := strings.Join(names, ", ")
 	if skipRattle {
-		names = "Blood, Go, C (Rattle skipped)"
+		nameList += " (Rattle skipped)"
 	}
 	fmt.Printf("Checked %d fixtures with %s, seed %d, %d control differences\n",
-		len(cases), names, seed, differences)
+		len(cases), nameList, seed, differences)
+	if includeRust {
+		fmt.Printf("Rust policy differences vs Blood normal: %d extra accepts, %d extra rejections\n",
+			rustExtraAccepts, rustExtraRejections)
+	}
 	return nil
 }
 

@@ -135,7 +135,7 @@ func main() {
 	flag.StringVar(&cfg.out, "out", "", "new report directory")
 	flag.StringVar(&cfg.binDir, "bin-dir", "bin", "directory containing compiled runners")
 	flag.StringVar(&cfg.silesia, "silesia", "", "original pinned Silesia tar.gz archive")
-	flag.StringVar(&cfg.only, "only", "", "comma-separated subset of blood,rattle,godec,cdec")
+	flag.StringVar(&cfg.only, "only", "", "comma-separated subset of blood,rattle,godec,cdec,rustdec (Rust is opt-in)")
 	flag.StringVar(&cfg.revision, "revision", "", "optional source revision to record alongside binary hashes")
 	flag.Parse()
 	if flag.NArg() != 0 || cfg.cpu < 0 || cfg.samples < 10 ||
@@ -309,21 +309,21 @@ func makeFixture(input workload, silesia corpus.Silesia) (fixture, []byte, []byt
 }
 
 func selectRunners(dir, only string) ([]runner, map[string]binary, error) {
-	selected := map[string]bool{}
+	defaultNames := []string{"blood", "rattle", "godec", "cdec"}
+	knownNames := append(defaultNames, "rustdec")
+	selected := defaultNames
 	if only != "" {
-		for _, name := range strings.Split(only, ",") {
-			switch name {
-			case "blood", "rattle", "godec", "cdec":
-				selected[name] = true
-			default:
+		selected = strings.Split(only, ",")
+		for _, name := range selected {
+			if !slices.Contains(knownNames, name) {
 				return nil, nil, fmt.Errorf("unknown runner %q", name)
 			}
 		}
 	}
 	var runners []runner
 	binaries := make(map[string]binary)
-	for _, name := range []string{"blood", "rattle", "godec", "cdec"} {
-		if len(selected) > 0 && !selected[name] {
+	for _, name := range knownNames {
+		if !slices.Contains(selected, name) {
 			continue
 		}
 		path, err := filepath.Abs(filepath.Join(dir, name))

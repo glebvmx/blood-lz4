@@ -48,6 +48,7 @@ var series = []struct {
 	{"rattle", "strict", "#cc6aa5"},
 	{"godec", "normal", "#19734d"},
 	{"cdec", "normal", "#b66315"},
+	{"rustdec", "normal", "#4b5563"},
 }
 
 func writeSampleHeader(writer *csv.Writer) error {
@@ -264,13 +265,16 @@ func plot(rows []summary, title string, throughput bool) string {
 	fmt.Fprintf(&out, "<title>%s by workload and block size</title>\n", html.EscapeString(title))
 	out.WriteString(`<rect width="1040" height="1070" fill="#fff"/><g font-family="sans-serif" fill="#20304a">`)
 	fmt.Fprintf(&out, "<text x=\"40\" y=\"34\" font-size=\"22\" font-weight=\"bold\">%s</text>\n", html.EscapeString(title))
-	legendX := 42
+	legendX, legendStep := 42, 150
+	if len(used) > 6 {
+		legendStep = 138
+	}
 	for _, series := range series {
 		name := series.decoder + "/" + series.mode
 		if used[name] {
 			fmt.Fprintf(&out, "<path d=\"M%d 58h20\" stroke=\"%s\" stroke-width=\"3\"/><text x=\"%d\" y=\"63\" font-size=\"13\">%s</text>\n",
 				legendX, series.color, legendX+25, name)
-			legendX += 150
+			legendX += legendStep
 		}
 	}
 	for index, kind := range corpus.Kinds {

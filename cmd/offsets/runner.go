@@ -45,7 +45,7 @@ func selectRunners(binDir, selection string) ([]runner, error) {
 	for _, selector := range strings.Split(selection, ",") {
 		name, mode, withMode := strings.Cut(strings.TrimSpace(selector), "/")
 		supportsStrict := name == "blood" || name == "rattle"
-		if !supportsStrict && name != "godec" && name != "cdec" && name != "gopure" {
+		if !supportsStrict && name != "godec" && name != "cdec" && name != "gopure" && name != "rustdec" {
 			return nil, fmt.Errorf("unknown decoder %q", name)
 		}
 		modes := []string{"normal"}
