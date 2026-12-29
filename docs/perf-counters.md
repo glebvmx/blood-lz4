@@ -34,6 +34,13 @@ The `:u` events count user-space activity across the process, including startup,
 
 ## Map Blood release samples
 
+The [retrospective SHA-256 manifest](../results/v0.1.1/pmu.sha256) identifies four packed inputs, six executables, two count tables and 24 retained release recordings. We checked the command header of every recording for CPU 19, the executable, block, mode, size, warmup and three times the corresponding calibrated iteration count. The input and binary digests agree with the benchmark records. These digests were taken after collection. They allow integrity checks on the retained files, without proving their state at sampling time. The raw perf files contain host metadata and remain private. Published CSVs, folded stacks and annotations support independent checks of the summaries. New recordings will differ.
+
+```sh
+sha256sum --check --strict results/v0.1.1/pmu.sha256
+perf report --header-only -i .work/pe/base/blood-repetitive.data
+```
+
 The measured Blood binaries have stripped local symbols. For these exact binaries, the caller, function prologues and padding in the disassembly, together with a separate `--symbols` diagnostic, locate the relevant ranges. The offsets below are relative to each ELF `.text` section. End addresses are exclusive. `unattributed_tail` prevents the last mapped name from extending beyond the inspected range.
 
 | Blood build | `.text` VA | Inspected VA range | Synthetic symbol offsets |

@@ -2,7 +2,7 @@
 
 [Русский](performance.ru.md) · [Protocol and 14 experiments](perf-method.md) · [PMU commands](perf-counters.md) · [Full comparison](../results/v0.1.1/report/comparison.md)
 
-The repetitive 1 MiB block contains **one match of 1,048,500 bytes**. Changing where the decoder reads that match from gave an 8.31× paired speedup. A very different problem remains on JSON. Its 35,848 sequences already fit the old fast path almost every time. The new code has no clear paired win there.
+The repetitive 1 MiB block contains **one match of 1,048,500 bytes**. Copying forward from an initialized prefix yielded 7.42× in isolation. Across all changes, v0.1.1 achieved an 8.31× speedup over v0.1.0 in warmed pairs. Nearly all 35,848 JSON sequences already fit the old fast path. JSON showed no clear gain in warmed pairs and a 1.096× speedup [1.036–1.178] on first calls in fresh processes.
 
 ## Repeating the baseline on a Ryzen 9 5900X
 
