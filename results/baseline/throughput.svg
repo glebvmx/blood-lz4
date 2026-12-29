@@ -1,0 +1,433 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1070" role="img"><title>Median throughput (MiB/s) by workload and block size</title>
+<rect width="1040" height="1070" fill="#fff"/><g font-family="sans-serif" fill="#20304a"><text x="40" y="34" font-size="22" font-weight="bold">Median throughput (MiB/s)</text>
+<path d="M42 58h20" stroke="#2555a6" stroke-width="3"/><text x="67" y="63" font-size="13">blood/normal</text>
+<path d="M192 58h20" stroke="#67a2d8" stroke-width="3"/><text x="217" y="63" font-size="13">blood/strict</text>
+<path d="M342 58h20" stroke="#8c2c76" stroke-width="3"/><text x="367" y="63" font-size="13">rattle/normal</text>
+<path d="M492 58h20" stroke="#cc6aa5" stroke-width="3"/><text x="517" y="63" font-size="13">rattle/strict</text>
+<path d="M642 58h20" stroke="#19734d" stroke-width="3"/><text x="667" y="63" font-size="13">godec/normal</text>
+<path d="M792 58h20" stroke="#b66315" stroke-width="3"/><text x="817" y="63" font-size="13">cdec/normal</text>
+<text x="75" y="101" font-size="16" font-weight="bold">zeroes</text>
+<line x1="75" y1="275.0" x2="489" y2="275.0" stroke="#d4dbe5"/><text x="68" y="279.0" font-size="10" text-anchor="end">100</text>
+<line x1="75" y1="221.7" x2="489" y2="221.7" stroke="#d4dbe5"/><text x="68" y="225.7" font-size="10" text-anchor="end">1e+03</text>
+<line x1="75" y1="168.3" x2="489" y2="168.3" stroke="#d4dbe5"/><text x="68" y="172.3" font-size="10" text-anchor="end">1e+04</text>
+<line x1="75" y1="115.0" x2="489" y2="115.0" stroke="#d4dbe5"/><text x="68" y="119.0" font-size="10" text-anchor="end">1e+05</text>
+<text x="75.0" y="293" font-size="11" text-anchor="middle">64 B</text>
+<text x="157.8" y="293" font-size="11" text-anchor="middle">1 KiB</text>
+<text x="240.6" y="293" font-size="11" text-anchor="middle">4 KiB</text>
+<text x="323.4" y="293" font-size="11" text-anchor="middle">64 KiB</text>
+<text x="406.2" y="293" font-size="11" text-anchor="middle">1 MiB</text>
+<text x="489.0" y="293" font-size="11" text-anchor="middle">16 MiB</text>
+<circle cx="75.00" cy="229.42" r="2.8" fill="#2555a6"><title>blood/normal · 64 B · 715.411</title></circle>
+<circle cx="157.80" cy="231.00" r="2.8" fill="#2555a6"><title>blood/normal · 1 KiB · 668.268</title></circle>
+<circle cx="240.60" cy="230.91" r="2.8" fill="#2555a6"><title>blood/normal · 4 KiB · 670.977</title></circle>
+<circle cx="323.40" cy="230.49" r="2.8" fill="#2555a6"><title>blood/normal · 64 KiB · 683.090</title></circle>
+<circle cx="406.20" cy="230.71" r="2.8" fill="#2555a6"><title>blood/normal · 1 MiB · 676.799</title></circle>
+<circle cx="489.00" cy="230.54" r="2.8" fill="#2555a6"><title>blood/normal · 16 MiB · 681.612</title></circle>
+<polyline points="75.00,229.42 157.80,231.00 240.60,230.91 323.40,230.49 406.20,230.71 489.00,230.54" fill="none" stroke="#2555a6" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="229.33" r="2.8" fill="#67a2d8"><title>blood/strict · 64 B · 718.434</title></circle>
+<circle cx="157.80" cy="231.01" r="2.8" fill="#67a2d8"><title>blood/strict · 1 KiB · 667.928</title></circle>
+<circle cx="240.60" cy="230.72" r="2.8" fill="#67a2d8"><title>blood/strict · 4 KiB · 676.444</title></circle>
+<circle cx="323.40" cy="230.48" r="2.8" fill="#67a2d8"><title>blood/strict · 64 KiB · 683.509</title></circle>
+<circle cx="406.20" cy="230.89" r="2.8" fill="#67a2d8"><title>blood/strict · 1 MiB · 671.534</title></circle>
+<circle cx="489.00" cy="230.65" r="2.8" fill="#67a2d8"><title>blood/strict · 16 MiB · 678.387</title></circle>
+<polyline points="75.00,229.33 157.80,231.01 240.60,230.72 323.40,230.48 406.20,230.89 489.00,230.65" fill="none" stroke="#67a2d8" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="209.04" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 B · 1725.174</title></circle>
+<circle cx="157.80" cy="160.41" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 KiB · 14078.548</title></circle>
+<circle cx="240.60" cy="140.37" r="2.8" fill="#8c2c76"><title>rattle/normal · 4 KiB · 33447.780</title></circle>
+<circle cx="323.40" cy="126.44" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 KiB · 61032.227</title></circle>
+<circle cx="406.20" cy="134.10" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 MiB · 43844.365</title></circle>
+<circle cx="489.00" cy="189.83" r="2.8" fill="#8c2c76"><title>rattle/normal · 16 MiB · 3953.618</title></circle>
+<polyline points="75.00,209.04 157.80,160.41 240.60,140.37 323.40,126.44 406.20,134.10 489.00,189.83" fill="none" stroke="#8c2c76" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="209.18" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 B · 1714.671</title></circle>
+<circle cx="157.80" cy="160.28" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 KiB · 14160.099</title></circle>
+<circle cx="240.60" cy="142.43" r="2.8" fill="#cc6aa5"><title>rattle/strict · 4 KiB · 30601.528</title></circle>
+<circle cx="323.40" cy="125.50" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 KiB · 63552.983</title></circle>
+<circle cx="406.20" cy="133.76" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 MiB · 44495.914</title></circle>
+<circle cx="489.00" cy="187.22" r="2.8" fill="#cc6aa5"><title>rattle/strict · 16 MiB · 4423.789</title></circle>
+<polyline points="75.00,209.18 157.80,160.28 240.60,142.43 323.40,125.50 406.20,133.76 489.00,187.22" fill="none" stroke="#cc6aa5" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="229.72" r="2.8" fill="#19734d"><title>godec/normal · 64 B · 706.191</title></circle>
+<circle cx="157.80" cy="157.46" r="2.8" fill="#19734d"><title>godec/normal · 1 KiB · 15991.347</title></circle>
+<circle cx="240.60" cy="137.17" r="2.8" fill="#19734d"><title>godec/normal · 4 KiB · 38393.889</title></circle>
+<circle cx="323.40" cy="132.05" r="2.8" fill="#19734d"><title>godec/normal · 64 KiB · 47902.992</title></circle>
+<circle cx="406.20" cy="137.93" r="2.8" fill="#19734d"><title>godec/normal · 1 MiB · 37154.320</title></circle>
+<circle cx="489.00" cy="178.60" r="2.8" fill="#19734d"><title>godec/normal · 16 MiB · 6420.852</title></circle>
+<polyline points="75.00,229.72 157.80,157.46 240.60,137.17 323.40,132.05 406.20,137.93 489.00,178.60" fill="none" stroke="#19734d" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="212.48" r="2.8" fill="#b66315"><title>cdec/normal · 64 B · 1486.850</title></circle>
+<circle cx="157.80" cy="172.60" r="2.8" fill="#b66315"><title>cdec/normal · 1 KiB · 8317.024</title></circle>
+<circle cx="240.60" cy="160.18" r="2.8" fill="#b66315"><title>cdec/normal · 4 KiB · 14220.990</title></circle>
+<circle cx="323.40" cy="152.88" r="2.8" fill="#b66315"><title>cdec/normal · 64 KiB · 19489.104</title></circle>
+<circle cx="406.20" cy="161.40" r="2.8" fill="#b66315"><title>cdec/normal · 1 MiB · 13487.949</title></circle>
+<circle cx="489.00" cy="185.55" r="2.8" fill="#b66315"><title>cdec/normal · 16 MiB · 4755.693</title></circle>
+<polyline points="75.00,212.48 157.80,172.60 240.60,160.18 323.40,152.88 406.20,161.40 489.00,185.55" fill="none" stroke="#b66315" stroke-width="1.6" pointer-events="none"/>
+<text x="585" y="101" font-size="16" font-weight="bold">repetitive</text>
+<line x1="585" y1="275.0" x2="999" y2="275.0" stroke="#d4dbe5"/><text x="578" y="279.0" font-size="10" text-anchor="end">100</text>
+<line x1="585" y1="221.7" x2="999" y2="221.7" stroke="#d4dbe5"/><text x="578" y="225.7" font-size="10" text-anchor="end">1e+03</text>
+<line x1="585" y1="168.3" x2="999" y2="168.3" stroke="#d4dbe5"/><text x="578" y="172.3" font-size="10" text-anchor="end">1e+04</text>
+<line x1="585" y1="115.0" x2="999" y2="115.0" stroke="#d4dbe5"/><text x="578" y="119.0" font-size="10" text-anchor="end">1e+05</text>
+<text x="585.0" y="293" font-size="11" text-anchor="middle">64 B</text>
+<text x="667.8" y="293" font-size="11" text-anchor="middle">1 KiB</text>
+<text x="750.6" y="293" font-size="11" text-anchor="middle">4 KiB</text>
+<text x="833.4" y="293" font-size="11" text-anchor="middle">64 KiB</text>
+<text x="916.2" y="293" font-size="11" text-anchor="middle">1 MiB</text>
+<text x="999.0" y="293" font-size="11" text-anchor="middle">16 MiB</text>
+<circle cx="585.00" cy="174.99" r="2.8" fill="#2555a6"><title>blood/normal · 64 B · 7502.919</title></circle>
+<circle cx="667.80" cy="194.12" r="2.8" fill="#2555a6"><title>blood/normal · 1 KiB · 3285.271</title></circle>
+<circle cx="750.60" cy="191.60" r="2.8" fill="#2555a6"><title>blood/normal · 4 KiB · 3662.103</title></circle>
+<circle cx="833.40" cy="192.17" r="2.8" fill="#2555a6"><title>blood/normal · 64 KiB · 3573.598</title></circle>
+<circle cx="916.20" cy="188.88" r="2.8" fill="#2555a6"><title>blood/normal · 1 MiB · 4119.294</title></circle>
+<circle cx="999.00" cy="196.76" r="2.8" fill="#2555a6"><title>blood/normal · 16 MiB · 2931.253</title></circle>
+<polyline points="585.00,174.99 667.80,194.12 750.60,191.60 833.40,192.17 916.20,188.88 999.00,196.76" fill="none" stroke="#2555a6" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="175.85" r="2.8" fill="#67a2d8"><title>blood/strict · 64 B · 7227.791</title></circle>
+<circle cx="667.80" cy="193.29" r="2.8" fill="#67a2d8"><title>blood/strict · 1 KiB · 3404.998</title></circle>
+<circle cx="750.60" cy="192.29" r="2.8" fill="#67a2d8"><title>blood/strict · 4 KiB · 3554.226</title></circle>
+<circle cx="833.40" cy="191.92" r="2.8" fill="#67a2d8"><title>blood/strict · 64 KiB · 3611.370</title></circle>
+<circle cx="916.20" cy="188.82" r="2.8" fill="#67a2d8"><title>blood/strict · 1 MiB · 4128.447</title></circle>
+<circle cx="999.00" cy="195.70" r="2.8" fill="#67a2d8"><title>blood/strict · 16 MiB · 3068.562</title></circle>
+<polyline points="585.00,175.85 667.80,193.29 750.60,192.29 833.40,191.92 916.20,188.82 999.00,195.70" fill="none" stroke="#67a2d8" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="168.56" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 B · 9900.718</title></circle>
+<circle cx="667.80" cy="179.08" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 KiB · 6288.609</title></circle>
+<circle cx="750.60" cy="178.52" r="2.8" fill="#8c2c76"><title>rattle/normal · 4 KiB · 6442.880</title></circle>
+<circle cx="833.40" cy="178.98" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 KiB · 6314.967</title></circle>
+<circle cx="916.20" cy="178.61" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 MiB · 6416.457</title></circle>
+<circle cx="999.00" cy="188.89" r="2.8" fill="#8c2c76"><title>rattle/normal · 16 MiB · 4116.399</title></circle>
+<polyline points="585.00,168.56 667.80,179.08 750.60,178.52 833.40,178.98 916.20,178.61 999.00,188.89" fill="none" stroke="#8c2c76" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="172.59" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 B · 8319.917</title></circle>
+<circle cx="667.80" cy="178.82" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 KiB · 6357.518</title></circle>
+<circle cx="750.60" cy="178.80" r="2.8" fill="#cc6aa5"><title>rattle/strict · 4 KiB · 6364.742</title></circle>
+<circle cx="833.40" cy="179.20" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 KiB · 6256.088</title></circle>
+<circle cx="916.20" cy="178.64" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 MiB · 6409.054</title></circle>
+<circle cx="999.00" cy="190.02" r="2.8" fill="#cc6aa5"><title>rattle/strict · 16 MiB · 3920.007</title></circle>
+<polyline points="585.00,172.59 667.80,178.82 750.60,178.80 833.40,179.20 916.20,178.64 999.00,190.02" fill="none" stroke="#cc6aa5" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="176.73" r="2.8" fill="#19734d"><title>godec/normal · 64 B · 6958.195</title></circle>
+<circle cx="667.80" cy="157.85" r="2.8" fill="#19734d"><title>godec/normal · 1 KiB · 15725.983</title></circle>
+<circle cx="750.60" cy="135.38" r="2.8" fill="#19734d"><title>godec/normal · 4 KiB · 41487.756</title></circle>
+<circle cx="833.40" cy="128.46" r="2.8" fill="#19734d"><title>godec/normal · 64 KiB · 55938.062</title></circle>
+<circle cx="916.20" cy="120.12" r="2.8" fill="#19734d"><title>godec/normal · 1 MiB · 80163.472</title></circle>
+<circle cx="999.00" cy="175.79" r="2.8" fill="#19734d"><title>godec/normal · 16 MiB · 7248.422</title></circle>
+<polyline points="585.00,176.73 667.80,157.85 750.60,135.38 833.40,128.46 916.20,120.12 999.00,175.79" fill="none" stroke="#19734d" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="178.86" r="2.8" fill="#b66315"><title>cdec/normal · 64 B · 6347.646</title></circle>
+<circle cx="667.80" cy="177.67" r="2.8" fill="#b66315"><title>cdec/normal · 1 KiB · 6681.910</title></circle>
+<circle cx="750.60" cy="176.72" r="2.8" fill="#b66315"><title>cdec/normal · 4 KiB · 6960.992</title></circle>
+<circle cx="833.40" cy="176.67" r="2.8" fill="#b66315"><title>cdec/normal · 64 KiB · 6976.771</title></circle>
+<circle cx="916.20" cy="175.61" r="2.8" fill="#b66315"><title>cdec/normal · 1 MiB · 7305.165</title></circle>
+<circle cx="999.00" cy="184.98" r="2.8" fill="#b66315"><title>cdec/normal · 16 MiB · 4874.679</title></circle>
+<polyline points="585.00,178.86 667.80,177.67 750.60,176.72 833.40,176.67 916.20,175.61 999.00,184.98" fill="none" stroke="#b66315" stroke-width="1.6" pointer-events="none"/>
+<text x="75" y="343" font-size="16" font-weight="bold">random</text>
+<line x1="75" y1="517.0" x2="489" y2="517.0" stroke="#d4dbe5"/><text x="68" y="521.0" font-size="10" text-anchor="end">100</text>
+<line x1="75" y1="463.7" x2="489" y2="463.7" stroke="#d4dbe5"/><text x="68" y="467.7" font-size="10" text-anchor="end">1e+03</text>
+<line x1="75" y1="410.3" x2="489" y2="410.3" stroke="#d4dbe5"/><text x="68" y="414.3" font-size="10" text-anchor="end">1e+04</text>
+<line x1="75" y1="357.0" x2="489" y2="357.0" stroke="#d4dbe5"/><text x="68" y="361.0" font-size="10" text-anchor="end">1e+05</text>
+<text x="75.0" y="535" font-size="11" text-anchor="middle">64 B</text>
+<text x="157.8" y="535" font-size="11" text-anchor="middle">1 KiB</text>
+<text x="240.6" y="535" font-size="11" text-anchor="middle">4 KiB</text>
+<text x="323.4" y="535" font-size="11" text-anchor="middle">64 KiB</text>
+<text x="406.2" y="535" font-size="11" text-anchor="middle">1 MiB</text>
+<text x="489.0" y="535" font-size="11" text-anchor="middle">16 MiB</text>
+<circle cx="75.00" cy="421.53" r="2.8" fill="#2555a6"><title>blood/normal · 64 B · 6166.082</title></circle>
+<circle cx="157.80" cy="377.16" r="2.8" fill="#2555a6"><title>blood/normal · 1 KiB · 41887.203</title></circle>
+<circle cx="240.60" cy="367.17" r="2.8" fill="#2555a6"><title>blood/normal · 4 KiB · 64457.554</title></circle>
+<circle cx="323.40" cy="372.67" r="2.8" fill="#2555a6"><title>blood/normal · 64 KiB · 50828.837</title></circle>
+<circle cx="406.20" cy="376.58" r="2.8" fill="#2555a6"><title>blood/normal · 1 MiB · 42947.524</title></circle>
+<circle cx="489.00" cy="432.71" r="2.8" fill="#2555a6"><title>blood/normal · 16 MiB · 3806.074</title></circle>
+<polyline points="75.00,421.53 157.80,377.16 240.60,367.17 323.40,372.67 406.20,376.58 489.00,432.71" fill="none" stroke="#2555a6" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="420.44" r="2.8" fill="#67a2d8"><title>blood/strict · 64 B · 6462.849</title></circle>
+<circle cx="157.80" cy="377.01" r="2.8" fill="#67a2d8"><title>blood/strict · 1 KiB · 42155.603</title></circle>
+<circle cx="240.60" cy="362.26" r="2.8" fill="#67a2d8"><title>blood/strict · 4 KiB · 79690.137</title></circle>
+<circle cx="323.40" cy="372.82" r="2.8" fill="#67a2d8"><title>blood/strict · 64 KiB · 50516.552</title></circle>
+<circle cx="406.20" cy="378.01" r="2.8" fill="#67a2d8"><title>blood/strict · 1 MiB · 40361.693</title></circle>
+<circle cx="489.00" cy="433.39" r="2.8" fill="#67a2d8"><title>blood/strict · 16 MiB · 3695.838</title></circle>
+<polyline points="75.00,420.44 157.80,377.01 240.60,362.26 323.40,372.82 406.20,378.01 489.00,433.39" fill="none" stroke="#67a2d8" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="416.13" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 B · 7785.689</title></circle>
+<circle cx="157.80" cy="371.41" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 KiB · 53683.345</title></circle>
+<circle cx="240.60" cy="359.81" r="2.8" fill="#8c2c76"><title>rattle/normal · 4 KiB · 88556.486</title></circle>
+<circle cx="323.40" cy="372.89" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 KiB · 50350.751</title></circle>
+<circle cx="406.20" cy="378.78" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 MiB · 39058.088</title></circle>
+<circle cx="489.00" cy="438.83" r="2.8" fill="#8c2c76"><title>rattle/normal · 16 MiB · 2922.122</title></circle>
+<polyline points="75.00,416.13 157.80,371.41 240.60,359.81 323.40,372.89 406.20,378.78 489.00,438.83" fill="none" stroke="#8c2c76" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="413.60" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 B · 8684.997</title></circle>
+<circle cx="157.80" cy="379.02" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 KiB · 38643.123</title></circle>
+<circle cx="240.60" cy="361.79" r="2.8" fill="#cc6aa5"><title>rattle/strict · 4 KiB · 81320.561</title></circle>
+<circle cx="323.40" cy="372.61" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 KiB · 50965.688</title></circle>
+<circle cx="406.20" cy="377.87" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 MiB · 40618.122</title></circle>
+<circle cx="489.00" cy="438.47" r="2.8" fill="#cc6aa5"><title>rattle/strict · 16 MiB · 2967.856</title></circle>
+<polyline points="75.00,413.60 157.80,379.02 240.60,361.79 323.40,372.61 406.20,377.87 489.00,438.47" fill="none" stroke="#cc6aa5" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="421.25" r="2.8" fill="#19734d"><title>godec/normal · 64 B · 6242.403</title></circle>
+<circle cx="157.80" cy="380.30" r="2.8" fill="#19734d"><title>godec/normal · 1 KiB · 36574.420</title></circle>
+<circle cx="240.60" cy="365.89" r="2.8" fill="#19734d"><title>godec/normal · 4 KiB · 68113.923</title></circle>
+<circle cx="323.40" cy="372.29" r="2.8" fill="#19734d"><title>godec/normal · 64 KiB · 51670.024</title></circle>
+<circle cx="406.20" cy="410.17" r="2.8" fill="#19734d"><title>godec/normal · 1 MiB · 10071.572</title></circle>
+<circle cx="489.00" cy="427.42" r="2.8" fill="#19734d"><title>godec/normal · 16 MiB · 4781.192</title></circle>
+<polyline points="75.00,421.25 157.80,380.30 240.60,365.89 323.40,372.29 406.20,410.17 489.00,427.42" fill="none" stroke="#19734d" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="419.41" r="2.8" fill="#b66315"><title>cdec/normal · 64 B · 6758.101</title></circle>
+<circle cx="157.80" cy="380.06" r="2.8" fill="#b66315"><title>cdec/normal · 1 KiB · 36953.397</title></circle>
+<circle cx="240.60" cy="366.34" r="2.8" fill="#b66315"><title>cdec/normal · 4 KiB · 66829.472</title></circle>
+<circle cx="323.40" cy="374.92" r="2.8" fill="#b66315"><title>cdec/normal · 64 KiB · 46136.207</title></circle>
+<circle cx="406.20" cy="379.93" r="2.8" fill="#b66315"><title>cdec/normal · 1 MiB · 37155.273</title></circle>
+<circle cx="489.00" cy="436.90" r="2.8" fill="#b66315"><title>cdec/normal · 16 MiB · 3175.354</title></circle>
+<polyline points="75.00,419.41 157.80,380.06 240.60,366.34 323.40,374.92 406.20,379.93 489.00,436.90" fill="none" stroke="#b66315" stroke-width="1.6" pointer-events="none"/>
+<text x="585" y="343" font-size="16" font-weight="bold">json</text>
+<line x1="585" y1="517.0" x2="999" y2="517.0" stroke="#d4dbe5"/><text x="578" y="521.0" font-size="10" text-anchor="end">100</text>
+<line x1="585" y1="463.7" x2="999" y2="463.7" stroke="#d4dbe5"/><text x="578" y="467.7" font-size="10" text-anchor="end">1e+03</text>
+<line x1="585" y1="410.3" x2="999" y2="410.3" stroke="#d4dbe5"/><text x="578" y="414.3" font-size="10" text-anchor="end">1e+04</text>
+<line x1="585" y1="357.0" x2="999" y2="357.0" stroke="#d4dbe5"/><text x="578" y="361.0" font-size="10" text-anchor="end">1e+05</text>
+<text x="585.0" y="535" font-size="11" text-anchor="middle">64 B</text>
+<text x="667.8" y="535" font-size="11" text-anchor="middle">1 KiB</text>
+<text x="750.6" y="535" font-size="11" text-anchor="middle">4 KiB</text>
+<text x="833.4" y="535" font-size="11" text-anchor="middle">64 KiB</text>
+<text x="916.2" y="535" font-size="11" text-anchor="middle">1 MiB</text>
+<text x="999.0" y="535" font-size="11" text-anchor="middle">16 MiB</text>
+<circle cx="585.00" cy="414.63" r="2.8" fill="#2555a6"><title>blood/normal · 64 B · 8308.234</title></circle>
+<circle cx="667.80" cy="452.23" r="2.8" fill="#2555a6"><title>blood/normal · 1 KiB · 1638.171</title></circle>
+<circle cx="750.60" cy="454.73" r="2.8" fill="#2555a6"><title>blood/normal · 4 KiB · 1470.976</title></circle>
+<circle cx="833.40" cy="440.19" r="2.8" fill="#2555a6"><title>blood/normal · 64 KiB · 2755.290</title></circle>
+<circle cx="916.20" cy="447.71" r="2.8" fill="#2555a6"><title>blood/normal · 1 MiB · 1991.776</title></circle>
+<circle cx="999.00" cy="444.70" r="2.8" fill="#2555a6"><title>blood/normal · 16 MiB · 2267.486</title></circle>
+<polyline points="585.00,414.63 667.80,452.23 750.60,454.73 833.40,440.19 916.20,447.71 999.00,444.70" fill="none" stroke="#2555a6" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="413.63" r="2.8" fill="#67a2d8"><title>blood/strict · 64 B · 8674.720</title></circle>
+<circle cx="667.80" cy="449.93" r="2.8" fill="#67a2d8"><title>blood/strict · 1 KiB · 1809.833</title></circle>
+<circle cx="750.60" cy="453.93" r="2.8" fill="#67a2d8"><title>blood/strict · 4 KiB · 1522.534</title></circle>
+<circle cx="833.40" cy="444.25" r="2.8" fill="#67a2d8"><title>blood/strict · 64 KiB · 2312.546</title></circle>
+<circle cx="916.20" cy="447.75" r="2.8" fill="#67a2d8"><title>blood/strict · 1 MiB · 1987.956</title></circle>
+<circle cx="999.00" cy="444.84" r="2.8" fill="#67a2d8"><title>blood/strict · 16 MiB · 2254.196</title></circle>
+<polyline points="585.00,413.63 667.80,449.93 750.60,453.93 833.40,444.25 916.20,447.75 999.00,444.84" fill="none" stroke="#67a2d8" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="408.97" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 B · 10604.251</title></circle>
+<circle cx="667.80" cy="426.83" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 KiB · 4905.187</title></circle>
+<circle cx="750.60" cy="424.78" r="2.8" fill="#8c2c76"><title>rattle/normal · 4 KiB · 5359.327</title></circle>
+<circle cx="833.40" cy="410.34" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 KiB · 9997.338</title></circle>
+<circle cx="916.20" cy="413.77" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 MiB · 8621.464</title></circle>
+<circle cx="999.00" cy="431.63" r="2.8" fill="#8c2c76"><title>rattle/normal · 16 MiB · 3988.146</title></circle>
+<polyline points="585.00,408.97 667.80,426.83 750.60,424.78 833.40,410.34 916.20,413.77 999.00,431.63" fill="none" stroke="#8c2c76" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="407.13" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 B · 11481.089</title></circle>
+<circle cx="667.80" cy="427.14" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 KiB · 4839.876</title></circle>
+<circle cx="750.60" cy="423.47" r="2.8" fill="#cc6aa5"><title>rattle/strict · 4 KiB · 5671.473</title></circle>
+<circle cx="833.40" cy="409.43" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 KiB · 10397.609</title></circle>
+<circle cx="916.20" cy="414.14" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 MiB · 8485.910</title></circle>
+<circle cx="999.00" cy="431.63" r="2.8" fill="#cc6aa5"><title>rattle/strict · 16 MiB · 3986.913</title></circle>
+<polyline points="585.00,407.13 667.80,427.14 750.60,423.47 833.40,409.43 916.20,414.14 999.00,431.63" fill="none" stroke="#cc6aa5" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="416.97" r="2.8" fill="#19734d"><title>godec/normal · 64 B · 7509.441</title></circle>
+<circle cx="667.80" cy="420.75" r="2.8" fill="#19734d"><title>godec/normal · 1 KiB · 6376.783</title></circle>
+<circle cx="750.60" cy="420.19" r="2.8" fill="#19734d"><title>godec/normal · 4 KiB · 6532.821</title></circle>
+<circle cx="833.40" cy="411.95" r="2.8" fill="#19734d"><title>godec/normal · 64 KiB · 9325.361</title></circle>
+<circle cx="916.20" cy="416.70" r="2.8" fill="#19734d"><title>godec/normal · 1 MiB · 7595.984</title></circle>
+<circle cx="999.00" cy="429.22" r="2.8" fill="#19734d"><title>godec/normal · 16 MiB · 4424.508</title></circle>
+<polyline points="585.00,416.97 667.80,420.75 750.60,420.19 833.40,411.95 916.20,416.70 999.00,429.22" fill="none" stroke="#19734d" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="413.43" r="2.8" fill="#b66315"><title>cdec/normal · 64 B · 8749.543</title></circle>
+<circle cx="667.80" cy="424.73" r="2.8" fill="#b66315"><title>cdec/normal · 1 KiB · 5370.150</title></circle>
+<circle cx="750.60" cy="426.68" r="2.8" fill="#b66315"><title>cdec/normal · 4 KiB · 4936.829</title></circle>
+<circle cx="833.40" cy="422.74" r="2.8" fill="#b66315"><title>cdec/normal · 64 KiB · 5852.446</title></circle>
+<circle cx="916.20" cy="424.67" r="2.8" fill="#b66315"><title>cdec/normal · 1 MiB · 5385.007</title></circle>
+<circle cx="999.00" cy="430.28" r="2.8" fill="#b66315"><title>cdec/normal · 16 MiB · 4227.373</title></circle>
+<polyline points="585.00,413.43 667.80,424.73 750.60,426.68 833.40,422.74 916.20,424.67 999.00,430.28" fill="none" stroke="#b66315" stroke-width="1.6" pointer-events="none"/>
+<text x="75" y="585" font-size="16" font-weight="bold">logs</text>
+<line x1="75" y1="759.0" x2="489" y2="759.0" stroke="#d4dbe5"/><text x="68" y="763.0" font-size="10" text-anchor="end">100</text>
+<line x1="75" y1="705.7" x2="489" y2="705.7" stroke="#d4dbe5"/><text x="68" y="709.7" font-size="10" text-anchor="end">1e+03</text>
+<line x1="75" y1="652.3" x2="489" y2="652.3" stroke="#d4dbe5"/><text x="68" y="656.3" font-size="10" text-anchor="end">1e+04</text>
+<line x1="75" y1="599.0" x2="489" y2="599.0" stroke="#d4dbe5"/><text x="68" y="603.0" font-size="10" text-anchor="end">1e+05</text>
+<text x="75.0" y="777" font-size="11" text-anchor="middle">64 B</text>
+<text x="157.8" y="777" font-size="11" text-anchor="middle">1 KiB</text>
+<text x="240.6" y="777" font-size="11" text-anchor="middle">4 KiB</text>
+<text x="323.4" y="777" font-size="11" text-anchor="middle">64 KiB</text>
+<text x="406.2" y="777" font-size="11" text-anchor="middle">1 MiB</text>
+<text x="489.0" y="777" font-size="11" text-anchor="middle">16 MiB</text>
+<circle cx="75.00" cy="661.41" r="2.8" fill="#2555a6"><title>blood/normal · 64 B · 6758.806</title></circle>
+<circle cx="157.80" cy="700.81" r="2.8" fill="#2555a6"><title>blood/normal · 1 KiB · 1233.477</title></circle>
+<circle cx="240.60" cy="699.05" r="2.8" fill="#2555a6"><title>blood/normal · 4 KiB · 1330.837</title></circle>
+<circle cx="323.40" cy="687.87" r="2.8" fill="#2555a6"><title>blood/normal · 64 KiB · 2156.276</title></circle>
+<circle cx="406.20" cy="696.83" r="2.8" fill="#2555a6"><title>blood/normal · 1 MiB · 1464.373</title></circle>
+<circle cx="489.00" cy="694.58" r="2.8" fill="#2555a6"><title>blood/normal · 16 MiB · 1613.977</title></circle>
+<polyline points="75.00,661.41 157.80,700.81 240.60,699.05 323.40,687.87 406.20,696.83 489.00,694.58" fill="none" stroke="#2555a6" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="662.51" r="2.8" fill="#67a2d8"><title>blood/strict · 64 B · 6445.371</title></circle>
+<circle cx="157.80" cy="699.96" r="2.8" fill="#67a2d8"><title>blood/strict · 1 KiB · 1279.171</title></circle>
+<circle cx="240.60" cy="696.47" r="2.8" fill="#67a2d8"><title>blood/strict · 4 KiB · 1487.624</title></circle>
+<circle cx="323.40" cy="687.13" r="2.8" fill="#67a2d8"><title>blood/strict · 64 KiB · 2225.734</title></circle>
+<circle cx="406.20" cy="697.21" r="2.8" fill="#67a2d8"><title>blood/strict · 1 MiB · 1440.968</title></circle>
+<circle cx="489.00" cy="693.30" r="2.8" fill="#67a2d8"><title>blood/strict · 16 MiB · 1705.730</title></circle>
+<polyline points="75.00,662.51 157.80,699.96 240.60,696.47 323.40,687.13 406.20,697.21 489.00,693.30" fill="none" stroke="#67a2d8" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="660.17" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 B · 7130.879</title></circle>
+<circle cx="157.80" cy="673.43" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 KiB · 4021.616</title></circle>
+<circle cx="240.60" cy="672.09" r="2.8" fill="#8c2c76"><title>rattle/normal · 4 KiB · 4261.637</title></circle>
+<circle cx="323.40" cy="669.18" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 KiB · 4832.323</title></circle>
+<circle cx="406.20" cy="674.74" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 MiB · 3801.070</title></circle>
+<circle cx="489.00" cy="679.60" r="2.8" fill="#8c2c76"><title>rattle/normal · 16 MiB · 3081.987</title></circle>
+<polyline points="75.00,660.17 157.80,673.43 240.60,672.09 323.40,669.18 406.20,674.74 489.00,679.60" fill="none" stroke="#8c2c76" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="657.67" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 B · 7941.621</title></circle>
+<circle cx="157.80" cy="672.02" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 KiB · 4274.783</title></circle>
+<circle cx="240.60" cy="671.11" r="2.8" fill="#cc6aa5"><title>rattle/strict · 4 KiB · 4444.739</title></circle>
+<circle cx="323.40" cy="668.28" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 KiB · 5022.417</title></circle>
+<circle cx="406.20" cy="672.33" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 MiB · 4218.063</title></circle>
+<circle cx="489.00" cy="679.11" r="2.8" fill="#cc6aa5"><title>rattle/strict · 16 MiB · 3146.628</title></circle>
+<polyline points="75.00,657.67 157.80,672.02 240.60,671.11 323.40,668.28 406.20,672.33 489.00,679.11" fill="none" stroke="#cc6aa5" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="665.32" r="2.8" fill="#19734d"><title>godec/normal · 64 B · 5708.755</title></circle>
+<circle cx="157.80" cy="669.45" r="2.8" fill="#19734d"><title>godec/normal · 1 KiB · 4775.784</title></circle>
+<circle cx="240.60" cy="667.08" r="2.8" fill="#19734d"><title>godec/normal · 4 KiB · 5290.787</title></circle>
+<circle cx="323.40" cy="662.92" r="2.8" fill="#19734d"><title>godec/normal · 64 KiB · 6331.900</title></circle>
+<circle cx="406.20" cy="666.51" r="2.8" fill="#19734d"><title>godec/normal · 1 MiB · 5422.092</title></circle>
+<circle cx="489.00" cy="675.23" r="2.8" fill="#19734d"><title>godec/normal · 16 MiB · 3721.866</title></circle>
+<polyline points="75.00,665.32 157.80,669.45 240.60,667.08 323.40,662.92 406.20,666.51 489.00,675.23" fill="none" stroke="#19734d" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="667.41" r="2.8" fill="#b66315"><title>cdec/normal · 64 B · 5216.625</title></circle>
+<circle cx="157.80" cy="671.43" r="2.8" fill="#b66315"><title>cdec/normal · 1 KiB · 4384.250</title></circle>
+<circle cx="240.60" cy="668.20" r="2.8" fill="#b66315"><title>cdec/normal · 4 KiB · 5041.042</title></circle>
+<circle cx="323.40" cy="666.21" r="2.8" fill="#b66315"><title>cdec/normal · 64 KiB · 5493.786</title></circle>
+<circle cx="406.20" cy="669.87" r="2.8" fill="#b66315"><title>cdec/normal · 1 MiB · 4689.238</title></circle>
+<circle cx="489.00" cy="676.12" r="2.8" fill="#b66315"><title>cdec/normal · 16 MiB · 3580.761</title></circle>
+<polyline points="75.00,667.41 157.80,671.43 240.60,668.20 323.40,666.21 406.20,669.87 489.00,676.12" fill="none" stroke="#b66315" stroke-width="1.6" pointer-events="none"/>
+<text x="585" y="585" font-size="16" font-weight="bold">silesia</text>
+<line x1="585" y1="759.0" x2="999" y2="759.0" stroke="#d4dbe5"/><text x="578" y="763.0" font-size="10" text-anchor="end">100</text>
+<line x1="585" y1="705.7" x2="999" y2="705.7" stroke="#d4dbe5"/><text x="578" y="709.7" font-size="10" text-anchor="end">1e+03</text>
+<line x1="585" y1="652.3" x2="999" y2="652.3" stroke="#d4dbe5"/><text x="578" y="656.3" font-size="10" text-anchor="end">1e+04</text>
+<line x1="585" y1="599.0" x2="999" y2="599.0" stroke="#d4dbe5"/><text x="578" y="603.0" font-size="10" text-anchor="end">1e+05</text>
+<text x="585.0" y="777" font-size="11" text-anchor="middle">64 B</text>
+<text x="667.8" y="777" font-size="11" text-anchor="middle">1 KiB</text>
+<text x="750.6" y="777" font-size="11" text-anchor="middle">4 KiB</text>
+<text x="833.4" y="777" font-size="11" text-anchor="middle">64 KiB</text>
+<text x="916.2" y="777" font-size="11" text-anchor="middle">1 MiB</text>
+<text x="999.0" y="777" font-size="11" text-anchor="middle">16 MiB</text>
+<circle cx="585.00" cy="659.88" r="2.8" fill="#2555a6"><title>blood/normal · 64 B · 7218.808</title></circle>
+<circle cx="667.80" cy="670.44" r="2.8" fill="#2555a6"><title>blood/normal · 1 KiB · 4575.968</title></circle>
+<circle cx="750.60" cy="680.26" r="2.8" fill="#2555a6"><title>blood/normal · 4 KiB · 2994.870</title></circle>
+<circle cx="833.40" cy="677.19" r="2.8" fill="#2555a6"><title>blood/normal · 64 KiB · 3418.805</title></circle>
+<circle cx="916.20" cy="702.37" r="2.8" fill="#2555a6"><title>blood/normal · 1 MiB · 1153.168</title></circle>
+<circle cx="999.00" cy="705.75" r="2.8" fill="#2555a6"><title>blood/normal · 16 MiB · 996.556</title></circle>
+<polyline points="585.00,659.88 667.80,670.44 750.60,680.26 833.40,677.19 916.20,702.37 999.00,705.75" fill="none" stroke="#2555a6" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="660.75" r="2.8" fill="#67a2d8"><title>blood/strict · 64 B · 6953.760</title></circle>
+<circle cx="667.80" cy="667.69" r="2.8" fill="#67a2d8"><title>blood/strict · 1 KiB · 5153.731</title></circle>
+<circle cx="750.60" cy="680.50" r="2.8" fill="#67a2d8"><title>blood/strict · 4 KiB · 2964.080</title></circle>
+<circle cx="833.40" cy="678.76" r="2.8" fill="#67a2d8"><title>blood/strict · 64 KiB · 3194.931</title></circle>
+<circle cx="916.20" cy="704.27" r="2.8" fill="#67a2d8"><title>blood/strict · 1 MiB · 1061.997</title></circle>
+<circle cx="999.00" cy="705.54" r="2.8" fill="#67a2d8"><title>blood/strict · 16 MiB · 1005.688</title></circle>
+<polyline points="585.00,660.75 667.80,667.69 750.60,680.50 833.40,678.76 916.20,704.27 999.00,705.54" fill="none" stroke="#67a2d8" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="657.12" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 B · 8133.074</title></circle>
+<circle cx="667.80" cy="668.20" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 KiB · 5041.372</title></circle>
+<circle cx="750.60" cy="658.73" r="2.8" fill="#8c2c76"><title>rattle/normal · 4 KiB · 7586.879</title></circle>
+<circle cx="833.40" cy="659.76" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 KiB · 7256.395</title></circle>
+<circle cx="916.20" cy="675.38" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 MiB · 3697.490</title></circle>
+<circle cx="999.00" cy="682.79" r="2.8" fill="#8c2c76"><title>rattle/normal · 16 MiB · 2684.745</title></circle>
+<polyline points="585.00,657.12 667.80,668.20 750.60,658.73 833.40,659.76 916.20,675.38 999.00,682.79" fill="none" stroke="#8c2c76" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="659.65" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 B · 7292.439</title></circle>
+<circle cx="667.80" cy="667.69" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 KiB · 5151.959</title></circle>
+<circle cx="750.60" cy="659.68" r="2.8" fill="#cc6aa5"><title>rattle/strict · 4 KiB · 7280.924</title></circle>
+<circle cx="833.40" cy="658.48" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 KiB · 7670.099</title></circle>
+<circle cx="916.20" cy="675.74" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 MiB · 3639.631</title></circle>
+<circle cx="999.00" cy="685.92" r="2.8" fill="#cc6aa5"><title>rattle/strict · 16 MiB · 2346.015</title></circle>
+<polyline points="585.00,659.65 667.80,667.69 750.60,659.68 833.40,658.48 916.20,675.74 999.00,685.92" fill="none" stroke="#cc6aa5" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="664.85" r="2.8" fill="#19734d"><title>godec/normal · 64 B · 5825.580</title></circle>
+<circle cx="667.80" cy="657.71" r="2.8" fill="#19734d"><title>godec/normal · 1 KiB · 7927.559</title></circle>
+<circle cx="750.60" cy="657.39" r="2.8" fill="#19734d"><title>godec/normal · 4 KiB · 8037.068</title></circle>
+<circle cx="833.40" cy="652.95" r="2.8" fill="#19734d"><title>godec/normal · 64 KiB · 9738.334</title></circle>
+<circle cx="916.20" cy="671.65" r="2.8" fill="#19734d"><title>godec/normal · 1 MiB · 4343.342</title></circle>
+<circle cx="999.00" cy="680.38" r="2.8" fill="#19734d"><title>godec/normal · 16 MiB · 2979.427</title></circle>
+<polyline points="585.00,664.85 667.80,657.71 750.60,657.39 833.40,652.95 916.20,671.65 999.00,680.38" fill="none" stroke="#19734d" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="666.30" r="2.8" fill="#b66315"><title>cdec/normal · 64 B · 5470.684</title></circle>
+<circle cx="667.80" cy="658.46" r="2.8" fill="#b66315"><title>cdec/normal · 1 KiB · 7675.267</title></circle>
+<circle cx="750.60" cy="656.52" r="2.8" fill="#b66315"><title>cdec/normal · 4 KiB · 8346.974</title></circle>
+<circle cx="833.40" cy="656.70" r="2.8" fill="#b66315"><title>cdec/normal · 64 KiB · 8280.140</title></circle>
+<circle cx="916.20" cy="672.10" r="2.8" fill="#b66315"><title>cdec/normal · 1 MiB · 4259.749</title></circle>
+<circle cx="999.00" cy="685.41" r="2.8" fill="#b66315"><title>cdec/normal · 16 MiB · 2397.756</title></circle>
+<polyline points="585.00,666.30 667.80,658.46 750.60,656.52 833.40,656.70 916.20,672.10 999.00,685.41" fill="none" stroke="#b66315" stroke-width="1.6" pointer-events="none"/>
+<text x="75" y="827" font-size="16" font-weight="bold">literal-heavy</text>
+<line x1="75" y1="1001.0" x2="489" y2="1001.0" stroke="#d4dbe5"/><text x="68" y="1005.0" font-size="10" text-anchor="end">100</text>
+<line x1="75" y1="947.7" x2="489" y2="947.7" stroke="#d4dbe5"/><text x="68" y="951.7" font-size="10" text-anchor="end">1e+03</text>
+<line x1="75" y1="894.3" x2="489" y2="894.3" stroke="#d4dbe5"/><text x="68" y="898.3" font-size="10" text-anchor="end">1e+04</text>
+<line x1="75" y1="841.0" x2="489" y2="841.0" stroke="#d4dbe5"/><text x="68" y="845.0" font-size="10" text-anchor="end">1e+05</text>
+<text x="75.0" y="1019" font-size="11" text-anchor="middle">64 B</text>
+<text x="157.8" y="1019" font-size="11" text-anchor="middle">1 KiB</text>
+<text x="240.6" y="1019" font-size="11" text-anchor="middle">4 KiB</text>
+<text x="323.4" y="1019" font-size="11" text-anchor="middle">64 KiB</text>
+<text x="406.2" y="1019" font-size="11" text-anchor="middle">1 MiB</text>
+<text x="489.0" y="1019" font-size="11" text-anchor="middle">16 MiB</text>
+<circle cx="75.00" cy="903.81" r="2.8" fill="#2555a6"><title>blood/normal · 64 B · 6641.523</title></circle>
+<circle cx="157.80" cy="854.88" r="2.8" fill="#2555a6"><title>blood/normal · 1 KiB · 54916.845</title></circle>
+<circle cx="240.60" cy="848.31" r="2.8" fill="#2555a6"><title>blood/normal · 4 KiB · 72921.520</title></circle>
+<circle cx="323.40" cy="856.67" r="2.8" fill="#2555a6"><title>blood/normal · 64 KiB · 50827.859</title></circle>
+<circle cx="406.20" cy="863.02" r="2.8" fill="#2555a6"><title>blood/normal · 1 MiB · 38654.776</title></circle>
+<circle cx="489.00" cy="919.20" r="2.8" fill="#2555a6"><title>blood/normal · 16 MiB · 3417.874</title></circle>
+<polyline points="75.00,903.81 157.80,854.88 240.60,848.31 323.40,856.67 406.20,863.02 489.00,919.20" fill="none" stroke="#2555a6" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="901.47" r="2.8" fill="#67a2d8"><title>blood/strict · 64 B · 7348.343</title></circle>
+<circle cx="157.80" cy="855.70" r="2.8" fill="#67a2d8"><title>blood/strict · 1 KiB · 53006.867</title></circle>
+<circle cx="240.60" cy="847.07" r="2.8" fill="#67a2d8"><title>blood/strict · 4 KiB · 76936.708</title></circle>
+<circle cx="323.40" cy="859.75" r="2.8" fill="#67a2d8"><title>blood/strict · 64 KiB · 44510.676</title></circle>
+<circle cx="406.20" cy="862.99" r="2.8" fill="#67a2d8"><title>blood/strict · 1 MiB · 38694.922</title></circle>
+<circle cx="489.00" cy="923.32" r="2.8" fill="#67a2d8"><title>blood/strict · 16 MiB · 2860.605</title></circle>
+<polyline points="75.00,901.47 157.80,855.70 240.60,847.07 323.40,859.75 406.20,862.99 489.00,923.32" fill="none" stroke="#67a2d8" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="898.16" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 B · 8477.868</title></circle>
+<circle cx="157.80" cy="850.39" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 KiB · 66663.796</title></circle>
+<circle cx="240.60" cy="846.24" r="2.8" fill="#8c2c76"><title>rattle/normal · 4 KiB · 79750.252</title></circle>
+<circle cx="323.40" cy="858.26" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 KiB · 47466.816</title></circle>
+<circle cx="406.20" cy="863.66" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 MiB · 37589.798</title></circle>
+<circle cx="489.00" cy="923.34" r="2.8" fill="#8c2c76"><title>rattle/normal · 16 MiB · 2858.777</title></circle>
+<polyline points="75.00,898.16 157.80,850.39 240.60,846.24 323.40,858.26 406.20,863.66 489.00,923.34" fill="none" stroke="#8c2c76" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="898.80" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 B · 8247.713</title></circle>
+<circle cx="157.80" cy="853.25" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 KiB · 58926.578</title></circle>
+<circle cx="240.60" cy="849.15" r="2.8" fill="#cc6aa5"><title>rattle/strict · 4 KiB · 70343.308</title></circle>
+<circle cx="323.40" cy="859.24" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 KiB · 45489.783</title></circle>
+<circle cx="406.20" cy="862.04" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 MiB · 40310.974</title></circle>
+<circle cx="489.00" cy="920.98" r="2.8" fill="#cc6aa5"><title>rattle/strict · 16 MiB · 3164.425</title></circle>
+<polyline points="75.00,898.80 157.80,853.25 240.60,849.15 323.40,859.24 406.20,862.04 489.00,920.98" fill="none" stroke="#cc6aa5" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="907.62" r="2.8" fill="#19734d"><title>godec/normal · 64 B · 5635.648</title></circle>
+<circle cx="157.80" cy="859.51" r="2.8" fill="#19734d"><title>godec/normal · 1 KiB · 44978.871</title></circle>
+<circle cx="240.60" cy="848.12" r="2.8" fill="#19734d"><title>godec/normal · 4 KiB · 73536.600</title></circle>
+<circle cx="323.40" cy="856.24" r="2.8" fill="#19734d"><title>godec/normal · 64 KiB · 51790.811</title></circle>
+<circle cx="406.20" cy="894.94" r="2.8" fill="#19734d"><title>godec/normal · 1 MiB · 9743.448</title></circle>
+<circle cx="489.00" cy="912.36" r="2.8" fill="#19734d"><title>godec/normal · 16 MiB · 4591.760</title></circle>
+<polyline points="75.00,907.62 157.80,859.51 240.60,848.12 323.40,856.24 406.20,894.94 489.00,912.36" fill="none" stroke="#19734d" stroke-width="1.6" pointer-events="none"/>
+<circle cx="75.00" cy="909.15" r="2.8" fill="#b66315"><title>cdec/normal · 64 B · 5275.630</title></circle>
+<circle cx="157.80" cy="858.00" r="2.8" fill="#b66315"><title>cdec/normal · 1 KiB · 48000.326</title></circle>
+<circle cx="240.60" cy="851.08" r="2.8" fill="#b66315"><title>cdec/normal · 4 KiB · 64702.279</title></circle>
+<circle cx="323.40" cy="860.66" r="2.8" fill="#b66315"><title>cdec/normal · 64 KiB · 42786.202</title></circle>
+<circle cx="406.20" cy="865.07" r="2.8" fill="#b66315"><title>cdec/normal · 1 MiB · 35367.830</title></circle>
+<circle cx="489.00" cy="921.04" r="2.8" fill="#b66315"><title>cdec/normal · 16 MiB · 3157.016</title></circle>
+<polyline points="75.00,909.15 157.80,858.00 240.60,851.08 323.40,860.66 406.20,865.07 489.00,921.04" fill="none" stroke="#b66315" stroke-width="1.6" pointer-events="none"/>
+<text x="585" y="827" font-size="16" font-weight="bold">match-heavy</text>
+<line x1="585" y1="1001.0" x2="999" y2="1001.0" stroke="#d4dbe5"/><text x="578" y="1005.0" font-size="10" text-anchor="end">100</text>
+<line x1="585" y1="947.7" x2="999" y2="947.7" stroke="#d4dbe5"/><text x="578" y="951.7" font-size="10" text-anchor="end">1e+03</text>
+<line x1="585" y1="894.3" x2="999" y2="894.3" stroke="#d4dbe5"/><text x="578" y="898.3" font-size="10" text-anchor="end">1e+04</text>
+<line x1="585" y1="841.0" x2="999" y2="841.0" stroke="#d4dbe5"/><text x="578" y="845.0" font-size="10" text-anchor="end">1e+05</text>
+<text x="585.0" y="1019" font-size="11" text-anchor="middle">64 B</text>
+<text x="667.8" y="1019" font-size="11" text-anchor="middle">1 KiB</text>
+<text x="750.6" y="1019" font-size="11" text-anchor="middle">4 KiB</text>
+<text x="833.4" y="1019" font-size="11" text-anchor="middle">64 KiB</text>
+<text x="916.2" y="1019" font-size="11" text-anchor="middle">1 MiB</text>
+<text x="999.0" y="1019" font-size="11" text-anchor="middle">16 MiB</text>
+<circle cx="585.00" cy="957.66" r="2.8" fill="#2555a6"><title>blood/normal · 64 B · 649.708</title></circle>
+<circle cx="667.80" cy="956.92" r="2.8" fill="#2555a6"><title>blood/normal · 1 KiB · 670.610</title></circle>
+<circle cx="750.60" cy="956.87" r="2.8" fill="#2555a6"><title>blood/normal · 4 KiB · 672.237</title></circle>
+<circle cx="833.40" cy="957.15" r="2.8" fill="#2555a6"><title>blood/normal · 64 KiB · 664.012</title></circle>
+<circle cx="916.20" cy="956.87" r="2.8" fill="#2555a6"><title>blood/normal · 1 MiB · 672.168</title></circle>
+<circle cx="999.00" cy="956.74" r="2.8" fill="#2555a6"><title>blood/normal · 16 MiB · 675.948</title></circle>
+<polyline points="585.00,957.66 667.80,956.92 750.60,956.87 833.40,957.15 916.20,956.87 999.00,956.74" fill="none" stroke="#2555a6" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="957.72" r="2.8" fill="#67a2d8"><title>blood/strict · 64 B · 647.930</title></circle>
+<circle cx="667.80" cy="957.23" r="2.8" fill="#67a2d8"><title>blood/strict · 1 KiB · 661.821</title></circle>
+<circle cx="750.60" cy="956.84" r="2.8" fill="#67a2d8"><title>blood/strict · 4 KiB · 672.932</title></circle>
+<circle cx="833.40" cy="957.02" r="2.8" fill="#67a2d8"><title>blood/strict · 64 KiB · 667.737</title></circle>
+<circle cx="916.20" cy="956.69" r="2.8" fill="#67a2d8"><title>blood/strict · 1 MiB · 677.300</title></circle>
+<circle cx="999.00" cy="956.84" r="2.8" fill="#67a2d8"><title>blood/strict · 16 MiB · 672.978</title></circle>
+<polyline points="585.00,957.72 667.80,957.23 750.60,956.84 833.40,957.02 916.20,956.69 999.00,956.84" fill="none" stroke="#67a2d8" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="914.82" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 B · 4129.472</title></circle>
+<circle cx="667.80" cy="868.08" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 KiB · 31059.379</title></circle>
+<circle cx="750.60" cy="857.37" r="2.8" fill="#8c2c76"><title>rattle/normal · 4 KiB · 49331.926</title></circle>
+<circle cx="833.40" cy="860.43" r="2.8" fill="#8c2c76"><title>rattle/normal · 64 KiB · 43227.154</title></circle>
+<circle cx="916.20" cy="859.64" r="2.8" fill="#8c2c76"><title>rattle/normal · 1 MiB · 44727.594</title></circle>
+<circle cx="999.00" cy="913.75" r="2.8" fill="#8c2c76"><title>rattle/normal · 16 MiB · 4324.785</title></circle>
+<polyline points="585.00,914.82 667.80,868.08 750.60,857.37 833.40,860.43 916.20,859.64 999.00,913.75" fill="none" stroke="#8c2c76" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="916.76" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 B · 3797.491</title></circle>
+<circle cx="667.80" cy="865.50" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 KiB · 34724.196</title></circle>
+<circle cx="750.60" cy="854.66" r="2.8" fill="#cc6aa5"><title>rattle/strict · 4 KiB · 55435.846</title></circle>
+<circle cx="833.40" cy="860.55" r="2.8" fill="#cc6aa5"><title>rattle/strict · 64 KiB · 43005.478</title></circle>
+<circle cx="916.20" cy="860.10" r="2.8" fill="#cc6aa5"><title>rattle/strict · 1 MiB · 43837.931</title></circle>
+<circle cx="999.00" cy="911.04" r="2.8" fill="#cc6aa5"><title>rattle/strict · 16 MiB · 4860.661</title></circle>
+<polyline points="585.00,916.76 667.80,865.50 750.60,854.66 833.40,860.55 916.20,860.10 999.00,911.04" fill="none" stroke="#cc6aa5" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="956.70" r="2.8" fill="#19734d"><title>godec/normal · 64 B · 677.096</title></circle>
+<circle cx="667.80" cy="866.61" r="2.8" fill="#19734d"><title>godec/normal · 1 KiB · 33101.011</title></circle>
+<circle cx="750.60" cy="860.07" r="2.8" fill="#19734d"><title>godec/normal · 4 KiB · 43905.647</title></circle>
+<circle cx="833.40" cy="864.44" r="2.8" fill="#19734d"><title>godec/normal · 64 KiB · 36351.037</title></circle>
+<circle cx="916.20" cy="863.57" r="2.8" fill="#19734d"><title>godec/normal · 1 MiB · 37742.717</title></circle>
+<circle cx="999.00" cy="907.15" r="2.8" fill="#19734d"><title>godec/normal · 16 MiB · 5751.124</title></circle>
+<polyline points="585.00,956.70 667.80,866.61 750.60,860.07 833.40,864.44 916.20,863.57 999.00,907.15" fill="none" stroke="#19734d" stroke-width="1.6" pointer-events="none"/>
+<circle cx="585.00" cy="936.15" r="2.8" fill="#b66315"><title>cdec/normal · 64 B · 1643.784</title></circle>
+<circle cx="667.80" cy="877.93" r="2.8" fill="#b66315"><title>cdec/normal · 1 KiB · 20298.857</title></circle>
+<circle cx="750.60" cy="855.38" r="2.8" fill="#b66315"><title>cdec/normal · 4 KiB · 53745.984</title></circle>
+<circle cx="833.40" cy="855.61" r="2.8" fill="#b66315"><title>cdec/normal · 64 KiB · 53224.467</title></circle>
+<circle cx="916.20" cy="858.66" r="2.8" fill="#b66315"><title>cdec/normal · 1 MiB · 46649.283</title></circle>
+<circle cx="999.00" cy="904.89" r="2.8" fill="#b66315"><title>cdec/normal · 16 MiB · 6340.385</title></circle>
+<polyline points="585.00,936.15 667.80,877.93 750.60,855.38 833.40,855.61 916.20,858.66 999.00,904.89" fill="none" stroke="#b66315" stroke-width="1.6" pointer-events="none"/>
+</g></svg>

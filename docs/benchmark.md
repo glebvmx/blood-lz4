@@ -47,4 +47,4 @@ RUNNER decode MODE SRC CAPACITY DST
 RUNNER bench MODE SRC CAPACITY WARMUP ITERATIONS
 ```
 
-Decode writes the decoded bytes to `DST` and returns exit 0. A rejected block returns exit 2. I/O and usage errors return exit 1. Bench writes three decimal fields for the elapsed nanoseconds, decoded size and unsigned 64-bit checksum, followed by an optional total allocation count. Its checksum starts at zero and adds the output size and the byte at `iteration % size` every iteration, with wrapping unsigned arithmetic. Iteration numbering starts at zero in each warmup and timed batch.
+Decode writes the decoded bytes to `DST` and returns exit 0. A rejected block returns exit 2. I/O and usage errors return exit 1. Bench writes three decimal fields for the elapsed nanoseconds, decoded size and unsigned 64-bit checksum, followed by an optional total allocation count. Its checksum starts at zero and adds the output size and the byte at `iteration % size` every iteration. The configured iteration bounds keep this sum within u64. Iteration numbering starts at zero in each warmup and timed batch.

@@ -1,0 +1,458 @@
+profile driver.main  cpu=zen4  mode=asm  def=61b2338c  std=default (ok)
+asm: filter='decode_into'  matches=1  tool=objdump  source=lines  (x86_64-unknown-linux-gnu, 0 runs)
+
+ASM block.decode_into (src/block.blood)  1254B  [blood$blood_lz4_block.decode_into$448ed6ccae0d10ff98a36716f8bd5ee1]
+block.decode_into():
+src/block.blood:25
+    .None
+}
+
+/// Decode one dictionary-free raw LZ4 block. Only dst[..n] is valid on
+/// success. On failure discard any partial writes and reuse the slice.
+pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
+   0:	push   %rbp
+   1:	mov    %rsp,%rbp
+   4:	push   %r15
+   6:	push   %r14
+   8:	push   %r13
+   a:	push   %r12
+   c:	push   %rbx
+   d:	sub    $0x48,%rsp
+  11:	mov    %r8d,-0x54(%rbp)
+  15:	mov    %rcx,-0x50(%rbp)
+  19:	mov    %rdx,-0x40(%rbp)
+src/block.blood:29
+    let pos: u64 = 0
+    let used: u64 = 0
+    let last_match: u64 = 0
+    while pos < src.len {
+  1d:	test   %rsi,%rsi
+  20:	je     426 <block.decode_into+0x426>
+  26:	lea    -0x2(%rsi),%rax
+  2a:	mov    %rax,-0x70(%rbp)
+  2e:	mov    -0x40(%rbp),%rax
+  32:	lea    0x60(%rax),%rcx
+  36:	mov    %rcx,-0x60(%rbp)
+  3a:	add    $0x7,%rax
+  3e:	mov    %rax,-0x68(%rbp)
+  42:	movq   $0x0,-0x30(%rbp)
+  4a:	xor    %r15d,%r15d
+  4d:	xor    %r13d,%r13d
+  50:	xor    %r11d,%r11d
+src/block.blood:30
+        let token = src[pos].to_u64()
+  53:	movzbl (%rdi,%r11,1),%r14d
+src/block.blood:31
+        pos += 1
+  58:	mov    %r11,%r12
+  5b:	inc    %r12
+src/block.blood:32
+        let literals = token >> 4
+  5e:	mov    %r14d,%ebx
+  61:	shr    $0x4,%ebx
+src/block.blood:33
+        if literals == 15 {
+  64:	cmp    $0xf,%ebx
+  67:	jne    c2 <block.decode_into+0xc2>
+  69:	mov    -0x50(%rbp),%rax
+src/block.blood:34
+            literals = length(src, mut pos, 15, dst.len - used) ?? return .None
+  6d:	sub    %r15,%rax
+  70:	jb     4c5 <block.decode_into+0x4c5>
+src/block.blood:11
+    if base > limit { return .None }
+  76:	cmp    $0xf,%rax
+block.length():
+src/block.blood:11
+  7a:	jb     42e <block.decode_into+0x42e>
+  80:	mov    $0xf,%ebx
+  85:	data16 cs nopw 0x0(%rax,%rax,1)
+src/block.blood:13
+    while pos < src.len {
+  90:	cmp    %rsi,%r12
+  93:	jae    42e <block.decode_into+0x42e>
+src/block.blood:16
+        if part > limit - n { return .None }
+  99:	mov    %rax,%rdx
+  9c:	sub    %rbx,%rdx
+  9f:	jb     498 <block.decode_into+0x498>
+  a5:	movzbl (%rdi,%r12,1),%ecx
+  aa:	cmp    %rcx,%rdx
+  ad:	jb     42e <block.decode_into+0x42e>
+src/block.blood:17
+        n += part
+  b3:	add    %rcx,%rbx
+src/block.blood:15
+        pos += 1
+  b6:	inc    %r12
+src/block.blood:18
+        if part != 255 { return .Some(n) }
+  b9:	cmp    $0xff,%rcx
+  c0:	je     90 <block.decode_into+0x90>
+block.decode_into():
+src/block.blood:36
+        }
+        if literals > src.len - pos || literals > dst.len - used { return .None }
+  c2:	mov    %rsi,%rax
+  c5:	sub    %r12,%rax
+  c8:	jb     4a7 <block.decode_into+0x4a7>
+  ce:	cmp    %rax,%rbx
+  d1:	ja     42e <block.decode_into+0x42e>
+  d7:	mov    -0x50(%rbp),%rax
+  db:	sub    %r15,%rax
+  de:	jb     4a7 <block.decode_into+0x4a7>
+  e4:	cmp    %rax,%rbx
+  e7:	ja     42e <block.decode_into+0x42e>
+src/block.blood:37
+        for i in 0..literals {
+  ed:	test   %rbx,%rbx
+  f0:	mov    %r15,-0x48(%rbp)
+  f4:	je     133 <block.decode_into+0x133>
+  f6:	lea    (%rdi,%r12,1),%rax
+  fa:	mov    -0x40(%rbp),%rcx
+  fe:	lea    (%rcx,%r15,1),%r9
+ 102:	mov    %rdi,%r15
+src/block.blood:38
+            dst[used + i] = src[pos + i]
+ 105:	mov    %r9,%rdi
+ 108:	mov    %r14,-0x38(%rbp)
+ 10c:	mov    %rsi,%r14
+ 10f:	mov    %rax,%rsi
+ 112:	mov    %rbx,%rdx
+ 115:	vzeroupper
+ 118:	call   11d <block.decode_into+0x11d>
+			119: R_X86_64_PLT32	memcpy-0x4
+ 11d:	mov    %r15,%rdi
+ 120:	mov    -0x48(%rbp),%r15
+ 124:	mov    %r14,%rsi
+ 127:	mov    -0x38(%rbp),%r14
+ 12b:	movq   $0x0,-0x30(%rbp)
+src/block.blood:40
+        }
+        pos += literals
+ 133:	add    %rbx,%r12
+src/block.blood:41
+        used += literals
+ 136:	lea    (%rbx,%r15,1),%r10
+src/block.blood:42
+        if pos == src.len {
+ 13a:	mov    %rsi,%rax
+ 13d:	sub    %r12,%rax
+ 140:	je     44a <block.decode_into+0x44a>
+src/block.blood:51
+                }
+            }
+            return .Some(used)
+        }
+
+        if src.len - pos < 2 { return .None }
+ 146:	cmp    $0x2,%rax
+ 14a:	jb     42e <block.decode_into+0x42e>
+ 150:	cmp    %r12,-0x70(%rbp)
+std/bytes.blood:2385
+ 154:	jb     4d4 <block.decode_into+0x4d4>
+src/block.blood:53
+        let distance = std.bytes.load_u16_le(src, pos).to_u64()
+        pos += 2
+ 15a:	mov    %r12,%r11
+ 15d:	add    $0x2,%r11
+ 161:	jb     4b6 <block.decode_into+0x4b6>
+ 167:	movzbl (%rdi,%r12,1),%r8d
+ 16c:	movzbl 0x1(%rdi,%r12,1),%r12d
+ 172:	shl    $0x8,%r12d
+ 176:	lea    (%r12,%r8,1),%eax
+ 17a:	movzwl %ax,%eax
+src/block.blood:54
+        if distance == 0 || distance > used { return .None }
+ 17d:	test   %rax,%rax
+ 180:	je     42e <block.decode_into+0x42e>
+ 186:	mov    $0x0,%r9d
+ 18c:	cmp    %rax,%r10
+ 18f:	jb     431 <block.decode_into+0x431>
+src/block.blood:55
+        let count = (token & 15) + 4
+ 195:	and    $0xf,%r14d
+ 199:	mov    %r14,%r13
+ 19c:	add    $0x4,%r13
+ 1a0:	mov    -0x50(%rbp),%r9
+ 1a4:	sub    %r10,%r9
+src/block.blood:56
+        if count == 19 {
+ 1a7:	cmp    $0x13,%r13
+ 1ab:	jne    1f1 <block.decode_into+0x1f1>
+src/block.blood:11
+    if base > limit { return .None }
+ 1ad:	cmp    $0x13,%r9
+block.length():
+src/block.blood:11
+ 1b1:	jb     42e <block.decode_into+0x42e>
+ 1b7:	mov    $0x13,%r13d
+ 1bd:	nopl   (%rax)
+src/block.blood:13
+    while pos < src.len {
+ 1c0:	cmp    %rsi,%r11
+ 1c3:	jae    42e <block.decode_into+0x42e>
+src/block.blood:16
+        if part > limit - n { return .None }
+ 1c9:	mov    %r9,%rcx
+ 1cc:	sub    %r13,%rcx
+ 1cf:	jb     498 <block.decode_into+0x498>
+ 1d5:	movzbl (%rdi,%r11,1),%eax
+ 1da:	cmp    %rax,%rcx
+ 1dd:	jb     42e <block.decode_into+0x42e>
+src/block.blood:17
+        n += part
+ 1e3:	add    %rax,%r13
+src/block.blood:15
+        pos += 1
+ 1e6:	inc    %r11
+src/block.blood:18
+        if part != 255 { return .Some(n) }
+ 1e9:	cmp    $0xff,%rax
+ 1ef:	je     1c0 <block.decode_into+0x1c0>
+block.decode_into():
+src/block.blood:59
+            count = length(src, mut pos, 19, dst.len - used) ?? return .None
+        }
+        if count > dst.len - used { return .None }
+ 1f1:	cmp    %r9,%r13
+ 1f4:	ja     42e <block.decode_into+0x42e>
+src/block.blood:61
+        // Forward expansion also reads bytes produced by this very match.
+        for j in 0..count {
+ 1fa:	cmp    $0x1,%r13
+ 1fe:	mov    %r13,%rdx
+ 201:	adc    $0x0,%rdx
+ 205:	movzwl %r8w,%ecx
+ 209:	cmp    $0x10,%r13
+ 20d:	jb     239 <block.decode_into+0x239>
+ 20f:	mov    %r12d,%eax
+ 212:	or     %ecx,%eax
+ 214:	movzwl %ax,%eax
+ 217:	mov    $0x0,%r14d
+ 21d:	cmp    $0x80,%eax
+ 222:	jb     316 <block.decode_into+0x316>
+ 228:	cmp    $0x80,%r13
+ 22f:	jae    241 <block.decode_into+0x241>
+ 231:	xor    %r14d,%r14d
+ 234:	jmp    2bc <block.decode_into+0x2bc>
+ 239:	xor    %r14d,%r14d
+ 23c:	jmp    316 <block.decode_into+0x316>
+ 241:	mov    %rdx,%r14
+ 244:	and    $0xffffffffffffff80,%r14
+ 248:	mov    %rcx,%r9
+ 24b:	lea    (%r12,%rcx,1),%eax
+ 24f:	movzwl %ax,%eax
+ 252:	mov    %r10,%r8
+ 255:	sub    %rax,%r8
+ 258:	mov    -0x60(%rbp),%rax
+ 25c:	add    %rax,%r8
+ 25f:	add    %r10,%rax
+ 262:	xor    %ecx,%ecx
+ 264:	data16 data16 cs nopw 0x0(%rax,%rax,1)
+src/block.blood:62 (discriminator 1153)
+            dst[used + j] = dst[used - distance + j]
+ 270:	vmovups -0x60(%r8,%rcx,1),%ymm0
+ 277:	vmovups -0x40(%r8,%rcx,1),%ymm1
+ 27e:	vmovups -0x20(%r8,%rcx,1),%ymm2
+ 285:	vmovups (%r8,%rcx,1),%ymm3
+ 28b:	vmovups %ymm0,-0x60(%rax,%rcx,1)
+ 291:	vmovups %ymm1,-0x40(%rax,%rcx,1)
+ 297:	vmovups %ymm2,-0x20(%rax,%rcx,1)
+ 29d:	vmovups %ymm3,(%rax,%rcx,1)
+src/block.blood:61 (discriminator 1153)
+        for j in 0..count {
+ 2a2:	sub    $0xffffffffffffff80,%rcx
+ 2a6:	cmp    %rcx,%r14
+ 2a9:	jne    270 <block.decode_into+0x270>
+ 2ab:	cmp    %r14,%r13
+ 2ae:	je     40f <block.decode_into+0x40f>
+ 2b4:	mov    %r9,%rcx
+ 2b7:	test   $0x70,%dl
+ 2ba:	je     316 <block.decode_into+0x316>
+ 2bc:	mov    %r14,%r9
+ 2bf:	mov    %rdx,%r14
+ 2c2:	and    $0xfffffffffffffff0,%r14
+ 2c6:	lea    (%r9,%rbx,1),%r8
+ 2ca:	add    %r15,%r8
+ 2cd:	mov    %rcx,-0x38(%rbp)
+ 2d1:	lea    (%r12,%rcx,1),%eax
+ 2d5:	movzwl %ax,%ecx
+ 2d8:	mov    -0x40(%rbp),%r15
+ 2dc:	lea    (%r15,%r8,1),%rax
+ 2e0:	sub    %rcx,%r8
+ 2e3:	add    %r15,%r8
+ 2e6:	mov    %r14,%rcx
+ 2e9:	sub    %r9,%rcx
+ 2ec:	xor    %r9d,%r9d
+ 2ef:	nop
+src/block.blood:62 (discriminator 65)
+            dst[used + j] = dst[used - distance + j]
+ 2f0:	vmovups (%r8,%r9,1),%xmm0
+ 2f6:	vmovups %xmm0,(%rax,%r9,1)
+src/block.blood:61 (discriminator 65)
+        for j in 0..count {
+ 2fc:	add    $0x10,%r9
+ 300:	cmp    %r9,%rcx
+ 303:	jne    2f0 <block.decode_into+0x2f0>
+ 305:	cmp    %r14,%r13
+ 308:	mov    -0x48(%rbp),%r15
+ 30c:	mov    -0x38(%rbp),%rcx
+ 310:	je     40f <block.decode_into+0x40f>
+src/block.blood:61
+ 316:	mov    %rdx,%r9
+ 319:	mov    %r14,%rax
+ 31c:	and    $0x7,%r9
+ 320:	je     371 <block.decode_into+0x371>
+ 322:	lea    (%r14,%rbx,1),%r8
+ 326:	mov    -0x40(%rbp),%rax
+ 32a:	add    %r15,%rax
+ 32d:	add    %rax,%r8
+ 330:	mov    %rcx,-0x38(%rbp)
+ 334:	lea    (%r12,%rcx,1),%eax
+ 338:	movzwl %ax,%eax
+ 33b:	neg    %rax
+ 33e:	neg    %r9
+ 341:	xor    %ecx,%ecx
+ 343:	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+src/block.blood:62
+            dst[used + j] = dst[used - distance + j]
+ 350:	movzbl (%r8,%rax,1),%r15d
+ 355:	mov    %r15b,(%r8)
+src/block.blood:61
+        for j in 0..count {
+ 358:	inc    %r8
+ 35b:	dec    %rcx
+ 35e:	cmp    %rcx,%r9
+ 361:	jne    350 <block.decode_into+0x350>
+ 363:	mov    %r14,%rax
+ 366:	sub    %rcx,%rax
+ 369:	mov    -0x48(%rbp),%r15
+ 36d:	mov    -0x38(%rbp),%rcx
+ 371:	sub    %rdx,%r14
+ 374:	cmp    $0xfffffffffffffff8,%r14
+ 378:	ja     40f <block.decode_into+0x40f>
+ 37e:	mov    %r13,%r9
+ 381:	sub    %rax,%r9
+ 384:	add    %rax,%rbx
+ 387:	add    %r15,%rbx
+ 38a:	mov    -0x68(%rbp),%rdx
+ 38e:	lea    (%rdx,%rbx,1),%rax
+ 392:	add    %ecx,%r12d
+ 395:	movzwl %r12w,%ecx
+ 399:	sub    %rcx,%rbx
+ 39c:	add    %rdx,%rbx
+ 39f:	xor    %r8d,%r8d
+ 3a2:	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+src/block.blood:62 (discriminator 33)
+            dst[used + j] = dst[used - distance + j]
+ 3b0:	movzbl -0x7(%rbx,%r8,1),%ecx
+ 3b6:	mov    %cl,-0x7(%rax,%r8,1)
+ 3bb:	movzbl -0x6(%rbx,%r8,1),%ecx
+ 3c1:	mov    %cl,-0x6(%rax,%r8,1)
+ 3c6:	movzbl -0x5(%rbx,%r8,1),%ecx
+ 3cc:	mov    %cl,-0x5(%rax,%r8,1)
+ 3d1:	movzbl -0x4(%rbx,%r8,1),%ecx
+ 3d7:	mov    %cl,-0x4(%rax,%r8,1)
+ 3dc:	movzbl -0x3(%rbx,%r8,1),%ecx
+ 3e2:	mov    %cl,-0x3(%rax,%r8,1)
+ 3e7:	movzbl -0x2(%rbx,%r8,1),%ecx
+ 3ed:	mov    %cl,-0x2(%rax,%r8,1)
+ 3f2:	movzbl -0x1(%rbx,%r8,1),%ecx
+ 3f8:	mov    %cl,-0x1(%rax,%r8,1)
+ 3fd:	movzbl (%rbx,%r8,1),%ecx
+ 402:	mov    %cl,(%rax,%r8,1)
+src/block.blood:61 (discriminator 33)
+        for j in 0..count {
+ 406:	add    $0x8,%r8
+ 40a:	cmp    %r8,%r9
+ 40d:	jne    3b0 <block.decode_into+0x3b0>
+src/block.blood:64
+        }
+        used += count
+ 40f:	add    %r13,%r10
+ 412:	mov    %r10,%r15
+ 415:	mov    $0x0,%r9d
+src/block.blood:29
+    while pos < src.len {
+ 41b:	cmp    %rsi,%r11
+ 41e:	jb     53 <block.decode_into+0x53>
+ 424:	jmp    431 <block.decode_into+0x431>
+ 426:	movq   $0x0,-0x30(%rbp)
+ 42e:	xor    %r9d,%r9d
+ 431:	mov    -0x30(%rbp),%rax
+ 435:	mov    %r9,%rdx
+ 438:	add    $0x48,%rsp
+ 43c:	pop    %rbx
+ 43d:	pop    %r12
+ 43f:	pop    %r13
+ 441:	pop    %r14
+ 443:	pop    %r15
+ 445:	pop    %rbp
+ 446:	vzeroupper
+ 449:	ret
+src/block.blood:43
+            if mode is .Strict && last_match != 0 {
+ 44a:	cmpb   $0x1,-0x54(%rbp)
+ 44e:	jne    48a <block.decode_into+0x48a>
+ 450:	test   %r13,%r13
+ 453:	je     48a <block.decode_into+0x48a>
+ 455:	movq   $0x0,-0x30(%rbp)
+ 45d:	mov    $0x0,%r9d
+src/block.blood:44
+                if literals < 5 || (literals < 12 && last_match < 12 - literals) {
+ 463:	cmp    $0x5,%rbx
+ 467:	jb     431 <block.decode_into+0x431>
+ 469:	cmp    $0xb,%rbx
+ 46d:	ja     48a <block.decode_into+0x48a>
+ 46f:	mov    $0xc,%eax
+ 474:	sub    %rbx,%rax
+ 477:	movq   $0x0,-0x30(%rbp)
+ 47f:	mov    $0x0,%r9d
+ 485:	cmp    %rax,%r13
+ 488:	jb     431 <block.decode_into+0x431>
+ 48a:	mov    $0x1,%eax
+ 48f:	mov    %rax,-0x30(%rbp)
+ 493:	mov    %r10,%r9
+src/block.blood:48
+            return .Some(used)
+ 496:	jmp    431 <block.decode_into+0x431>
+src/block.blood:16
+        if part > limit - n { return .None }
+ 498:	lea    0x0(%rip),%rdi        # 49f <block.decode_into+0x49f>
+			49b: R_X86_64_PC32	.lsite_4dba0136700d9d2e11846dab12af4bcc-0x4
+block.length():
+src/block.blood:16
+ 49f:	vzeroupper
+ 4a2:	call   4a7 <block.decode_into+0x4a7>
+			4a3: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+block.decode_into():
+src/block.blood:36
+        if literals > src.len - pos || literals > dst.len - used { return .None }
+ 4a7:	lea    0x0(%rip),%rdi        # 4ae <block.decode_into+0x4ae>
+			4aa: R_X86_64_PC32	.lsite_78ddfcc3e1d2dc1d48ab539e1b44c5fe-0x4
+ 4ae:	vzeroupper
+ 4b1:	call   4b6 <block.decode_into+0x4b6>
+			4b2: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+src/block.blood:53
+        pos += 2
+ 4b6:	lea    0x0(%rip),%rdi        # 4bd <block.decode_into+0x4bd>
+			4b9: R_X86_64_PC32	.lsite_3b44ad43e06da6dc88d565e2814f5c60-0x4
+ 4bd:	vzeroupper
+ 4c0:	call   4c5 <block.decode_into+0x4c5>
+			4c1: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+src/block.blood:34
+            literals = length(src, mut pos, 15, dst.len - used) ?? return .None
+ 4c5:	lea    0x0(%rip),%rdi        # 4cc <block.decode_into+0x4cc>
+			4c8: R_X86_64_PC32	.lsite_1d8882115c0a2bb4dcabba5c307abfc2-0x4
+ 4cc:	vzeroupper
+ 4cf:	call   4d4 <block.decode_into+0x4d4>
+			4d0: R_X86_64_PLT32	__blood_trap_integer_overflow-0x4
+std.bytes.load_u16_le():
+std/bytes.blood:2388
+ 4d4:	lea    0x0(%rip),%rdi        # 4db <block.decode_into+0x4db>
+			4d7: R_X86_64_PC32	.lsite_abb479910b01bcfc0c02892673fe6f21-0x4
+ 4db:	mov    %rsi,%rdx
+ 4de:	vzeroupper
+ 4e1:	call   4e6 <.loc_f972a6cf8715d7f4a21972604d79a4fd+0x359>
+			4e2: R_X86_64_PLT32	__blood_trap_bounds-0x4
