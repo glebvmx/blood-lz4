@@ -51,3 +51,19 @@ test "lane boundaries retain the original period and both guards" {
         }
     }
 }
+
+test "short snapshots commit only the dictionary prefix" {
+    let src = [227u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8,
+               7u8, 0u8, 80u8, 0u8, 1u8, 2u8, 3u8, 4u8]
+    let exact = [0u8; 26]
+    let wide = [165u8; 48]
+    assert (decode_into(src, mut exact, .Strict) ?? 0) == 26
+    assert (decode_into(src, mut wide[1..47], .Strict) ?? 0) == 26
+    assert std.bytes.cmp(exact, wide[1..27]) is .Equal
+    assert wide[0] == 165 && wide[47] == 165
+    assert wide[15] == 8 && wide[21] == 14
+    src[0] = 226u8
+    assert decode_into(src, mut wide[1..47], .Strict) is .None
+    assert (decode_into(src, mut wide[1..47], .Normal) ?? 0) == 25
+    assert wide[0] == 165 && wide[47] == 165
+}

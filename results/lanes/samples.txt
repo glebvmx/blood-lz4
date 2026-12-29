@@ -1,0 +1,72 @@
+match-heavy
+profile driver.main  cpu=zen4  mode=release  def=61b2338c  std=default (ok)
+run (med of 6 +1w): wall 21.72ms  rss 2.4MiB  text 151.8KiB  stripped 175.1KiB  load 39.94/24
+pmu: insns n/a  cycles n/a  ipc n/a  br-miss n/a  l1d n/a  dtlb n/a  llc n/a
+stalls & mem: fe n/a  be n/a  stlf n/a  allocs 3  buf-copies 0  regime=UNKNOWN
+note: SIGPROF, self-time only, no call stacks (ITIMER_PROF effective rate is clamped by kernel CONFIG_HZ)
+
+HOT FUNCTIONS (sigprof @ 10000Hz, 5/5 mapped)
+  80.0% (80.0%)  [libc.so.6]
+  20.0% (20.0%)  block.decode_into (src/block.blood)
+
+STATIC FUNCTIONS (top 3 of 15, objdump=/usr/bin/objdump)
+  5014B  vec=32B  frame=296B  spills=107  traps=21 avx2=26  block.decode_into
+  1165B  vec=1B  frame=56B  spills=27  traps=15  std.rt.arena_grow
+  618B  vec=1B  frame=0B  spills=0  traps=10  std.rt.ffi_cstr_retire_slot
+
+FINDINGS (15 total, 35 objects)
+ 1. LoopTrap std.rt.arena_grow (std/rt/arena.blood) count=15: __blood_trap_integer_overflow (bir_checked=0)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 2. LoopTrap block.decode_into (src/block.blood) count=13: __blood_trap_integer_overflow (fn_bir_checked=6)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 3. LoopTrap std.rt.ffi_cstr_retire_slot (std/rt/cstr.blood) count=9: __blood_trap_integer_overflow (fn_bir_checked=2)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 4. LoopTrap std.rt.guard_recycle_span (std/rt/guard.blood) count=9: __blood_trap_integer_overflow (bir_checked=3)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 5. LoopTrap std.rt.guard_alloc_publish (std/rt/guard.blood) count=7: __blood_trap_integer_overflow (bir_checked=0)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 6. LoopTrap std.path.rfind_byte_range (std/path.blood) count=6: __blood_trap_bounds_check (fn_bir_checked=0)
+    fix: slice src[start..end] once before loop or add requires bound
+ 7. LoopTrap std.path.rfind_win_sep_range (std/path.blood) count=6: __blood_trap_bounds_check (fn_bir_checked=1)
+    fix: slice src[start..end] once before loop or add requires bound
+ 8. LoopTrap std.rt.rt_lossy_decode (std/rt/args.blood) count=6: __blood_trap_integer_overflow (fn_bir_checked=8)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 9. LoopTrap std.rt.arena_cap_spares (std/rt/arena.blood) count=5: __blood_trap_integer_overflow (bir_checked=5)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+  ... (+6 more; pass --json for full list)
+literal-heavy
+profile driver.main  cpu=zen4  mode=release  def=61b2338c  std=default (ok)
+run (med of 6 +1w): wall 31.43ms  rss 3.5MiB  text 151.8KiB  stripped 175.1KiB  load 39.94/24
+pmu: insns n/a  cycles n/a  ipc n/a  br-miss n/a  l1d n/a  dtlb n/a  llc n/a
+stalls & mem: fe n/a  be n/a  stlf n/a  allocs 3  buf-copies 0  regime=UNKNOWN
+note: SIGPROF, self-time only, no call stacks (ITIMER_PROF effective rate is clamped by kernel CONFIG_HZ)
+
+HOT FUNCTIONS (sigprof @ 10000Hz, 6/6 mapped)
+  83.3% (83.3%)  [libc.so.6]
+  16.7% (16.7%)  block.decode_into (src/block.blood)
+
+STATIC FUNCTIONS (top 3 of 15, objdump=/usr/bin/objdump)
+  5014B  vec=32B  frame=296B  spills=107  traps=21 avx2=26  block.decode_into
+  1165B  vec=1B  frame=56B  spills=27  traps=15  std.rt.arena_grow
+  618B  vec=1B  frame=0B  spills=0  traps=10  std.rt.ffi_cstr_retire_slot
+
+FINDINGS (15 total, 35 objects)
+ 1. LoopTrap std.rt.arena_grow (std/rt/arena.blood) count=15: __blood_trap_integer_overflow (bir_checked=0)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 2. LoopTrap block.decode_into (src/block.blood) count=13: __blood_trap_integer_overflow (fn_bir_checked=6)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 3. LoopTrap std.rt.ffi_cstr_retire_slot (std/rt/cstr.blood) count=9: __blood_trap_integer_overflow (fn_bir_checked=2)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 4. LoopTrap std.rt.guard_recycle_span (std/rt/guard.blood) count=9: __blood_trap_integer_overflow (bir_checked=3)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 5. LoopTrap std.rt.guard_alloc_publish (std/rt/guard.blood) count=7: __blood_trap_integer_overflow (bir_checked=0)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 6. LoopTrap std.path.rfind_byte_range (std/path.blood) count=6: __blood_trap_bounds_check (fn_bir_checked=0)
+    fix: slice src[start..end] once before loop or add requires bound
+ 7. LoopTrap std.path.rfind_win_sep_range (std/path.blood) count=6: __blood_trap_bounds_check (fn_bir_checked=1)
+    fix: slice src[start..end] once before loop or add requires bound
+ 8. LoopTrap std.rt.rt_lossy_decode (std/rt/args.blood) count=6: __blood_trap_integer_overflow (fn_bir_checked=8)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+ 9. LoopTrap std.rt.arena_cap_spares (std/rt/arena.blood) count=5: __blood_trap_integer_overflow (bir_checked=5)
+    fix: widen the type, guard range (incl. MIN / -1), or use @overflow(wrap) for modular math
+  ... (+6 more; pass --json for full list)
