@@ -1,0 +1,653 @@
+.work/v012/bin/rustdec:     file format elf64-x86-64
+Disassembly of section .text:
+00000000000168a0 <lz4_flex::block::decompress::decompress_internal::<false>>:
+   168a0:	55                   	push   rbp
+   168a1:	41 57                	push   r15
+   168a3:	41 56                	push   r14
+   168a5:	41 55                	push   r13
+   168a7:	41 54                	push   r12
+   168a9:	53                   	push   rbx
+   168aa:	48 83 ec 78          	sub    rsp,0x78
+   168ae:	48 85 d2             	test   rdx,rdx
+   168b1:	0f 84 d0 05 00 00    	je     16e87 <lz4_flex::block::decompress::decompress_internal::<false>+0x5e7>
+   168b7:	0f b6 2e             	movzx  ebp,BYTE PTR [rsi]
+   168ba:	31 db                	xor    ebx,ebx
+   168bc:	4c 8b 15 35 24 04 00 	mov    r10,QWORD PTR [rip+0x42435]        # 58cf8 <_DYNAMIC+0x258>
+   168c3:	4c 8b 1d 36 24 04 00 	mov    r11,QWORD PTR [rip+0x42436]        # 58d00 <_DYNAMIC+0x260>
+   168ca:	4c 89 6c 24 28       	mov    QWORD PTR [rsp+0x28],r13
+   168cf:	48 ff c6             	inc    rsi
+   168d2:	49 89 d7             	mov    r15,rdx
+   168d5:	49 ff cf             	dec    r15
+   168d8:	89 e8                	mov    eax,ebp
+   168da:	c0 e8 04             	shr    al,0x4
+   168dd:	44 0f b6 f0          	movzx  r14d,al
+   168e1:	40 80 e5 0f          	and    bpl,0xf
+   168e5:	44 0f b6 e5          	movzx  r12d,bpl
+   168e9:	41 80 fc 0f          	cmp    r12b,0xf
+   168ed:	0f 84 8d 01 00 00    	je     16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   168f3:	3c 0f                	cmp    al,0xf
+   168f5:	0f 84 85 01 00 00    	je     16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   168fb:	49 83 ff 12          	cmp    r15,0x12
+   168ff:	0f 82 7b 01 00 00    	jb     16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   16905:	4c 89 c2             	mov    rdx,r8
+   16908:	48 29 da             	sub    rdx,rbx
+   1690b:	41 0f 93 c1          	setae  r9b
+   1690f:	48 83 fa 22          	cmp    rdx,0x22
+   16913:	0f 93 c2             	setae  dl
+   16916:	44 20 ca             	and    dl,r9b
+   16919:	80 fa 01             	cmp    dl,0x1
+   1691c:	0f 85 5e 01 00 00    	jne    16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   16922:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+   16929:	1f 84 00 00 00 00 00
+   16930:	0f 10 06             	movups xmm0,XMMWORD PTR [rsi]
+   16933:	0f 11 04 19          	movups XMMWORD PTR [rcx+rbx*1],xmm0
+   16937:	4c 01 f3             	add    rbx,r14
+   1693a:	42 0f b7 14 36       	movzx  edx,WORD PTR [rsi+r14*1]
+   1693f:	48 89 d8             	mov    rax,rbx
+   16942:	48 29 d0             	sub    rax,rdx
+   16945:	0f 82 b5 05 00 00    	jb     16f00 <lz4_flex::block::decompress::decompress_internal::<false>+0x660>
+   1694b:	49 83 c4 04          	add    r12,0x4
+   1694f:	46 0f b6 6c 36 02    	movzx  r13d,BYTE PTR [rsi+r14*1+0x2]
+   16955:	49 39 d4             	cmp    r12,rdx
+   16958:	77 7b                	ja     169d5 <lz4_flex::block::decompress::decompress_internal::<false>+0x135>
+   1695a:	48 8d 53 10          	lea    rdx,[rbx+0x10]
+   1695e:	4c 39 c2             	cmp    rdx,r8
+   16961:	77 08                	ja     1696b <lz4_flex::block::decompress::decompress_internal::<false>+0xcb>
+   16963:	0f 10 04 01          	movups xmm0,XMMWORD PTR [rcx+rax*1]
+   16967:	0f 11 04 19          	movups XMMWORD PTR [rcx+rbx*1],xmm0
+   1696b:	40 80 fd 0c          	cmp    bpl,0xc
+   1696f:	0f 87 b5 00 00 00    	ja     16a2a <lz4_flex::block::decompress::decompress_internal::<false>+0x18a>
+   16975:	49 8d 46 03          	lea    rax,[r14+0x3]
+   16979:	49 29 c7             	sub    r15,rax
+   1697c:	4c 01 f6             	add    rsi,r14
+   1697f:	48 83 c6 03          	add    rsi,0x3
+   16983:	4c 01 e3             	add    rbx,r12
+   16986:	45 89 ee             	mov    r14d,r13d
+   16989:	41 c1 ee 04          	shr    r14d,0x4
+   1698d:	44 89 f0             	mov    eax,r14d
+   16990:	44 89 ed             	mov    ebp,r13d
+   16993:	40 80 e5 0f          	and    bpl,0xf
+   16997:	45 89 ec             	mov    r12d,r13d
+   1699a:	41 83 e4 0f          	and    r12d,0xf
+   1699e:	40 80 fd 0f          	cmp    bpl,0xf
+   169a2:	0f 84 d8 00 00 00    	je     16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   169a8:	3c 0f                	cmp    al,0xf
+   169aa:	0f 84 d0 00 00 00    	je     16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   169b0:	49 83 ff 11          	cmp    r15,0x11
+   169b4:	0f 86 c6 00 00 00    	jbe    16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   169ba:	4c 89 c2             	mov    rdx,r8
+   169bd:	48 29 da             	sub    rdx,rbx
+   169c0:	0f 82 ba 00 00 00    	jb     16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   169c6:	48 83 fa 22          	cmp    rdx,0x22
+   169ca:	0f 83 60 ff ff ff    	jae    16930 <lz4_flex::block::decompress::decompress_internal::<false>+0x90>
+   169d0:	e9 ab 00 00 00       	jmp    16a80 <lz4_flex::block::decompress::decompress_internal::<false>+0x1e0>
+   169d5:	48 89 74 24 18       	mov    QWORD PTR [rsp+0x18],rsi
+   169da:	48 85 d2             	test   rdx,rdx
+   169dd:	0f 84 85 05 00 00    	je     16f68 <lz4_flex::block::decompress::decompress_internal::<false>+0x6c8>
+   169e3:	48 89 7c 24 08       	mov    QWORD PTR [rsp+0x8],rdi
+   169e8:	48 89 cf             	mov    rdi,rcx
+   169eb:	4c 89 c6             	mov    rsi,r8
+   169ee:	48 89 da             	mov    rdx,rbx
+   169f1:	48 89 4c 24 10       	mov    QWORD PTR [rsp+0x10],rcx
+   169f6:	48 89 c1             	mov    rcx,rax
+   169f9:	4c 89 44 24 20       	mov    QWORD PTR [rsp+0x20],r8
+   169fe:	4d 89 e0             	mov    r8,r12
+   16a01:	4c 89 d5             	mov    rbp,r10
+   16a04:	41 ff d2             	call   r10
+   16a07:	49 89 ea             	mov    r10,rbp
+   16a0a:	48 8b 4c 24 10       	mov    rcx,QWORD PTR [rsp+0x10]
+   16a0f:	4c 8b 44 24 20       	mov    r8,QWORD PTR [rsp+0x20]
+   16a14:	48 8b 7c 24 08       	mov    rdi,QWORD PTR [rsp+0x8]
+   16a19:	48 8b 74 24 18       	mov    rsi,QWORD PTR [rsp+0x18]
+   16a1e:	4c 8b 1d db 22 04 00 	mov    r11,QWORD PTR [rip+0x422db]        # 58d00 <_DYNAMIC+0x260>
+   16a25:	e9 4b ff ff ff       	jmp    16975 <lz4_flex::block::decompress::decompress_internal::<false>+0xd5>
+   16a2a:	48 89 7c 24 08       	mov    QWORD PTR [rsp+0x8],rdi
+   16a2f:	48 89 cf             	mov    rdi,rcx
+   16a32:	48 89 74 24 18       	mov    QWORD PTR [rsp+0x18],rsi
+   16a37:	4c 89 c6             	mov    rsi,r8
+   16a3a:	48 89 da             	mov    rdx,rbx
+   16a3d:	48 89 4c 24 10       	mov    QWORD PTR [rsp+0x10],rcx
+   16a42:	48 89 c1             	mov    rcx,rax
+   16a45:	4c 89 44 24 20       	mov    QWORD PTR [rsp+0x20],r8
+   16a4a:	4c 89 dd             	mov    rbp,r11
+   16a4d:	41 ff d3             	call   r11
+   16a50:	49 89 eb             	mov    r11,rbp
+   16a53:	4c 8b 15 9e 22 04 00 	mov    r10,QWORD PTR [rip+0x4229e]        # 58cf8 <_DYNAMIC+0x258>
+   16a5a:	48 8b 74 24 18       	mov    rsi,QWORD PTR [rsp+0x18]
+   16a5f:	48 8b 4c 24 10       	mov    rcx,QWORD PTR [rsp+0x10]
+   16a64:	4c 8b 44 24 20       	mov    r8,QWORD PTR [rsp+0x20]
+   16a69:	48 8b 7c 24 08       	mov    rdi,QWORD PTR [rsp+0x8]
+   16a6e:	e9 02 ff ff ff       	jmp    16975 <lz4_flex::block::decompress::decompress_internal::<false>+0xd5>
+   16a73:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+   16a7a:	84 00 00 00 00 00
+   16a80:	84 c0                	test   al,al
+   16a82:	0f 84 be 01 00 00    	je     16c46 <lz4_flex::block::decompress::decompress_internal::<false>+0x3a6>
+   16a88:	0f b6 c0             	movzx  eax,al
+   16a8b:	83 f8 0f             	cmp    eax,0xf
+   16a8e:	75 50                	jne    16ae0 <lz4_flex::block::decompress::decompress_internal::<false>+0x240>
+   16a90:	4d 85 ff             	test   r15,r15
+   16a93:	4c 8b 74 24 68       	mov    r14,QWORD PTR [rsp+0x68]
+   16a98:	0f 84 dc 03 00 00    	je     16e7a <lz4_flex::block::decompress::decompress_internal::<false>+0x5da>
+   16a9e:	48 ff c6             	inc    rsi
+   16aa1:	b8 01 00 00 00       	mov    eax,0x1
+   16aa6:	4c 29 f8             	sub    rax,r15
+   16aa9:	31 d2                	xor    edx,edx
+   16aab:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+   16ab0:	44 0f b6 4e ff       	movzx  r9d,BYTE PTR [rsi-0x1]
+   16ab5:	4c 01 ca             	add    rdx,r9
+   16ab8:	49 81 f9 ff 00 00 00 	cmp    r9,0xff
+   16abf:	75 2c                	jne    16aed <lz4_flex::block::decompress::decompress_internal::<false>+0x24d>
+   16ac1:	48 ff c6             	inc    rsi
+   16ac4:	48 ff c0             	inc    rax
+   16ac7:	48 83 f8 01          	cmp    rax,0x1
+   16acb:	75 e3                	jne    16ab0 <lz4_flex::block::decompress::decompress_internal::<false>+0x210>
+   16acd:	e9 a8 03 00 00       	jmp    16e7a <lz4_flex::block::decompress::decompress_internal::<false>+0x5da>
+   16ad2:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+   16ad9:	1f 84 00 00 00 00 00
+   16ae0:	4c 89 f8             	mov    rax,r15
+   16ae3:	4d 29 f7             	sub    r15,r14
+   16ae6:	73 1d                	jae    16b05 <lz4_flex::block::decompress::decompress_internal::<false>+0x265>
+   16ae8:	e9 f6 03 00 00       	jmp    16ee3 <lz4_flex::block::decompress::decompress_internal::<false>+0x643>
+   16aed:	4c 8d 72 0f          	lea    r14,[rdx+0xf]
+   16af1:	48 f7 d8             	neg    rax
+   16af4:	48 89 54 24 68       	mov    QWORD PTR [rsp+0x68],rdx
+   16af9:	49 89 c7             	mov    r15,rax
+   16afc:	4d 29 f7             	sub    r15,r14
+   16aff:	0f 82 de 03 00 00    	jb     16ee3 <lz4_flex::block::decompress::decompress_internal::<false>+0x643>
+   16b05:	4c 89 c2             	mov    rdx,r8
+   16b08:	45 31 c9             	xor    r9d,r9d
+   16b0b:	48 29 da             	sub    rdx,rbx
+   16b0e:	73 10                	jae    16b20 <lz4_flex::block::decompress::decompress_internal::<false>+0x280>
+   16b10:	eb 15                	jmp    16b27 <lz4_flex::block::decompress::decompress_internal::<false>+0x287>
+   16b12:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+   16b19:	1f 84 00 00 00 00 00
+   16b20:	49 39 d6             	cmp    r14,rdx
+   16b23:	41 0f 96 c1          	setbe  r9b
+   16b27:	49 83 f9 01          	cmp    r9,0x1
+   16b2b:	0f 85 bb 03 00 00    	jne    16eec <lz4_flex::block::decompress::decompress_internal::<false>+0x64c>
+   16b31:	49 83 fe 11          	cmp    r14,0x11
+   16b35:	73 39                	jae    16b70 <lz4_flex::block::decompress::decompress_internal::<false>+0x2d0>
+   16b37:	48 83 f8 10          	cmp    rax,0x10
+   16b3b:	72 33                	jb     16b70 <lz4_flex::block::decompress::decompress_internal::<false>+0x2d0>
+   16b3d:	48 83 fa 0f          	cmp    rdx,0xf
+   16b41:	76 2d                	jbe    16b70 <lz4_flex::block::decompress::decompress_internal::<false>+0x2d0>
+   16b43:	4c 89 c2             	mov    rdx,r8
+   16b46:	48 29 da             	sub    rdx,rbx
+   16b49:	0f 82 32 04 00 00    	jb     16f81 <lz4_flex::block::decompress::decompress_internal::<false>+0x6e1>
+   16b4f:	48 83 fa 0f          	cmp    rdx,0xf
+   16b53:	0f 86 3e 04 00 00    	jbe    16f97 <lz4_flex::block::decompress::decompress_internal::<false>+0x6f7>
+   16b59:	0f 10 06             	movups xmm0,XMMWORD PTR [rsi]
+   16b5c:	0f 11 04 19          	movups XMMWORD PTR [rcx+rbx*1],xmm0
+   16b60:	e9 db 00 00 00       	jmp    16c40 <lz4_flex::block::decompress::decompress_internal::<false>+0x3a0>
+   16b65:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+   16b6c:	00 00 00 00
+   16b70:	4c 89 c2             	mov    rdx,r8
+   16b73:	48 29 da             	sub    rdx,rbx
+   16b76:	0f 82 d6 03 00 00    	jb     16f52 <lz4_flex::block::decompress::decompress_internal::<false>+0x6b2>
+   16b7c:	49 39 d6             	cmp    r14,rdx
+   16b7f:	0f 87 b0 03 00 00    	ja     16f35 <lz4_flex::block::decompress::decompress_internal::<false>+0x695>
+   16b85:	4d 85 f6             	test   r14,r14
+   16b88:	0f 84 b2 00 00 00    	je     16c40 <lz4_flex::block::decompress::decompress_internal::<false>+0x3a0>
+   16b8e:	48 8d 04 19          	lea    rax,[rcx+rbx*1]
+   16b92:	49 83 fe 04          	cmp    r14,0x4
+   16b96:	73 26                	jae    16bbe <lz4_flex::block::decompress::decompress_internal::<false>+0x31e>
+   16b98:	0f b6 16             	movzx  edx,BYTE PTR [rsi]
+   16b9b:	88 10                	mov    BYTE PTR [rax],dl
+   16b9d:	49 83 fe 01          	cmp    r14,0x1
+   16ba1:	0f 84 99 00 00 00    	je     16c40 <lz4_flex::block::decompress::decompress_internal::<false>+0x3a0>
+   16ba7:	0f b7 16             	movzx  edx,WORD PTR [rsi]
+   16baa:	66 89 10             	mov    WORD PTR [rax],dx
+   16bad:	42 0f b7 54 36 fe    	movzx  edx,WORD PTR [rsi+r14*1-0x2]
+   16bb3:	66 42 89 54 30 fe    	mov    WORD PTR [rax+r14*1-0x2],dx
+   16bb9:	e9 82 00 00 00       	jmp    16c40 <lz4_flex::block::decompress::decompress_internal::<false>+0x3a0>
+   16bbe:	49 83 fe 08          	cmp    r14,0x8
+   16bc2:	73 10                	jae    16bd4 <lz4_flex::block::decompress::decompress_internal::<false>+0x334>
+   16bc4:	8b 16                	mov    edx,DWORD PTR [rsi]
+   16bc6:	89 10                	mov    DWORD PTR [rax],edx
+   16bc8:	42 8b 54 36 fc       	mov    edx,DWORD PTR [rsi+r14*1-0x4]
+   16bcd:	42 89 54 30 fc       	mov    DWORD PTR [rax+r14*1-0x4],edx
+   16bd2:	eb 6c                	jmp    16c40 <lz4_flex::block::decompress::decompress_internal::<false>+0x3a0>
+   16bd4:	49 83 fe 11          	cmp    r14,0x11
+   16bd8:	73 12                	jae    16bec <lz4_flex::block::decompress::decompress_internal::<false>+0x34c>
+   16bda:	48 8b 16             	mov    rdx,QWORD PTR [rsi]
+   16bdd:	48 89 10             	mov    QWORD PTR [rax],rdx
+   16be0:	4a 8b 54 36 f8       	mov    rdx,QWORD PTR [rsi+r14*1-0x8]
+   16be5:	4a 89 54 30 f8       	mov    QWORD PTR [rax+r14*1-0x8],rdx
+   16bea:	eb 54                	jmp    16c40 <lz4_flex::block::decompress::decompress_internal::<false>+0x3a0>
+   16bec:	49 83 fe 21          	cmp    r14,0x21
+   16bf0:	73 14                	jae    16c06 <lz4_flex::block::decompress::decompress_internal::<false>+0x366>
+   16bf2:	0f 10 06             	movups xmm0,XMMWORD PTR [rsi]
+   16bf5:	0f 11 00             	movups XMMWORD PTR [rax],xmm0
+   16bf8:	42 0f 10 44 36 f0    	movups xmm0,XMMWORD PTR [rsi+r14*1-0x10]
+   16bfe:	42 0f 11 44 30 f0    	movups XMMWORD PTR [rax+r14*1-0x10],xmm0
+   16c04:	eb 3a                	jmp    16c40 <lz4_flex::block::decompress::decompress_internal::<false>+0x3a0>
+   16c06:	48 89 7c 24 08       	mov    QWORD PTR [rsp+0x8],rdi
+   16c0b:	48 89 c7             	mov    rdi,rax
+   16c0e:	48 89 f5             	mov    rbp,rsi
+   16c11:	4c 89 f2             	mov    rdx,r14
+   16c14:	4d 89 c5             	mov    r13,r8
+   16c17:	48 89 4c 24 10       	mov    QWORD PTR [rsp+0x10],rcx
+   16c1c:	ff 15 e6 20 04 00    	call   QWORD PTR [rip+0x420e6]        # 58d08 <memcpy@GLIBC_2.14>
+   16c22:	4c 8b 1d d7 20 04 00 	mov    r11,QWORD PTR [rip+0x420d7]        # 58d00 <_DYNAMIC+0x260>
+   16c29:	4c 8b 15 c8 20 04 00 	mov    r10,QWORD PTR [rip+0x420c8]        # 58cf8 <_DYNAMIC+0x258>
+   16c30:	48 89 ee             	mov    rsi,rbp
+   16c33:	48 8b 4c 24 10       	mov    rcx,QWORD PTR [rsp+0x10]
+   16c38:	4d 89 e8             	mov    r8,r13
+   16c3b:	48 8b 7c 24 08       	mov    rdi,QWORD PTR [rsp+0x8]
+   16c40:	4c 01 f6             	add    rsi,r14
+   16c43:	4c 01 f3             	add    rbx,r14
+   16c46:	4d 85 ff             	test   r15,r15
+   16c49:	0f 84 4e 02 00 00    	je     16e9d <lz4_flex::block::decompress::decompress_internal::<false>+0x5fd>
+   16c4f:	49 83 ff 01          	cmp    r15,0x1
+   16c53:	0f 84 51 02 00 00    	je     16eaa <lz4_flex::block::decompress::decompress_internal::<false>+0x60a>
+   16c59:	44 0f b7 2e          	movzx  r13d,WORD PTR [rsi]
+   16c5d:	4d 85 ed             	test   r13,r13
+   16c60:	0f 84 4b 02 00 00    	je     16eb1 <lz4_flex::block::decompress::decompress_internal::<false>+0x611>
+   16c66:	49 8d 57 fe          	lea    rdx,[r15-0x2]
+   16c6a:	49 83 c4 04          	add    r12,0x4
+   16c6e:	49 83 fc 13          	cmp    r12,0x13
+   16c72:	75 4c                	jne    16cc0 <lz4_flex::block::decompress::decompress_internal::<false>+0x420>
+   16c74:	48 85 d2             	test   rdx,rdx
+   16c77:	4c 8b 74 24 70       	mov    r14,QWORD PTR [rsp+0x70]
+   16c7c:	0f 84 f8 01 00 00    	je     16e7a <lz4_flex::block::decompress::decompress_internal::<false>+0x5da>
+   16c82:	48 83 c6 03          	add    rsi,0x3
+   16c86:	ba 03 00 00 00       	mov    edx,0x3
+   16c8b:	4c 29 fa             	sub    rdx,r15
+   16c8e:	31 c0                	xor    eax,eax
+   16c90:	44 0f b6 4e ff       	movzx  r9d,BYTE PTR [rsi-0x1]
+   16c95:	4c 01 c8             	add    rax,r9
+   16c98:	49 81 f9 ff 00 00 00 	cmp    r9,0xff
+   16c9f:	75 30                	jne    16cd1 <lz4_flex::block::decompress::decompress_internal::<false>+0x431>
+   16ca1:	48 ff c6             	inc    rsi
+   16ca4:	48 ff c2             	inc    rdx
+   16ca7:	48 83 fa 01          	cmp    rdx,0x1
+   16cab:	75 e3                	jne    16c90 <lz4_flex::block::decompress::decompress_internal::<false>+0x3f0>
+   16cad:	e9 c8 01 00 00       	jmp    16e7a <lz4_flex::block::decompress::decompress_internal::<false>+0x5da>
+   16cb2:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+   16cb9:	1f 84 00 00 00 00 00
+   16cc0:	48 83 c6 02          	add    rsi,0x2
+   16cc4:	4d 89 c1             	mov    r9,r8
+   16cc7:	49 29 d9             	sub    r9,rbx
+   16cca:	73 1d                	jae    16ce9 <lz4_flex::block::decompress::decompress_internal::<false>+0x449>
+   16ccc:	e9 f3 01 00 00       	jmp    16ec4 <lz4_flex::block::decompress::decompress_internal::<false>+0x624>
+   16cd1:	4c 8d 60 13          	lea    r12,[rax+0x13]
+   16cd5:	48 f7 da             	neg    rdx
+   16cd8:	48 89 44 24 70       	mov    QWORD PTR [rsp+0x70],rax
+   16cdd:	4d 89 c1             	mov    r9,r8
+   16ce0:	49 29 d9             	sub    r9,rbx
+   16ce3:	0f 82 db 01 00 00    	jb     16ec4 <lz4_flex::block::decompress::decompress_internal::<false>+0x624>
+   16ce9:	4d 39 cc             	cmp    r12,r9
+   16cec:	0f 87 d2 01 00 00    	ja     16ec4 <lz4_flex::block::decompress::decompress_internal::<false>+0x624>
+   16cf2:	48 85 d2             	test   rdx,rdx
+   16cf5:	0f 84 4c 02 00 00    	je     16f47 <lz4_flex::block::decompress::decompress_internal::<false>+0x6a7>
+   16cfb:	0f b6 2e             	movzx  ebp,BYTE PTR [rsi]
+   16cfe:	48 89 d8             	mov    rax,rbx
+   16d01:	4c 29 e8             	sub    rax,r13
+   16d04:	0f 82 b6 00 00 00    	jb     16dc0 <lz4_flex::block::decompress::decompress_internal::<false>+0x520>
+   16d0a:	4d 39 ec             	cmp    r12,r13
+   16d0d:	0f 87 11 01 00 00    	ja     16e24 <lz4_flex::block::decompress::decompress_internal::<false>+0x584>
+   16d13:	49 83 f9 20          	cmp    r9,0x20
+   16d17:	72 17                	jb     16d30 <lz4_flex::block::decompress::decompress_internal::<false>+0x490>
+   16d19:	49 83 fc 21          	cmp    r12,0x21
+   16d1d:	73 11                	jae    16d30 <lz4_flex::block::decompress::decompress_internal::<false>+0x490>
+   16d1f:	0f 10 04 01          	movups xmm0,XMMWORD PTR [rcx+rax*1]
+   16d23:	0f 10 4c 01 10       	movups xmm1,XMMWORD PTR [rcx+rax*1+0x10]
+   16d28:	eb 2f                	jmp    16d59 <lz4_flex::block::decompress::decompress_internal::<false>+0x4b9>
+   16d2a:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+   16d30:	49 83 f9 40          	cmp    r9,0x40
+   16d34:	72 34                	jb     16d6a <lz4_flex::block::decompress::decompress_internal::<false>+0x4ca>
+   16d36:	49 83 fc 41          	cmp    r12,0x41
+   16d3a:	73 2e                	jae    16d6a <lz4_flex::block::decompress::decompress_internal::<false>+0x4ca>
+   16d3c:	0f 10 04 01          	movups xmm0,XMMWORD PTR [rcx+rax*1]
+   16d40:	0f 10 4c 01 10       	movups xmm1,XMMWORD PTR [rcx+rax*1+0x10]
+   16d45:	0f 10 54 01 20       	movups xmm2,XMMWORD PTR [rcx+rax*1+0x20]
+   16d4a:	0f 10 5c 01 30       	movups xmm3,XMMWORD PTR [rcx+rax*1+0x30]
+   16d4f:	0f 11 5c 19 30       	movups XMMWORD PTR [rcx+rbx*1+0x30],xmm3
+   16d54:	0f 11 54 19 20       	movups XMMWORD PTR [rcx+rbx*1+0x20],xmm2
+   16d59:	0f 11 4c 19 10       	movups XMMWORD PTR [rcx+rbx*1+0x10],xmm1
+   16d5e:	0f 11 04 19          	movups XMMWORD PTR [rcx+rbx*1],xmm0
+   16d62:	4c 01 e3             	add    rbx,r12
+   16d65:	e9 60 fb ff ff       	jmp    168ca <lz4_flex::block::decompress::decompress_internal::<false>+0x2a>
+   16d6a:	4c 8d 0c 19          	lea    r9,[rcx+rbx*1]
+   16d6e:	48 01 c8             	add    rax,rcx
+   16d71:	48 89 7c 24 08       	mov    QWORD PTR [rsp+0x8],rdi
+   16d76:	4c 89 cf             	mov    rdi,r9
+   16d79:	48 89 74 24 18       	mov    QWORD PTR [rsp+0x18],rsi
+   16d7e:	48 89 c6             	mov    rsi,rax
+   16d81:	48 89 54 24 28       	mov    QWORD PTR [rsp+0x28],rdx
+   16d86:	4c 89 e2             	mov    rdx,r12
+   16d89:	4d 89 c7             	mov    r15,r8
+   16d8c:	49 89 ce             	mov    r14,rcx
+   16d8f:	ff 15 73 1f 04 00    	call   QWORD PTR [rip+0x41f73]        # 58d08 <memcpy@GLIBC_2.14>
+   16d95:	4c 8b 1d 64 1f 04 00 	mov    r11,QWORD PTR [rip+0x41f64]        # 58d00 <_DYNAMIC+0x260>
+   16d9c:	4c 8b 15 55 1f 04 00 	mov    r10,QWORD PTR [rip+0x41f55]        # 58cf8 <_DYNAMIC+0x258>
+   16da3:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+   16da8:	48 8b 74 24 18       	mov    rsi,QWORD PTR [rsp+0x18]
+   16dad:	4c 89 f1             	mov    rcx,r14
+   16db0:	4d 89 f8             	mov    r8,r15
+   16db3:	48 8b 7c 24 08       	mov    rdi,QWORD PTR [rsp+0x8]
+   16db8:	4c 01 e3             	add    rbx,r12
+   16dbb:	e9 0a fb ff ff       	jmp    168ca <lz4_flex::block::decompress::decompress_internal::<false>+0x2a>
+   16dc0:	48 c7 44 24 50 04 00 	mov    QWORD PTR [rsp+0x50],0x4
+   16dc7:	00 00
+   16dc9:	48 89 7c 24 08       	mov    QWORD PTR [rsp+0x8],rdi
+   16dce:	48 8d 7c 24 30       	lea    rdi,[rsp+0x30]
+   16dd3:	48 89 74 24 18       	mov    QWORD PTR [rsp+0x18],rsi
+   16dd8:	48 8d 74 24 50       	lea    rsi,[rsp+0x50]
+   16ddd:	4c 89 44 24 20       	mov    QWORD PTR [rsp+0x20],r8
+   16de2:	48 89 4c 24 10       	mov    QWORD PTR [rsp+0x10],rcx
+   16de7:	48 89 54 24 28       	mov    QWORD PTR [rsp+0x28],rdx
+   16dec:	4d 89 d6             	mov    r14,r10
+   16def:	4d 89 df             	mov    r15,r11
+   16df2:	ff 15 18 1f 04 00    	call   QWORD PTR [rip+0x41f18]        # 58d10 <_DYNAMIC+0x270>
+   16df8:	4d 89 fb             	mov    r11,r15
+   16dfb:	4d 89 f2             	mov    r10,r14
+   16dfe:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+   16e03:	48 8b 74 24 18       	mov    rsi,QWORD PTR [rsp+0x18]
+   16e08:	48 8b 4c 24 10       	mov    rcx,QWORD PTR [rsp+0x10]
+   16e0d:	4c 8b 44 24 20       	mov    r8,QWORD PTR [rsp+0x20]
+   16e12:	48 8b 7c 24 08       	mov    rdi,QWORD PTR [rsp+0x8]
+   16e17:	48 83 7c 24 30 ff    	cmp    QWORD PTR [rsp+0x30],0xffffffffffffffff
+   16e1d:	74 99                	je     16db8 <lz4_flex::block::decompress::decompress_internal::<false>+0x518>
+   16e1f:	e9 87 01 00 00       	jmp    16fab <lz4_flex::block::decompress::decompress_internal::<false>+0x70b>
+   16e24:	48 89 7c 24 08       	mov    QWORD PTR [rsp+0x8],rdi
+   16e29:	48 89 cf             	mov    rdi,rcx
+   16e2c:	48 89 74 24 18       	mov    QWORD PTR [rsp+0x18],rsi
+   16e31:	4c 89 c6             	mov    rsi,r8
+   16e34:	48 89 54 24 28       	mov    QWORD PTR [rsp+0x28],rdx
+   16e39:	48 89 da             	mov    rdx,rbx
+   16e3c:	48 89 4c 24 10       	mov    QWORD PTR [rsp+0x10],rcx
+   16e41:	48 89 c1             	mov    rcx,rax
+   16e44:	4c 89 44 24 20       	mov    QWORD PTR [rsp+0x20],r8
+   16e49:	4d 89 e8             	mov    r8,r13
+   16e4c:	4d 89 e1             	mov    r9,r12
+   16e4f:	4d 89 d7             	mov    r15,r10
+   16e52:	4d 89 de             	mov    r14,r11
+   16e55:	ff 15 bd 1e 04 00    	call   QWORD PTR [rip+0x41ebd]        # 58d18 <_DYNAMIC+0x278>
+   16e5b:	4d 89 f3             	mov    r11,r14
+   16e5e:	4d 89 fa             	mov    r10,r15
+   16e61:	48 8b 54 24 28       	mov    rdx,QWORD PTR [rsp+0x28]
+   16e66:	48 8b 74 24 18       	mov    rsi,QWORD PTR [rsp+0x18]
+   16e6b:	48 8b 4c 24 10       	mov    rcx,QWORD PTR [rsp+0x10]
+   16e70:	4c 8b 44 24 20       	mov    r8,QWORD PTR [rsp+0x20]
+   16e75:	e9 39 ff ff ff       	jmp    16db3 <lz4_flex::block::decompress::decompress_internal::<false>+0x513>
+   16e7a:	48 c7 07 02 00 00 00 	mov    QWORD PTR [rdi],0x2
+   16e81:	4c 89 77 08          	mov    QWORD PTR [rdi+0x8],r14
+   16e85:	eb 07                	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+   16e87:	48 c7 07 02 00 00 00 	mov    QWORD PTR [rdi],0x2
+   16e8e:	48 83 c4 78          	add    rsp,0x78
+   16e92:	5b                   	pop    rbx
+   16e93:	41 5c                	pop    r12
+   16e95:	41 5d                	pop    r13
+   16e97:	41 5e                	pop    r14
+   16e99:	41 5f                	pop    r15
+   16e9b:	5d                   	pop    rbp
+   16e9c:	c3                   	ret
+   16e9d:	48 89 5f 08          	mov    QWORD PTR [rdi+0x8],rbx
+   16ea1:	48 c7 07 ff ff ff ff 	mov    QWORD PTR [rdi],0xffffffffffffffff
+   16ea8:	eb e4                	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+   16eaa:	b8 02 00 00 00       	mov    eax,0x2
+   16eaf:	eb 05                	jmp    16eb6 <lz4_flex::block::decompress::decompress_internal::<false>+0x616>
+   16eb1:	b8 03 00 00 00       	mov    eax,0x3
+   16eb6:	48 89 07             	mov    QWORD PTR [rdi],rax
+   16eb9:	48 8b 44 24 28       	mov    rax,QWORD PTR [rsp+0x28]
+   16ebe:	48 89 47 08          	mov    QWORD PTR [rdi+0x8],rax
+   16ec2:	eb ca                	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+   16ec4:	4c 01 e3             	add    rbx,r12
+   16ec7:	48 c7 c0 ff ff ff ff 	mov    rax,0xffffffffffffffff
+   16ece:	48 0f 43 c3          	cmovae rax,rbx
+   16ed2:	48 c7 07 00 00 00 00 	mov    QWORD PTR [rdi],0x0
+   16ed9:	48 89 47 08          	mov    QWORD PTR [rdi+0x8],rax
+   16edd:	4c 89 47 10          	mov    QWORD PTR [rdi+0x10],r8
+   16ee1:	eb ab                	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+   16ee3:	48 c7 07 01 00 00 00 	mov    QWORD PTR [rdi],0x1
+   16eea:	eb a2                	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+   16eec:	49 01 de             	add    r14,rbx
+   16eef:	48 c7 07 00 00 00 00 	mov    QWORD PTR [rdi],0x0
+   16ef6:	4c 89 77 08          	mov    QWORD PTR [rdi+0x8],r14
+   16efa:	4c 89 47 10          	mov    QWORD PTR [rdi+0x10],r8
+   16efe:	eb 8e                	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+   16f00:	48 c7 44 24 50 04 00 	mov    QWORD PTR [rsp+0x50],0x4
+   16f07:	00 00
+   16f09:	48 8d 44 24 30       	lea    rax,[rsp+0x30]
+   16f0e:	48 8d 74 24 50       	lea    rsi,[rsp+0x50]
+   16f13:	48 89 fb             	mov    rbx,rdi
+   16f16:	48 89 c7             	mov    rdi,rax
+   16f19:	ff 15 f1 1d 04 00    	call   QWORD PTR [rip+0x41df1]        # 58d10 <_DYNAMIC+0x270>
+   16f1f:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+   16f24:	0f 28 44 24 30       	movaps xmm0,XMMWORD PTR [rsp+0x30]
+   16f29:	0f 11 03             	movups XMMWORD PTR [rbx],xmm0
+   16f2c:	48 89 43 10          	mov    QWORD PTR [rbx+0x10],rax
+   16f30:	e9 59 ff ff ff       	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+   16f35:	48 8d 0d a4 fd 03 00 	lea    rcx,[rip+0x3fda4]        # 56ce0 <__frame_dummy_init_array_entry+0x80>
+   16f3c:	31 ff                	xor    edi,edi
+   16f3e:	4c 89 f6             	mov    rsi,r14
+   16f41:	ff 15 d9 1d 04 00    	call   QWORD PTR [rip+0x41dd9]        # 58d20 <_DYNAMIC+0x280>
+   16f47:	48 c7 44 24 50 02 00 	mov    QWORD PTR [rsp+0x50],0x2
+   16f4e:	00 00
+   16f50:	eb b7                	jmp    16f09 <lz4_flex::block::decompress::decompress_internal::<false>+0x669>
+   16f52:	48 8d 0d 9f fd 03 00 	lea    rcx,[rip+0x3fd9f]        # 56cf8 <__frame_dummy_init_array_entry+0x98>
+   16f59:	48 89 df             	mov    rdi,rbx
+   16f5c:	4c 89 c6             	mov    rsi,r8
+   16f5f:	4c 89 c2             	mov    rdx,r8
+   16f62:	ff 15 b8 1d 04 00    	call   QWORD PTR [rip+0x41db8]        # 58d20 <_DYNAMIC+0x280>
+   16f68:	48 c7 44 24 50 03 00 	mov    QWORD PTR [rsp+0x50],0x3
+   16f6f:	00 00
+   16f71:	48 8d 74 24 50       	lea    rsi,[rsp+0x50]
+   16f76:	ff 15 94 1d 04 00    	call   QWORD PTR [rip+0x41d94]        # 58d10 <_DYNAMIC+0x270>
+   16f7c:	e9 0d ff ff ff       	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+   16f81:	48 8d 0d a0 fd 03 00 	lea    rcx,[rip+0x3fda0]        # 56d28 <__frame_dummy_init_array_entry+0xc8>
+   16f88:	48 89 df             	mov    rdi,rbx
+   16f8b:	4c 89 c6             	mov    rsi,r8
+   16f8e:	4c 89 c2             	mov    rdx,r8
+   16f91:	ff 15 89 1d 04 00    	call   QWORD PTR [rip+0x41d89]        # 58d20 <_DYNAMIC+0x280>
+   16f97:	48 8d 0d 72 fd 03 00 	lea    rcx,[rip+0x3fd72]        # 56d10 <__frame_dummy_init_array_entry+0xb0>
+   16f9e:	be 10 00 00 00       	mov    esi,0x10
+   16fa3:	31 ff                	xor    edi,edi
+   16fa5:	ff 15 75 1d 04 00    	call   QWORD PTR [rip+0x41d75]        # 58d20 <_DYNAMIC+0x280>
+   16fab:	0f 28 44 24 30       	movaps xmm0,XMMWORD PTR [rsp+0x30]
+   16fb0:	48 8b 44 24 40       	mov    rax,QWORD PTR [rsp+0x40]
+   16fb5:	0f 11 07             	movups XMMWORD PTR [rdi],xmm0
+   16fb8:	48 89 47 10          	mov    QWORD PTR [rdi+0x10],rax
+   16fbc:	e9 cd fe ff ff       	jmp    16e8e <lz4_flex::block::decompress::decompress_internal::<false>+0x5ee>
+Disassembly of section .init:
+Disassembly of section .fini:
+Disassembly of section .plt:
+.work/v012/bin/rustdec:     file format elf64-x86-64
+Disassembly of section .text:
+0000000000018d90 <lz4_flex::block::decompress::duplicate_overlapping>:
+   18d90:	55                   	push   rbp
+   18d91:	41 57                	push   r15
+   18d93:	41 56                	push   r14
+   18d95:	41 55                	push   r13
+   18d97:	41 54                	push   r12
+   18d99:	53                   	push   rbx
+   18d9a:	48 83 ec 18          	sub    rsp,0x18
+   18d9e:	4d 89 ce             	mov    r14,r9
+   18da1:	49 89 cc             	mov    r12,rcx
+   18da4:	48 89 d3             	mov    rbx,rdx
+   18da7:	49 89 f5             	mov    r13,rsi
+   18daa:	48 89 7c 24 08       	mov    QWORD PTR [rsp+0x8],rdi
+   18daf:	49 83 f8 01          	cmp    r8,0x1
+   18db3:	75 45                	jne    18dfa <lz4_flex::block::decompress::duplicate_overlapping+0x6a>
+   18db5:	4d 39 ec             	cmp    r12,r13
+   18db8:	0f 83 45 01 00 00    	jae    18f03 <lz4_flex::block::decompress::duplicate_overlapping+0x173>
+   18dbe:	4c 89 f6             	mov    rsi,r14
+   18dc1:	48 01 de             	add    rsi,rbx
+   18dc4:	0f 82 01 01 00 00    	jb     18ecb <lz4_flex::block::decompress::duplicate_overlapping+0x13b>
+   18dca:	4c 39 ee             	cmp    rsi,r13
+   18dcd:	0f 87 f8 00 00 00    	ja     18ecb <lz4_flex::block::decompress::duplicate_overlapping+0x13b>
+   18dd3:	48 8b 4c 24 08       	mov    rcx,QWORD PTR [rsp+0x8]
+   18dd8:	48 01 cb             	add    rbx,rcx
+   18ddb:	42 0f b6 34 21       	movzx  esi,BYTE PTR [rcx+r12*1]
+   18de0:	48 89 df             	mov    rdi,rbx
+   18de3:	4c 89 f2             	mov    rdx,r14
+   18de6:	48 83 c4 18          	add    rsp,0x18
+   18dea:	5b                   	pop    rbx
+   18deb:	41 5c                	pop    r12
+   18ded:	41 5d                	pop    r13
+   18def:	41 5e                	pop    r14
+   18df1:	41 5f                	pop    r15
+   18df3:	5d                   	pop    rbp
+   18df4:	ff 25 7e ff 03 00    	jmp    QWORD PTR [rip+0x3ff7e]        # 58d78 <memset@GLIBC_2.2.5>
+   18dfa:	4c 89 c5             	mov    rbp,r8
+   18dfd:	49 83 f8 0f          	cmp    r8,0xf
+   18e01:	0f 86 d7 00 00 00    	jbe    18ede <lz4_flex::block::decompress::duplicate_overlapping+0x14e>
+   18e07:	49 01 de             	add    r14,rbx
+   18e0a:	4c 39 f3             	cmp    rbx,r14
+   18e0d:	73 5a                	jae    18e69 <lz4_flex::block::decompress::duplicate_overlapping+0xd9>
+   18e0f:	48 8b 4c 24 08       	mov    rcx,QWORD PTR [rsp+0x8]
+   18e14:	4c 01 e1             	add    rcx,r12
+   18e17:	48 89 4c 24 10       	mov    QWORD PTR [rsp+0x10],rcx
+   18e1c:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+   18e20:	4d 89 f7             	mov    r15,r14
+   18e23:	49 29 df             	sub    r15,rbx
+   18e26:	4c 39 fd             	cmp    rbp,r15
+   18e29:	4c 0f 42 fd          	cmovb  r15,rbp
+   18e2d:	4c 89 ea             	mov    rdx,r13
+   18e30:	48 29 da             	sub    rdx,rbx
+   18e33:	72 55                	jb     18e8a <lz4_flex::block::decompress::duplicate_overlapping+0xfa>
+   18e35:	49 39 d7             	cmp    r15,rdx
+   18e38:	77 3e                	ja     18e78 <lz4_flex::block::decompress::duplicate_overlapping+0xe8>
+   18e3a:	48 89 da             	mov    rdx,rbx
+   18e3d:	4c 29 e2             	sub    rdx,r12
+   18e40:	72 61                	jb     18ea3 <lz4_flex::block::decompress::duplicate_overlapping+0x113>
+   18e42:	49 39 d7             	cmp    r15,rdx
+   18e45:	77 72                	ja     18eb9 <lz4_flex::block::decompress::duplicate_overlapping+0x129>
+   18e47:	48 8b 4c 24 08       	mov    rcx,QWORD PTR [rsp+0x8]
+   18e4c:	48 8d 3c 19          	lea    rdi,[rcx+rbx*1]
+   18e50:	48 8b 74 24 10       	mov    rsi,QWORD PTR [rsp+0x10]
+   18e55:	4c 89 fa             	mov    rdx,r15
+   18e58:	ff 15 aa fe 03 00    	call   QWORD PTR [rip+0x3feaa]        # 58d08 <memcpy@GLIBC_2.14>
+   18e5e:	4c 01 fb             	add    rbx,r15
+   18e61:	4c 01 fd             	add    rbp,r15
+   18e64:	4c 39 f3             	cmp    rbx,r14
+   18e67:	72 b7                	jb     18e20 <lz4_flex::block::decompress::duplicate_overlapping+0x90>
+   18e69:	48 83 c4 18          	add    rsp,0x18
+   18e6d:	5b                   	pop    rbx
+   18e6e:	41 5c                	pop    r12
+   18e70:	41 5d                	pop    r13
+   18e72:	41 5e                	pop    r14
+   18e74:	41 5f                	pop    r15
+   18e76:	5d                   	pop    rbp
+   18e77:	c3                   	ret
+   18e78:	48 8d 0d 09 e0 03 00 	lea    rcx,[rip+0x3e009]        # 56e88 <__frame_dummy_init_array_entry+0x228>
+   18e7f:	31 ff                	xor    edi,edi
+   18e81:	4c 89 fe             	mov    rsi,r15
+   18e84:	ff 15 96 fe 03 00    	call   QWORD PTR [rip+0x3fe96]        # 58d20 <_DYNAMIC+0x280>
+   18e8a:	48 8d 3d 52 16 ff ff 	lea    rdi,[rip+0xffffffffffff1652]        # a4e3 <GCC_except_table143+0x1afb>
+   18e91:	48 8d 15 a8 df 03 00 	lea    rdx,[rip+0x3dfa8]        # 56e40 <__frame_dummy_init_array_entry+0x1e0>
+   18e98:	be 13 00 00 00       	mov    esi,0x13
+   18e9d:	ff 15 25 ff 03 00    	call   QWORD PTR [rip+0x3ff25]        # 58dc8 <_DYNAMIC+0x328>
+   18ea3:	48 8d 0d c6 df 03 00 	lea    rcx,[rip+0x3dfc6]        # 56e70 <__frame_dummy_init_array_entry+0x210>
+   18eaa:	4c 89 e7             	mov    rdi,r12
+   18ead:	48 89 de             	mov    rsi,rbx
+   18eb0:	48 89 da             	mov    rdx,rbx
+   18eb3:	ff 15 67 fe 03 00    	call   QWORD PTR [rip+0x3fe67]        # 58d20 <_DYNAMIC+0x280>
+   18eb9:	48 8d 0d 98 df 03 00 	lea    rcx,[rip+0x3df98]        # 56e58 <__frame_dummy_init_array_entry+0x1f8>
+   18ec0:	31 ff                	xor    edi,edi
+   18ec2:	4c 89 fe             	mov    rsi,r15
+   18ec5:	ff 15 55 fe 03 00    	call   QWORD PTR [rip+0x3fe55]        # 58d20 <_DYNAMIC+0x280>
+   18ecb:	48 8d 0d 56 df 03 00 	lea    rcx,[rip+0x3df56]        # 56e28 <__frame_dummy_init_array_entry+0x1c8>
+   18ed2:	48 89 df             	mov    rdi,rbx
+   18ed5:	4c 89 ea             	mov    rdx,r13
+   18ed8:	ff 15 42 fe 03 00    	call   QWORD PTR [rip+0x3fe42]        # 58d20 <_DYNAMIC+0x280>
+   18ede:	48 8b 7c 24 08       	mov    rdi,QWORD PTR [rsp+0x8]
+   18ee3:	4c 89 ee             	mov    rsi,r13
+   18ee6:	48 89 da             	mov    rdx,rbx
+   18ee9:	4c 89 e1             	mov    rcx,r12
+   18eec:	4d 89 f0             	mov    r8,r14
+   18eef:	48 83 c4 18          	add    rsp,0x18
+   18ef3:	5b                   	pop    rbx
+   18ef4:	41 5c                	pop    r12
+   18ef6:	41 5d                	pop    r13
+   18ef8:	41 5e                	pop    r14
+   18efa:	41 5f                	pop    r15
+   18efc:	5d                   	pop    rbp
+   18efd:	ff 25 f5 fd 03 00    	jmp    QWORD PTR [rip+0x3fdf5]        # 58cf8 <_DYNAMIC+0x258>
+   18f03:	48 8d 15 06 df 03 00 	lea    rdx,[rip+0x3df06]        # 56e10 <__frame_dummy_init_array_entry+0x1b0>
+   18f0a:	4c 89 e7             	mov    rdi,r12
+   18f0d:	4c 89 ee             	mov    rsi,r13
+   18f10:	ff 15 0a ff 03 00    	call   QWORD PTR [rip+0x3ff0a]        # 58e20 <_DYNAMIC+0x380>
+Disassembly of section .init:
+Disassembly of section .fini:
+Disassembly of section .plt:
+.work/v012/bin/rustdec:     file format elf64-x86-64
+Disassembly of section .text:
+0000000000018c00 <lz4_flex::block::decompress::copy_overlapping>:
+   18c00:	50                   	push   rax
+   18c01:	48 89 f0             	mov    rax,rsi
+   18c04:	4d 8d 0c 10          	lea    r9,[r8+rdx*1]
+   18c08:	4c 89 ce             	mov    rsi,r9
+   18c0b:	48 29 ce             	sub    rsi,rcx
+   18c0e:	0f 82 bd 00 00 00    	jb     18cd1 <lz4_flex::block::decompress::copy_overlapping+0xd1>
+   18c14:	49 39 c1             	cmp    r9,rax
+   18c17:	0f 87 b4 00 00 00    	ja     18cd1 <lz4_flex::block::decompress::copy_overlapping+0xd1>
+   18c1d:	4d 85 c0             	test   r8,r8
+   18c20:	0f 84 a9 00 00 00    	je     18ccf <lz4_flex::block::decompress::copy_overlapping+0xcf>
+   18c26:	49 89 d1             	mov    r9,rdx
+   18c29:	49 29 c9             	sub    r9,rcx
+   18c2c:	4c 39 ce             	cmp    rsi,r9
+   18c2f:	4d 89 ca             	mov    r10,r9
+   18c32:	4c 0f 47 d6          	cmova  r10,rsi
+   18c36:	49 01 ca             	add    r10,rcx
+   18c39:	49 29 d2             	sub    r10,rdx
+   18c3c:	4c 39 d6             	cmp    rsi,r10
+   18c3f:	4c 0f 42 d6          	cmovb  r10,rsi
+   18c43:	49 8d 40 ff          	lea    rax,[r8-0x1]
+   18c47:	49 39 c2             	cmp    r10,rax
+   18c4a:	4c 0f 43 d0          	cmovae r10,rax
+   18c4e:	48 01 f9             	add    rcx,rdi
+   18c51:	49 ff c2             	inc    r10
+   18c54:	49 83 fa 11          	cmp    r10,0x11
+   18c58:	0f 93 c0             	setae  al
+   18c5b:	4d 8d 59 ff          	lea    r11,[r9-0x1]
+   18c5f:	49 83 fb 0f          	cmp    r11,0xf
+   18c63:	41 0f 93 c3          	setae  r11b
+   18c67:	44 84 d8             	test   al,r11b
+   18c6a:	75 05                	jne    18c71 <lz4_flex::block::decompress::copy_overlapping+0x71>
+   18c6c:	45 31 d2             	xor    r10d,r10d
+   18c6f:	eb 32                	jmp    18ca3 <lz4_flex::block::decompress::copy_overlapping+0xa3>
+   18c71:	44 89 d0             	mov    eax,r10d
+   18c74:	83 e0 0f             	and    eax,0xf
+   18c77:	41 bb 10 00 00 00    	mov    r11d,0x10
+   18c7d:	4c 0f 45 d8          	cmovne r11,rax
+   18c81:	4d 29 da             	sub    r10,r11
+   18c84:	4a 8d 04 09          	lea    rax,[rcx+r9*1]
+   18c88:	45 31 db             	xor    r11d,r11d
+   18c8b:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+   18c90:	42 0f 10 04 19       	movups xmm0,XMMWORD PTR [rcx+r11*1]
+   18c95:	42 0f 11 04 18       	movups XMMWORD PTR [rax+r11*1],xmm0
+   18c9a:	49 83 c3 10          	add    r11,0x10
+   18c9e:	4d 39 da             	cmp    r10,r11
+   18ca1:	75 ed                	jne    18c90 <lz4_flex::block::decompress::copy_overlapping+0x90>
+   18ca3:	48 01 d7             	add    rdi,rdx
+   18ca6:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+   18cad:	00 00 00
+   18cb0:	4c 39 d6             	cmp    rsi,r10
+   18cb3:	74 35                	je     18cea <lz4_flex::block::decompress::copy_overlapping+0xea>
+   18cb5:	4b 8d 04 11          	lea    rax,[r9+r10*1]
+   18cb9:	48 39 f0             	cmp    rax,rsi
+   18cbc:	73 3c                	jae    18cfa <lz4_flex::block::decompress::copy_overlapping+0xfa>
+   18cbe:	42 0f b6 04 11       	movzx  eax,BYTE PTR [rcx+r10*1]
+   18cc3:	42 88 04 17          	mov    BYTE PTR [rdi+r10*1],al
+   18cc7:	49 ff c2             	inc    r10
+   18cca:	4d 39 d0             	cmp    r8,r10
+   18ccd:	75 e1                	jne    18cb0 <lz4_flex::block::decompress::copy_overlapping+0xb0>
+   18ccf:	58                   	pop    rax
+   18cd0:	c3                   	ret
+   18cd1:	4c 8d 05 08 e1 03 00 	lea    r8,[rip+0x3e108]        # 56de0 <__frame_dummy_init_array_entry+0x180>
+   18cd8:	48 89 cf             	mov    rdi,rcx
+   18cdb:	4c 89 ce             	mov    rsi,r9
+   18cde:	48 89 c2             	mov    rdx,rax
+   18ce1:	4c 89 c1             	mov    rcx,r8
+   18ce4:	ff 15 36 00 04 00    	call   QWORD PTR [rip+0x40036]        # 58d20 <_DYNAMIC+0x280>
+   18cea:	48 8d 15 bf e0 03 00 	lea    rdx,[rip+0x3e0bf]        # 56db0 <__frame_dummy_init_array_entry+0x150>
+   18cf1:	48 89 f7             	mov    rdi,rsi
+   18cf4:	ff 15 26 01 04 00    	call   QWORD PTR [rip+0x40126]        # 58e20 <_DYNAMIC+0x380>
+   18cfa:	48 8d 15 c7 e0 03 00 	lea    rdx,[rip+0x3e0c7]        # 56dc8 <__frame_dummy_init_array_entry+0x168>
+   18d01:	48 89 c7             	mov    rdi,rax
+   18d04:	ff 15 16 01 04 00    	call   QWORD PTR [rip+0x40116]        # 58e20 <_DYNAMIC+0x380>
+Disassembly of section .init:
+Disassembly of section .fini:
+Disassembly of section .plt:

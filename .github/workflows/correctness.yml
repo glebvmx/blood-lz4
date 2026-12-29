@@ -27,6 +27,20 @@ jobs:
           blood test --release --seeds 32 2>&1 | tee .work/diagnostics
           blood test --asan 2>&1 | tee .work/diagnostics
           blood build --release --opt 3 driver.main -o bin/blood 2>&1 | tee .work/diagnostics
+      - name: Rust block decoder
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.101.0 --profile minimal
+          export RUSTUP_TOOLCHAIN=1.101.0
+          rustc -vV | grep -Fx 'commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25'
+          dir=.work/rust
+          out=.
+          mkdir -p "$dir"
+          curl -fLsS --retry 3 https://static.crates.io/crates/lz4_flex/lz4_flex-1.0.1.crate -o "$dir/lz4.crate"
+          echo '8c3c60ef283d6bf3869b85affecc9245a1ea7ca0c428df9a4e201c2a8bf06d8c  .work/rust/lz4.crate' | sha256sum -c -
+          tar xzf "$dir/lz4.crate" -C "$dir"
+          rustc --crate-name lz4_flex --crate-type=rlib --edition=2021 -C opt-level=3 -C codegen-units=1 --cfg 'feature="std"' --cfg 'feature="alloc"' "$dir/lz4_flex-1.0.1/src/lib.rs" -o "$dir/liblz4_flex.rlib"
+          rustc --crate-name rustdec --edition=2021 -C opt-level=3 -C codegen-units=1 --extern "lz4_flex=$dir/liblz4_flex.rlib" bench/rust/main.rs -o "$out/bin/rustdec"
       - name: Cross-language correctness
         run: |
           set -eo pipefail
@@ -43,9 +57,11 @@ jobs:
           go test ./... 2>&1 | tee .work/diagnostics
           go run ./cmd/studyreport results/v0.1.1/baseline results/v0.1.1/optimized .work/study
           diff -ru results/v0.1.1/report .work/study
+          go run ./cmd/studyreport -rust results/v0.1.1/optimized results/v0.1.2/matrix .work/rust-report
+          diff -ru results/v0.1.2/report .work/rust-report
           go run ./cmd/compare results/baseline results/lanes > .work/lanes.md
           diff -u results/lanes/comparison.md .work/lanes.md
           go run ./cmd/compare results/baseline results/optimized > .work/comparison.md
           diff -u results/comparison.md .work/comparison.md
           go run ./cmd/rattlesetup 2>&1 | tee .work/diagnostics
-          bin/check 2>&1 | tee .work/diagnostics
+          bin/check -rust 2>&1 | tee .work/diagnostics

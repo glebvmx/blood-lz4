@@ -83,26 +83,41 @@ type report struct {
 }
 
 func main() {
-	if len(os.Args) != 4 {
-		fmt.Fprintln(os.Stderr, "usage: studyreport BASEDIR AFTERDIR OUTDIR")
+	args := os.Args[1:]
+	rustMode := len(args) > 0 && args[0] == "-rust"
+	if rustMode {
+		args = args[1:]
+	}
+	if len(args) != 3 {
+		if rustMode {
+			fmt.Fprintln(os.Stderr, "usage: studyreport -rust REFDIR MATRIXDIR OUTDIR")
+		} else {
+			fmt.Fprintln(os.Stderr, "usage: studyreport BASEDIR AFTERDIR OUTDIR")
+		}
 		os.Exit(1)
 	}
-	if err := compare(os.Args[1], os.Args[2], os.Args[3]); err != nil {
+	var err error
+	if rustMode {
+		err = compareRust(args[0], args[1], args[2])
+	} else {
+		err = compare(args[0], args[1], args[2])
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
 func compare(baselineDir, afterDir, outDir string) error {
-	baseline, err := load(baselineDir)
+	baseline, err := load(baselineDir, configurations)
 	if err != nil {
 		return fmt.Errorf("%s: %w", baselineDir, err)
 	}
-	after, err := load(afterDir)
+	after, err := load(afterDir, configurations)
 	if err != nil {
 		return fmt.Errorf("%s: %w", afterDir, err)
 	}
-	if err := validatePair(baseline, after); err != nil {
+	if err := validatePair(baseline, after, true); err != nil {
 		return err
 	}
 	return buildReport(baseline, after).write(outDir)
@@ -205,7 +220,11 @@ func quantile(sorted []float64, fraction float64) float64 {
 }
 
 func (r report) write(dir string) error {
-	data, err := json.MarshalIndent(r, "", "  ")
+	return writeReportFiles(dir, r, r.writeCSV, r.markdown)
+}
+
+func writeReportFiles(dir string, summary any, writeCSV func(string) error, markdown func() string) error {
+	data, err := json.MarshalIndent(summary, "", "  ")
 	if err != nil {
 		return err
 	}
@@ -218,10 +237,10 @@ func (r report) write(dir string) error {
 	if err := os.WriteFile(filepath.Join(dir, "summary.json"), append(data, '\n'), 0o644); err != nil {
 		return err
 	}
-	if err := r.writeCSV(filepath.Join(dir, "summary.csv")); err != nil {
+	if err := writeCSV(filepath.Join(dir, "summary.csv")); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(dir, "comparison.md"), []byte(r.markdown()), 0o644)
+	return os.WriteFile(filepath.Join(dir, "comparison.md"), []byte(markdown()), 0o644)
 }
 
 func (r report) writeCSV(path string) error {

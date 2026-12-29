@@ -108,7 +108,7 @@ type batch struct {
 	latency    [observations]float64
 }
 
-func load(dir string) (run, error) {
+func load(dir string, series []configuration) (run, error) {
 	payload, err := os.ReadFile(filepath.Join(dir, "raw.json"))
 	if err != nil {
 		return run{}, err
@@ -121,31 +121,37 @@ func load(dir string) (run, error) {
 	if err := json.Unmarshal(payload, &raw); err != nil {
 		return run{}, err
 	}
-	if err := validateEnvironment(raw.Environment); err != nil {
+	if err := validateEnvironment(raw.Environment, series); err != nil {
 		return run{}, err
 	}
 	fixtures, err := indexFixtures(raw.Fixtures)
 	if err != nil {
 		return run{}, err
 	}
-	batches, err := validateSamples(dir, raw.Samples, fixtures, raw.Environment.Binaries)
+	batches, err := validateSamples(dir, raw.Samples, fixtures, raw.Environment.Binaries, series)
 	if err != nil {
 		return run{}, err
 	}
 	return run{raw.Environment, fixtures, batches}, nil
 }
 
-func validateEnvironment(env environment) error {
+func validateEnvironment(env environment, series []configuration) error {
 	if env.StartedUTC.IsZero() || env.SamplesPerCase != observations || env.CPU < 0 ||
 		env.TargetBatchNS <= 0 || env.CPUModel == "" || env.Kernel == "" || env.Architecture == "" ||
 		env.GoDriver == "" || env.Seed != corpus.Seed ||
 		env.SilesiaURL != corpus.SilesiaURL || env.SilesiaSHA256 != corpus.SilesiaSHA256 {
 		return fmt.Errorf("invalid recording metadata, sample count or Silesia pin")
 	}
-	if len(env.Binaries) != 4 {
-		return fmt.Errorf("got %d binary pins, expected 4", len(env.Binaries))
+	var names []string
+	for _, config := range series {
+		if !slices.Contains(names, config.Decoder) {
+			names = append(names, config.Decoder)
+		}
 	}
-	for _, name := range []string{"blood", "rattle", "godec", "cdec"} {
+	if len(env.Binaries) != len(names) {
+		return fmt.Errorf("got %d binary pins, expected %d", len(env.Binaries), len(names))
+	}
+	for _, name := range names {
 		pin := env.Binaries[name]
 		if pin.File != name || pin.Bytes <= 0 || !validSHA256(pin.SHA256) {
 			return fmt.Errorf("invalid %s binary pin", name)
@@ -197,8 +203,8 @@ func validWindows(item fixture) bool {
 	return true
 }
 
-func validateSamples(dir string, rows []sample, fixtures map[fixtureID]fixture, binaries map[string]binary) (map[cell]*batch, error) {
-	expected := len(fixtures) * len(configurations) * observations
+func validateSamples(dir string, rows []sample, fixtures map[fixtureID]fixture, binaries map[string]binary, series []configuration) (map[cell]*batch, error) {
+	expected := len(fixtures) * len(series) * observations
 	if len(rows) != expected {
 		return nil, fmt.Errorf("raw.json has %d rows, expected %d", len(rows), expected)
 	}
@@ -212,11 +218,11 @@ func validateSamples(dir string, rows []sample, fixtures map[fixtureID]fixture, 
 	if err != nil || !slices.Equal(header, csvHeader) {
 		return nil, fmt.Errorf("invalid raw.csv header")
 	}
-	batches := make(map[cell]*batch, len(fixtures)*len(configurations))
+	batches := make(map[cell]*batch, len(fixtures)*len(series))
 	for index, row := range rows {
 		fix, known := fixtures[row.fixtureID]
 		if row.Sequence != index+1 || row.Repeat < 1 || row.Repeat > observations ||
-			!known || !slices.Contains(configurations, row.configuration) ||
+			!known || !slices.Contains(series, row.configuration) ||
 			row.PackedBytes != fix.PackedBytes || row.BinaryBytes != binaries[row.Decoder].Bytes ||
 			row.Iterations == 0 || row.Warmup != max(3, row.Iterations/4) || row.ElapsedNS == 0 ||
 			(row.PeakRSSKiB != nil && *row.PeakRSSKiB <= 0) {
@@ -260,13 +266,13 @@ func optional[T int64 | uint64](value *T) string {
 	return fmt.Sprint(*value)
 }
 
-func validatePair(before, after run) error {
+func validatePair(before, after run, bloodChanges bool) error {
 	if before.environment.settings != after.environment.settings {
 		return fmt.Errorf("benchmark machine metadata or settings differ")
 	}
 	for name, baseline := range before.environment.Binaries {
 		candidate := after.environment.Binaries[name]
-		if name == "blood" {
+		if name == "blood" && bloodChanges {
 			if baseline.SHA256 == candidate.SHA256 {
 				return fmt.Errorf("Blood binary SHA-256 is unchanged")
 			}
