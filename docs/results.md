@@ -19,7 +19,7 @@ Median ns/block for Blood normal. Each column used the same packed bytes.
 | Workload | Forward copy | Periodic lanes | With short probe |
 |---|---:|---:|---:|
 | Match-heavy 1 MiB | 1,487,723 | 13,478 | 16,355 |
-| JSON 1 MiB | 499,472 | 652,822 | 110,060 |
+| JSON 1 MiB | 502,078 | 652,822 | 110,060 |
 | Silesia 1 MiB | 867,532 | 1,005,263 | 381,695 |
 | JSON 64 B | 7.35 | 8.13 | 13.12 |
 
@@ -35,10 +35,11 @@ Median ns/block for Blood normal. Each column used the same packed bytes.
   expansion path checks distance, seeds and tail lengths for each match.
   The short probe copies a qualifying sequence using fixed snapshots and
   skips that work. On the same 1 MiB JSON fixture the final version was
-  4.56× faster than baseline. At 64 bytes the additional path has little
-  useful work to amortize it. All three unchanged controls also slowed
-  down on that small fixture, so the timings alone cannot isolate a
-  compiler or branch cost.
+  4.56× faster than baseline. The 64-byte JSON fixture is a single
+  literal sequence. Its token has a literal nibble of 15, so it skips
+  the short probe entirely. The unchanged controls also slowed down
+  on that fixture. The measurements do not establish the cause of
+  the regression.
 * **Literal traffic.** The original literal loop already compiled to
   `memcpy`. In the final 1 MiB literal-heavy case Blood normal measured
   44,473 MiB/s, C 42,742 and Rattle normal 42,221. The working set is

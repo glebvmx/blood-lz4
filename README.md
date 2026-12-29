@@ -1,8 +1,9 @@
-# blood-lz4
+# blood-lz4 · Native LZ4 Block decoder in Blood
 
 [Русский](README.ru.md) · [Correctness](https://github.com/glebvmx/blood-lz4/actions/workflows/correctness.yml) · [Measurements](results/optimized/summary.md)
 
-A native Blood decoder for a single independent **LZ4 Block**. It ports the
+Decode one independent **LZ4 Block** in Blood or compare decompression
+throughput with Rattle, Go and C (liblz4). The decoder ports the
 sequence grammar, two ending policies and bounded copy strategies of
 [rattle-rnd v0.1.5](https://github.com/glebvmx/rattle-rnd/tree/5fdfae7de9def70c0ff9131015d52b8feb4e4057).
 The decoder uses the standard library, has no FFI and needs no host effects.

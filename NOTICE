@@ -3,7 +3,8 @@ Copyright 2026 Gleb Orlioglo (glebvmx)
 
 Earlier versions of this decoder adapted code and proof techniques from
 Anthropic's Rattle zlib example and the Rattle port of zlib-ng. The source
-map in docs/AUTHORSHIP.md records their provenance and the original notices.
+map in rattle-rnd records their provenance and the original notices.
+https://github.com/glebvmx/rattle-rnd/blob/5fdfae7de9def70c0ff9131015d52b8feb4e4057/docs/AUTHORSHIP.md
 
 External toolchain
 Rattle, Copyright 2026 Anthropic PBC

@@ -1,8 +1,9 @@
-# blood-lz4
+# blood-lz4 · Декодер LZ4 Block на Blood
 
 [English](README.md) · [Проверки](https://github.com/glebvmx/blood-lz4/actions/workflows/correctness.yml) · [Замеры](results/optimized/summary.md)
 
-Декодер одного независимого **LZ4 Block** на Blood. Из
+Проект включает декодер одного независимого **LZ4 Block** на Blood
+и воспроизводимое сравнение скорости распаковки с Rattle, Go и C (liblz4). Из
 [rattle-rnd v0.1.5](https://github.com/glebvmx/rattle-rnd/tree/5fdfae7de9def70c0ff9131015d52b8feb4e4057)
 перенесены разбор последовательностей, два режима проверки окончания и
 алгоритмы копирования. Декодер работает на срезах, без FFI, внешних
