@@ -137,7 +137,14 @@ pub fn decode_into(src: [u8], mut dst: [u8], mode: Mode) -> Option<u64> {
             count = length(src, mut pos, 19, dst.len - used) ?? return .None
         }
         if count > dst.len - used { return .None }
-        expand(mut dst, used, distance, count)
+        // A long literal run can bypass the probe but still end with
+        // a short, independent match. Preserve the full snapshot bound.
+        if count <= 32 && distance >= count && dst.len - used >= 32 {
+            let lane = std.simd.u8x32.load(dst, used - distance)
+            std.simd.u8x32.store(lane, mut dst, used)
+        } else {
+            expand(mut dst, used, distance, count)
+        }
         used += count
         last_match = count
     }
