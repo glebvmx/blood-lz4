@@ -32,6 +32,19 @@ priv fn expand(mut dst: [u8], start: u64, distance: u64, count: u64) {
         std.slice.fill(mut dst[start..end], value)
         return
     }
+    // On long runs copy a whole initialized prefix at a time. Each
+    // complete step doubles the available period. The two regions are
+    // disjoint even when the match itself overlaps its source.
+    if count >= 256 {
+        let origin = start - distance
+        while pos < end {
+            let take = pos - origin
+            if take > end - pos { take = end - pos }
+            std.slice.copy_within(mut dst, pos, origin, take)
+            pos += take
+        }
+        return
+    }
     if count >= 32 {
         while back < 32 && end - pos >= back {
             std.slice.copy_within(mut dst, pos, pos - back, back)

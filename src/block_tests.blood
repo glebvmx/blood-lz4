@@ -52,6 +52,20 @@ test "lane boundaries retain the original period and both guards" {
     }
 }
 
+test "long copies stop at the last byte of the borrowed slice" {
+    let buf = [165u8; 4229]
+    for dist in 1u64..=128u64 {
+        for size in [255u64, 256u64, 257u64, 511u64, 512u64, 4097u64] {
+            for i in 0..dist { buf[1 + i] = i.to_u8() }
+            let stop = dist + size + 1
+            buf[stop] = 165
+            expand(mut buf[1..stop], dist, dist, size)
+            assert buf[0] == 165 && buf[stop] == 165
+            for j in dist..dist + size { assert buf[1 + j].to_u64() == j % dist }
+        }
+    }
+}
+
 test "short snapshots commit only the dictionary prefix" {
     let src = [227u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8,
                7u8, 0u8, 80u8, 0u8, 1u8, 2u8, 3u8, 4u8]
